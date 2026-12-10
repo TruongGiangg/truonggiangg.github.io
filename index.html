@@ -60,16 +60,6 @@
       <a href="#services"><span class="n">03</span><span data-i18n="nav.services">Dịch vụ</span></a>
       <a href="#about"><span class="n">04</span><span data-i18n="nav.about">Giới thiệu</span></a>
       <div class="header-controls">
-        <div class="lang">
-          <button type="button" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu" aria-label="Language">
-            <span class="lang-label">VI</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-          </button>
-          <div class="lang-menu" id="language-menu" role="listbox" aria-label="Language" hidden>
-            <button type="button" role="option" data-lang="vi" aria-selected="true" tabindex="-1">VI</button>
-            <button type="button" role="option" data-lang="en" aria-selected="false" tabindex="-1">EN</button>
-            <button type="button" role="option" data-lang="ja" aria-selected="false" tabindex="-1">日本</button>
-          </div>
-        </div>
         <button type="button" class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="Day / night">
           <i class="fa-solid fa-sun" aria-hidden="true"></i><i class="fa-solid fa-moon" aria-hidden="true"></i>
         </button>
@@ -328,12 +318,16 @@
   <a class="sd-btn" href="mailto:ntgiangg3007@gmail.com" data-mail aria-label="Gửi email" data-sd-label="sd.mail"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
   <a class="sd-btn" href="https://www.facebook.com/ntgiang3007/" target="_blank" rel="noopener" aria-label="Facebook" data-sd-label="sd.fb"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
   <a class="sd-btn" href="https://github.com/TruongGiangg" target="_blank" rel="noopener" aria-label="GitHub" data-sd-label="sd.gh"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+  <button type="button" class="sd-btn sd-top" data-sd-label="sd.top" aria-label="Lên đầu trang"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 </nav>
 
 <footer><div class="wrap">
   <div class="footer-credit">
     <span>© <span id="year"></span> GIANGLAB · GIANG NGUYỄN</span>
     <span class="footer-visits"><span id="visit-counter" hidden></span></span>
+  </div>
+  <div class="footer-lang" role="group" aria-label="Language">
+    <button type="button" data-lang="vi" lang="vi">VI</button><i aria-hidden="true">·</i><button type="button" data-lang="en" lang="en">EN</button><i aria-hidden="true">·</i><button type="button" data-lang="ja" lang="ja">日本</button>
   </div>
   <span>DRAWING GL-001 · REV B</span>
 </div></footer>

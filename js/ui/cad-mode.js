@@ -11,7 +11,7 @@ export class CadMode {
     document.documentElement.classList.add("cad");
     const cur = document.getElementById("cadCur"), xy = cur.querySelector(".xy"), sel = document.getElementById("cadSel"), dim = sel.querySelector("b");
     const log = document.getElementById("cadLog"), inp = document.getElementById("cadIn");
-    const PICK = ".btn,.sd-btn,.icon,.task,.tool,.stage,.spec-table tbody tr,.contact-list a,.nav a,.lang button,.theme,.lab-ctrl button,.chips span,.tb-photo";
+    const PICK = ".btn,.sd-btn,.icon,.task,.tool,.stage,.spec-table tbody tr,.contact-list a,.nav a,.footer-lang button,.theme,.lab-ctrl button,.chips span,.tb-photo";
     let picked = null, mx = 0, my = 0;
     const place = () => {
       if (!picked || !picked.isConnected) { sel.classList.remove("on"); return; }

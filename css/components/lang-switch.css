@@ -11,8 +11,7 @@ html[data-theme="night"] .header-controls{--control-blue:#7fa6d8;--contact-ink:#
 
 .header-controls button{font:inherit;color:var(--ink);cursor:pointer}
 .header-controls :is(button,.cta):focus-visible{outline:2px solid var(--control-orange);outline-offset:2px}
-.lang{position:relative}
-.lang-trigger,.header-controls .cta{
+.header-controls .cta{
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -21,31 +20,7 @@ html[data-theme="night"] .header-controls{--control-blue:#7fa6d8;--contact-ink:#
   border-radius:6px;
   white-space:nowrap;
 }
-.lang-trigger{padding:0 12px;border:1px solid var(--control-blue);background:transparent}
-.lang-trigger i{font-size:10px}
-.lang-trigger:hover,.theme:hover,.lang-menu button:hover{background:var(--blue-soft)}
-.lang-menu{
-  position:absolute;
-  top:calc(100% + 4px);
-  right:0;
-  min-width:max(100%,64px);
-  border:1px solid var(--control-blue);
-  border-radius:6px;
-  background:var(--paper);
-}
-.lang-menu button{
-  display:block;
-  width:100%;
-  height:36px;
-  padding:0 10px;
-  border:0;
-  border-left:2px solid transparent;
-  border-radius:5px;
-  background:transparent;
-  text-align:left;
-}
-.lang-menu button[aria-selected="true"]{border-left-color:var(--control-orange);font-weight:600}
-.lang-menu button:focus-visible{position:relative}
+.theme:hover{background:var(--blue-soft)}
 
 .theme{
   position:relative;
@@ -84,7 +59,6 @@ html[data-theme="night"] .header-controls{--control-blue:#7fa6d8;--contact-ink:#
 :lang(ja) .hero-text h1{font-size:clamp(40px,6vw,82px);line-height:1.08}
 
 @media (max-width:700px){
-  .lang-trigger{padding:0 8px}
   .header-controls .cta{padding:0 12px}
 }
 
@@ -95,3 +69,13 @@ html[data-theme="night"] .header-controls{--control-blue:#7fa6d8;--contact-ink:#
 @media (prefers-reduced-motion:reduce){
   .theme::before,.header-controls .cta i{transition:none}
 }
+
+/* Footer language switch: VI · EN · 日本 */
+.footer-lang{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1.4}
+.footer-lang i{font-style:normal;color:var(--muted)}
+.footer-lang button{position:relative;padding:0;line-height:inherit;border:0;background:none;color:var(--ink-2);font:inherit;cursor:pointer}
+.footer-lang button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.footer-lang button:is(:hover,:focus-visible,[aria-pressed="true"])::after{transform:scaleX(1)}
+.footer-lang button[aria-pressed="true"]{color:var(--ink);font-weight:600}
+.footer-lang button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.footer-lang button::after{transition:none}}

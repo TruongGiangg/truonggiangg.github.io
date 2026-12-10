@@ -1,3 +1,5 @@
+import { REDUCED } from "../core/config.js";
+
 // Social dock entrance and translated link labels.
 export class SocialDock {
   #i18n;
@@ -24,6 +26,16 @@ export class SocialDock {
     dock.classList.add("is-pending");
     syncLabels();
     i18n.onChange(syncLabels);
+    // The back-to-top button only shows once the visitor has scrolled down.
+    const top = dock.querySelector(".sd-top");
+    const sync = () => {
+      const on = scrollY > 400;
+      top.classList.toggle("show", on);
+      top.tabIndex = on ? 0 : -1;
+    };
+    addEventListener("scroll", sync, { passive: true });
+    top.addEventListener("click", () => scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }));
+    sync();
     loader.onDone(() => dock.classList.replace("is-pending", "is-entering"));
   }
 }

@@ -9,7 +9,7 @@ export const JA = {
   "pccc.hint":"配管・ヘッド・消火栓・弁をクリックすると情報が表示されます。","pccc.note":"ヘッドは見やすく拡大表示、壁は半透明です。",
   "pccc.l.walls":"壁","pccc.l.ground":"地盤","pccc.l.grids":"通り芯","pccc.l.doors":"扉","pccc.l.pipes":"配管","pccc.l.fittings":"継手","pccc.l.sprinklers":"ヘッド","pccc.l.hose":"消火栓","pccc.l.valves":"警報弁",
   "pccc.i.pipe":"配管 DN{dn} ・ Ø{od} mm ・ 長さ {len} m ・ 高さ +{z} m","pccc.i.spr":"ヘッド #{n} ・ 埋込型 ・ 高さ +{z} m","pccc.i.hose":"消火栓 ・ 2号 ・ 埋込型","pccc.i.valve":"湿式流水検知装置 ・ DN100",
-  "sd.mail":"メールを送る","sd.fb":"Facebook","sd.gh":"GitHub","sd.nav":"クイック連絡",
+  "sd.mail":"メールを送る","sd.fb":"Facebook","sd.gh":"GitHub","sd.top":"ページの先頭へ","sd.nav":"クイック連絡",
   "ld":"図面を読み込み中...","nav.products":"プロダクト","nav.services":"サービス","nav.about":"プロフィール","nav.contact":"お問い合わせ",
   "hero.coScreen":"<b>01</b> 画面 → プロダクトへ","hero.coModel":"<b>02</b> モデル → Autodesk ラボへ",
   "hero.title":"<em>つくる人</em>の<br>ためのツール。",

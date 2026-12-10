@@ -5,7 +5,10 @@
 .brand svg{width:28px;height:28px}
 .nav{display:flex;align-items:center;gap:4px;font-family:var(--mono);font-size:12px}
 .nav > a{padding:7px 11px;border:1px solid transparent;border-radius:4px;color:var(--ink-2)}
-.nav > a:is(:hover,[aria-current="page"]){border-color:var(--line);background:var(--blue-soft)}
+.nav > a:not(.cta){position:relative}
+.nav > a:not(.cta)::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.nav > a:not(.cta):is(:hover,:focus-visible,[aria-current="page"])::after{transform:scaleX(1)}
+@media (max-width:900px){.nav > a:not(.cta)::after{left:2px;right:2px}}
 .nav a .n{color:var(--orange);margin-right:4px}
 
 /* Section heads drawn like drawing title strips */
@@ -17,7 +20,7 @@ section.block{padding:110px 0}
 .head .num{position:relative;font-variant-numeric:tabular-nums}
 
 footer{border-top:1px solid var(--line);padding:24px 0;font-family:var(--mono);font-size:11px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 footer a{text-decoration:underline;text-underline-offset:3px}
 .footer-credit{display:flex;flex-wrap:wrap;gap:0 12px}
 .footer-visits{inline-size:32ch;max-inline-size:100%;min-block-size:1lh;font-variant-numeric:tabular-nums}
