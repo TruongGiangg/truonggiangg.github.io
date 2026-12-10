@@ -18,7 +18,8 @@ html.cad #cadSel{display:block;position:fixed;z-index:89;pointer-events:none;bor
 html.cad #cadBtn{display:grid}
 #cadBtn{display:none;place-items:center;position:fixed;left:16px;bottom:16px;z-index:61;width:42px;height:42px;border:0;border-radius:4px;background:var(--ink);color:var(--orange);font-family:var(--mono);font-size:14px;font-weight:600;box-shadow:3px 3px 0 var(--orange)}
 #cadBtn[aria-expanded="true"]{color:#dfe6ee}
-html.cad #cadCmd.open{display:flex;position:fixed;left:16px;bottom:68px;z-index:60;width:min(440px,calc(100vw - 32px));flex-direction:column;font-family:var(--mono);font-size:12px;background:var(--ink);color:#dfe6ee;border-radius:4px;box-shadow:4px 4px 0 var(--orange)}
+html.cad #cadCmd.open{display:flex;position:fixed;left:16px;bottom:68px;z-index:60;width:min(440px,calc(100vw - 32px));flex-direction:column;font-family:var(--mono);font-size:12px;background:#17202b;color:#dfe6ee;border-radius:4px;box-shadow:4px 4px 0 var(--orange)}
+html[data-theme="night"].cad #cadCmd.open{background:#101826;border:1px solid #3b4a5c}
 #cadCmd .log{padding:6px 12px 0;color:#8ea0b5;min-height:18px;white-space:pre-wrap}
 #cadCmd .line{padding:6px 12px 8px}
 #cadCmd .line span{color:var(--orange)}

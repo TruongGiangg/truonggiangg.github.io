@@ -5,6 +5,7 @@
 .hero-text h1{font-family:var(--cond);font-weight:700;font-size:clamp(46px,7vw,96px);line-height:.92;letter-spacing:-.02em;margin:14px 0 18px;text-transform:uppercase}
 .hero-text h1 em{position:relative;font-style:normal;color:var(--orange)}
 .hero-text h1 em::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.04em;background:var(--orange);transform-origin:left}
+:lang(ja) .hero-text h1 em::after{bottom:.14em}
 
 .hero-text p{font-size:17px;color:var(--ink-2);margin:0 0 22px;max-width:480px;background:var(--glass)}
 .hero-text .row{display:flex;gap:10px;flex-wrap:wrap;pointer-events:auto}
