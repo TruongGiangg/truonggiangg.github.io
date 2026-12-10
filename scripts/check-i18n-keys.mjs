@@ -6,7 +6,7 @@ import { VI_EXTRA } from "../js/data/dict-vi-extra.js";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 const markup = source => [...source.matchAll(/data-i18n=["']([\w.-]+)["']/g)].map(match => match[1]);
-const htmlKeys = new Set(["../index.html", "../playground.html"].flatMap(path => markup(read(path))));
+const htmlKeys = new Set(["../index.html", "../playground.html", "../cv.html"].flatMap(path => markup(read(path))));
 const jsKeys = new Set();
 const playDir = new URL("../js/play/", import.meta.url);
 const sources = readdirSync(playDir).filter(file => file.endsWith(".js")).map(file => read(`../js/play/${file}`));

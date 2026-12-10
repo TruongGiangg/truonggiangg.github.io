@@ -1,0 +1,415 @@
+﻿const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={
+vi:{back:'← Về trang chủ',role:'Autodesk Add-in',loc:'Hà Nội, Việt Nam',lead:'Lập trình viên C# / C++ với hơn 3 năm làm add-in cho phần mềm CAD/BIM. Mình viết công cụ trên Revit, AutoCAD, Civil 3D và ArchiCAD để tự động hoá việc dựng mô hình: chuyển IFC, JSON thành đối tượng native, thiết kế giàn giáo, mạng chữa cháy và hệ MEP. Hiện làm tại Formax Technologies, phát triển add-in Revit cho khách hàng Nhật Bản.',
+ exp:'Kinh nghiệm',proj:'Dự án tiêu biểu',edu:'Học vấn',skills:'Kỹ năng',shint:'Rê chuột hoặc bấm vào một kỹ năng để thấy dự án nào dùng nó. Số nhỏ là số dự án.',now:'nay',study:'Học',yrs:'năm',oss:'Mã nguồn mở',
+ hint:'Kéo để xoay · bấm cấu kiện',wire:'Wireframe',close:'Đóng',unavailable:'Không thể tải mô hình 3D.',foot:'Bản mockup · thông số trong bảng Properties là số minh hoạ.',
+ tb:['Hồ sơ năng lực','Người lập','Tỷ lệ','Phiên bản','Tờ'],
+ sc:{frame:['Kết cấu khung','Revit · Structural framing','Khung'],scaf:['Giàn giáo','Khung, giằng, sàn thao tác, cầu thang','Giàn giáo'],fire:['Chữa cháy sprinkler','Ống chính → nhánh → đầu phun','PCCC'],ifc:['IFC → Revit Native','Điểm IFC thành cột, dầm, sàn','IFC'],json:['JSON → ArchiCAD','Đối tượng đặt theo toạ độ','JSON'],mep:['Hệ thống MEP','Tuyến ống tự nối','MEP'],snip:['sniplite','Chụp, khoanh vùng, ghim lên màn hình','sniplite'],school:['Đường đến trường','ĐH Giao thông Vận tải · 2017–2021','Học vấn']},
+ sg:['Ngôn ngữ','Nền tảng CAD/BIM','Giao diện','Phát hành & chất lượng','Công cụ'],
+ cards:{x:['Formax Technologies','Lập trình viên add-in Revit',['Phát triển add-in Revit cho khách hàng Nhật Bản, một mã nguồn chạy trên Revit 2024–2027 (C#, WPF/MVVM).','Làm chính hai sản phẩm: thiết kế giàn giáo tự động và mạng chữa cháy sprinkler.','Viết unit test, review code, quản lý issue và merge request trên GitLab.']],
+  h:['Harmony Advanced Technologies','Lập trình viên',['Add-in Revit, Civil 3D, AutoCAD (C#) và ArchiCAD (C++) cho khách hàng trong và ngoài nước.','PM một số dự án: phân tích yêu cầu, chia việc, bàn giao cho khách.','Launcher, license, installer và mã hoá chống dịch ngược cho sản phẩm thương mại.','Hướng dẫn thực tập sinh, viết tài liệu kỹ thuật.']],
+  s:['Scaffolding · Giàn giáo trên Revit','Thiết kế và thống kê giàn giáo tự động',['Dựng giàn giáo theo tuyến tường: khung, giằng, sàn thao tác, lan can, cầu thang.','Xuất bảng thống kê vật tư (集計表) theo tầng ra Excel.','Hỗ trợ Revit 2024–2027, hơn 1.000 unit test.']],
+  p:['Sprinkler · Mạng chữa cháy (PCCC)','Tự dựng mạng ống sprinkler trong Revit',['Dựng mạng ống chính → ống nhánh → đầu phun theo quy định của khách hàng.','Xử lý riêng cao độ, đường kính, phụ kiện và kết nối cho từng loại ống.']],
+  t:['Tepsco IFC Convert','Chuyển IFC sang đối tượng Revit native',['Trích xuất hình học từ IFC, tự tạo cột, dầm, tường, sàn, MEP, lan can đúng kích thước và góc xoay.','Kỹ sư làm trực tiếp trên Revit thay vì dựng lại thủ công; áp dụng trong dự án của Tepsco.']],
+  a:['ArchiCAD reading JSON','Add-in C++ cho ArchiCAD',['Import JSON chứa toạ độ, kích thước, vật liệu, level, hướng.','Tự đặt đối tượng đúng vị trí, hình học và thuộc tính.']],
+  f:['Flash BIM Việt Nam','Bộ plugin Revit cho MEP',['Launcher kết nối web service, quản lý license online.','Plugin MEP tự động hoá thao tác lặp lại; installer đa phiên bản.']],
+  d:['Dirits Solution','Công cụ hỗ trợ BIM trên Revit',['License online/offline, installer đa phiên bản.','Giảm thao tác gán thông số MEP, đồng bộ Family.']],
+  n:['sniplite','Công cụ chụp và ghim màn hình cho Windows',['Lõi chụp và vẽ viết bằng assembly, cả chương trình khoảng 400 KB.','Chụp, chú thích, ghim ảnh, nhận dạng chữ (kể cả bảng), chụp cuộn trang; 8 ngôn ngữ.','Mã nguồn mở MIT: github.com/TruongGiangg/sniplite']],
+  u:['Đại học Giao thông Vận tải','Kỹ sư Tự động hoá thiết kế cầu đường',['Đồ án: add-in tự tạo đối tượng Revit từ mô hình IFC, giảm 60–70% thao tác thiết kế.']]}},
+en:{back:'← Back to home',role:'Autodesk Add-in',loc:'Hanoi, Vietnam',lead:'C# / C++ developer with 3+ years building add-ins for CAD/BIM software. I write tools for Revit, AutoCAD, Civil 3D and ArchiCAD that automate modelling: turning IFC and JSON into native elements, and designing scaffolding, sprinkler networks and MEP systems. I currently work at Formax Technologies on Revit add-ins for Japanese clients.',
+ exp:'Experience',proj:'Selected projects',edu:'Education',skills:'Skills',shint:'Hover or tap a skill to see which projects use it. The small number is the project count.',now:'now',study:'Study',yrs:'yrs',oss:'Open source',
+ hint:'Drag to orbit · click a member',wire:'Wireframe',close:'Close',unavailable:'The 3D model is unavailable.',foot:'Mockup · values in the Properties panel are illustrative.',
+ tb:['Résumé','Drawn by','Scale','Revision','Sheet'],
+ sc:{frame:['Structural frame','Revit · Structural framing','Frame'],scaf:['Scaffolding','Frames, braces, decks, stairs','Scaffold'],fire:['Sprinkler system','Main → branch → heads','Fire'],ifc:['IFC → Revit native','IFC points become columns, beams, slabs','IFC'],json:['JSON → ArchiCAD','Elements placed by coordinates','JSON'],mep:['MEP systems','Pipe runs that connect themselves','MEP'],snip:['sniplite','Capture, select, pin to screen','sniplite'],school:['The way to school','Univ. of Transport and Communications · 2017–2021','Education']},
+ sg:['Languages','CAD/BIM platforms','UI','Delivery & quality','Tools'],
+ cards:{x:['Formax Technologies','Revit add-in developer',['Revit add-ins for Japanese clients, one codebase for Revit 2024–2027 (C#, WPF/MVVM).','Lead developer on two products: automated scaffolding design and sprinkler networks.','Unit tests, code review, issues and merge requests on GitLab.']],
+  h:['Harmony Advanced Technologies','Software developer',['Add-ins for Revit, Civil 3D, AutoCAD (C#) and ArchiCAD (C++) for local and overseas clients.','Project manager on several projects: requirements, task split, delivery.','Launchers, licensing, installers and anti-decompilation for commercial products.','Mentoring interns and writing technical documentation.']],
+  s:['Scaffolding for Revit','Automated scaffolding design and take-off',['Builds scaffolding along wall routes: frames, braces, decks, guardrails, stairs.','Exports the quantity table (集計表) per tier to Excel.','Supports Revit 2024–2027, over 1,000 unit tests.']],
+  p:['Sprinkler network','Automatic sprinkler piping in Revit',['Lays out main → branch → sprinkler heads following the client\'s rules.','Handles elevation, diameter, fittings and connections separately for each pipe role.']],
+  t:['Tepsco IFC Convert','IFC to native Revit elements',['Extracts IFC geometry and creates columns, beams, walls, floors, MEP and railings with exact size and rotation.','Engineers work directly in Revit instead of remodelling by hand; used on Tepsco projects.']],
+  a:['ArchiCAD reading JSON','C++ add-on for ArchiCAD',['Imports JSON with coordinates, sizes, materials, levels and orientation.','Places elements at the right position with correct geometry and properties.']],
+  f:['Flash BIM Vietnam','Revit plugin suite for MEP',['Launcher with web service connection and online licensing.','MEP plugins automating repetitive work; multi-version installer.']],
+  d:['Dirits Solution','BIM tools for Revit',['Online and offline licensing, multi-version installer.','Fewer manual steps for MEP parameters; Family synchronisation.']],
+  n:['sniplite','Screenshot and pin tool for Windows',['Capture and drawing core written in assembly; about 400 KB in total.','Capture, annotate, pin, text recognition (tables too), scrolling capture; 8 languages.','MIT open source: github.com/TruongGiangg/sniplite']],
+  u:['University of Transport and Communications','Engineer, Automated Bridge & Road Design',['Thesis: add-in that creates Revit elements from IFC models, cutting design work by 60–70%.']]}},
+ja:{back:'← ホームへ戻る',role:'Autodesk アドイン開発',loc:'ベトナム・ハノイ',lead:'CAD/BIM ソフトのアドイン開発 3 年以上の C# / C++ エンジニアです。Revit、AutoCAD、Civil 3D、ArchiCAD 上で、IFC・JSON からのネイティブ要素生成や、足場・スプリンクラー・設備の設計を自動化するツールを開発しています。現在は Formax Technologies にて、日本のお客様向けの Revit アドインを担当しています。',
+ exp:'職歴',proj:'主なプロジェクト',edu:'学歴',skills:'スキル',shint:'スキルにカーソルを合わせると、使用したプロジェクトが強調されます。数字はプロジェクト数です。',now:'現在',study:'学業',yrs:'年',oss:'オープンソース',
+ hint:'ドラッグで回転・部材をクリック',wire:'ワイヤーフレーム',close:'閉じる',unavailable:'3D モデルを表示できません。',foot:'モックアップ・プロパティの数値は例示です。',
+ tb:['職務経歴書','作成者','縮尺','改訂','図面番号'],
+ sc:{frame:['構造フレーム','Revit・構造フレーム','フレーム'],scaf:['足場','建枠・ブレース・布板・階段','足場'],fire:['スプリンクラー設備','主管 → 枝管 → ヘッド','消火'],ifc:['IFC → Revit ネイティブ','IFC の点群が柱・梁・床に','IFC'],json:['JSON → ArchiCAD','座標どおりに要素を配置','JSON'],mep:['設備（MEP）','配管ルートが自動で接続','MEP'],snip:['sniplite','キャプチャ・範囲選択・画面に固定','sniplite'],school:['通学路','交通運輸大学・2017–2021','学歴']},
+ sg:['言語','CAD/BIM プラットフォーム','UI','配布・品質','ツール'],
+ cards:{x:['Formax Technologies','Revit アドイン開発者',['日本のお客様向け Revit アドインを開発。1 つのコードで Revit 2024–2027 に対応（C#、WPF/MVVM）。','足場の自動設計とスプリンクラー配管の 2 製品を主担当。','単体テスト、コードレビュー、GitLab での課題・マージリクエスト管理。']],
+  h:['Harmony Advanced Technologies','ソフトウェア開発者',['国内外のお客様向けに Revit・Civil 3D・AutoCAD（C#）、ArchiCAD（C++）のアドインを開発。','複数プロジェクトの PM（要件分析・タスク分担・納品）。','商用製品のランチャー、ライセンス、インストーラー、難読化。','インターンの指導と技術資料の作成。']],
+  s:['Scaffolding（Revit 足場）','足場の自動設計と集計',['壁ルートに沿って建枠・ブレース・布板・手すり・階段を自動配置。','段ごとの集計表を Excel に出力。','Revit 2024–2027 対応、単体テスト 1,000 件以上。']],
+  p:['スプリンクラー配管','Revit でのスプリンクラー自動配管',['お客様の基準に沿って主管 → 枝管 → ヘッドを自動配置。','配管の役割ごとに高さ・口径・継手・接続を個別に処理。']],
+  t:['Tepsco IFC Convert','IFC から Revit ネイティブ要素へ変換',['IFC から形状を抽出し、柱・梁・壁・床・設備・手すりを正確な寸法と回転で自動作成。','手作業で作り直さず Revit 上で直接作業可能に。Tepsco の案件で運用。']],
+  a:['ArchiCAD reading JSON','ArchiCAD 用 C++ アドオン',['座標・寸法・材質・レベル・向きを含む JSON を読み込み。','正しい位置・形状・属性で要素を自動配置。']],
+  f:['Flash BIM ベトナム','設備向け Revit プラグイン群',['Web サービス連携とオンラインライセンス管理のランチャー。','繰り返し作業を自動化する設備プラグイン、複数バージョン対応インストーラー。']],
+  d:['Dirits Solution','Revit 用 BIM 支援ツール',['オンライン／オフラインライセンス、複数バージョン対応インストーラー。','設備パラメータ入力の削減、ファミリの同期。']],
+  n:['sniplite','Windows 用スクリーンショット・ピン留めツール',['キャプチャと描画のコアをアセンブリで実装、全体で約 400 KB。','キャプチャ、注釈、ピン留め、文字認識（表にも対応）、スクロールキャプチャ。8 言語対応。','MIT ライセンスのオープンソース：github.com/TruongGiangg/sniplite']],
+  u:['交通運輸大学','橋梁・道路設計自動化 エンジニア',['卒業制作：IFC モデルから Revit 要素を自動作成するアドイン。設計作業を 60〜70% 削減。']]}}};
+const CARDS=[['exp','x','scaf','10/2025',null,['C#','WPF','Revit API','Unit test','GitLab']],
+ ['exp','h','frame','03/2023','09/2025',['C#','C++','WPF','WinForms','Revit API','AutoCAD .NET','Civil 3D','ArchiCAD SDK','Installer','License','Git','SVN']],
+ ['proj','s','scaf','10/2025',null,['C#','WPF','Revit API','Excel','Unit test']],
+ ['proj','p','fire','10/2025',null,['C#','Revit API','MEP']],
+ ['proj','t','ifc','06/2023','07/2025',['C#','WPF','Revit API','IFC','Material Design']],
+ ['proj','a','json','05/2024','05/2025',['C++','ArchiCAD SDK','JSON']],
+ ['proj','f','mep','02/2024','09/2025',['C#','Revit API','WPF','MEP','Installer','License']],
+ ['proj','d','mep','05/2024','09/2025',['C#','Revit API','WPF','MEP','Installer','License']],
+ ['proj','n','snip','oss',null,['Assembly','Win32','OCR','Git']],
+ ['edu','u','school','2017','2021',['C#','WPF','Revit API','IFC']]];
+const SK=[['C#','C++','Assembly'],['Revit API','AutoCAD .NET','Civil 3D','ArchiCAD SDK','IFC','JSON','MEP'],['WPF','WinForms','Material Design','Win32'],['Installer','License','Unit test','Excel','OCR'],['Git','GitLab','SVN','Visual Studio']];
+
+const SCENE_KEYS = ['frame','scaf','fire','ifc','json','mep','snip','school'];
+const SNIPLITE_REPO = 'github.com/TruongGiangg/sniplite';
+
+function projectText(text) {
+ if (!text.endsWith(SNIPLITE_REPO)) return esc(text);
+ return esc(text.slice(0, -SNIPLITE_REPO.length)) +
+  `<a href="https://${SNIPLITE_REPO}">${SNIPLITE_REPO}</a>`;
+}
+
+export function initCv({ i18n } = {}) {
+ const app = document.querySelector('.cv-app');
+ const doc = document.getElementById('cv-content');
+ const vp = document.getElementById('cv-viewport');
+ const props = document.getElementById('cv-properties');
+ const steps = document.getElementById('cv-steps');
+ const wire = document.getElementById('cv-wire');
+ const hint = document.getElementById('cv-hint');
+ const fallback = document.getElementById('cv-fallback');
+ const title = document.getElementById('cv-scene-title');
+ const description = document.getElementById('cv-scene-description');
+ const header = document.querySelector('.bar');
+ let lang = 'vi', scene = 'frame', t0 = performance.now();
+ let cards = [], activeCard = -1, pinned = null, manualUntil = 0;
+ let onSceneChange = () => {}, setWire = () => {}, refreshProperties = () => {};
+
+ function label() {
+  const [name, subtitle] = T[lang].sc[scene];
+  title.textContent = name;
+  description.textContent = subtitle;
+  for (const button of steps.children) {
+   const active = button.dataset.k === scene;
+   button.setAttribute('aria-pressed', active);
+   if (!active) continue;
+   const { left, right } = button.getBoundingClientRect();
+   const bounds = steps.getBoundingClientRect();
+   if (left < bounds.left) steps.scrollLeft += left - bounds.left;
+   if (right > bounds.right) steps.scrollLeft += right - bounds.right;
+  }
+ }
+
+ function selectScene(key, cardIndex = -1) {
+  if (activeCard !== cardIndex) {
+   cards[activeCard]?.classList.remove('cv-current');
+   cards[cardIndex]?.classList.add('cv-current');
+   activeCard = cardIndex;
+  }
+  if (key === scene) return;
+  scene = key;
+  onSceneChange(key);
+  label();
+ }
+
+ function highlight(skill) {
+  for (const card of cards) {
+   const matches = !!skill && card.dataset.tags.split('|').includes(skill);
+   card.classList.toggle('cv-dimmed', !!skill && !matches);
+   card.classList.toggle('cv-match', matches);
+   for (const tag of card.querySelectorAll('.cv-tags i')) {
+    tag.classList.toggle('cv-active', tag.textContent === skill);
+   }
+  }
+  for (const button of doc.querySelectorAll('[data-sk]')) {
+   button.setAttribute('aria-pressed', button.dataset.sk === pinned);
+  }
+ }
+
+ function render() {
+  lang = Object.hasOwn(T, i18n?.lang) ? i18n.lang : 'vi';
+  const L = T[lang];
+ const card=([sec,k,sc,a,b,tags])=>{const [t,s,li]=L.cards[k];return `<article class="cv-card" data-scene="${sc}" data-tags="${esc(tags.join('|'))}"><div class="cv-card-head"><h3>${esc(t)}</h3><span class="cv-date">${a==='oss'?esc(L.oss):esc(a)+' – '+esc(b||L.now)}</span></div><p class="cv-card-sub">${esc(s)}</p><ul>${li.map(x=>`<li>${projectText(x)}</li>`).join('')}</ul><div class="cv-tags">${tags.map(x=>`<i>${esc(x)}</i>`).join('')}</div></article>`};
+ const sec=n=>CARDS.filter(c=>c[0]===n).map(card).join('');
+ // dimension: 2017 study → 2021 → 03/2023 work → now (2026), scaled to percent of width
+ const p=y=>+((y-2017)/(2026.95-2017)*100).toFixed(2);
+ doc.innerHTML=`<h1>Nguyễn Trường Giang</h1>
+ <p class="cv-role"><b>C# / C++ Developer</b> · ${esc(L.role)}</p>
+ <div class="cv-contact"><a href="mailto:ntgiangg3007@gmail.com">ntgiangg3007@gmail.com</a><span>${esc(L.loc)}</span></div>
+ <div class="cv-dimension" aria-hidden="true"><i style="left:0;width:${p(2021)}%"></i><i style="left:${p(2023.17)}%;width:${(p(2025.7)-p(2023.17)).toFixed(2)}%"></i><i style="left:${p(2025.78)}%;width:${(100-p(2025.78)).toFixed(2)}%"></i>
+  <span style="left:0;transform:none">2017</span><span style="left:${p(2021)}%">2021</span><span style="left:${p(2023.17)}%">03/2023</span><span style="left:${p(2025.78)}%">10/2025</span>
+  <b style="left:${p(2019)}%">${esc(L.study)} · 4 ${esc(L.yrs)}</b><b style="left:${p(2024.45)}%">Harmony</b><b style="right:0;left:auto;transform:none">Formax</b></div>
+ <p class="cv-lead">${esc(L.lead)}</p>
+ <h2>${esc(L.exp)}</h2><div>${sec('exp')}</div>
+ <h2>${esc(L.proj)}</h2><div>${sec('proj')}</div>
+ <h2>${esc(L.edu)}</h2><div>${sec('edu')}</div>
+ <h2>${esc(L.skills)}</h2><p class="cv-skill-hint">${esc(L.shint)}</p>
+ <div class="cv-skills">${SK.map((g,i)=>`<section class="cv-skill-group"><h4>${esc(L.sg[i])}</h4><div class="cv-chips">${g.map(k=>{const n=CARDS.filter(c=>c[5].includes(k)).length;return `<button data-sk="${esc(k)}">${esc(k)}${n?`<small>${n}</small>`:''}</button>`}).join('')}</div></section>`).join('')}</div>
+ <div class="cv-title-block"><div class="cv-title-row"><span>Nguyễn Trường Giang · ${esc(L.tb[0])}</span><span>C# / C++ · BIM</span></div>
+  <div><small>${esc(L.tb[1])}</small>NTG</div><div><small>${esc(L.tb[2])}</small>1 : 1</div><div><small>${esc(L.tb[3])}</small>2026.12</div><div><small>${esc(L.tb[4])}</small>CV-001</div></div>
+ <p class="cv-note">${esc(L.foot)}</p>`;
+
+  cards = [...doc.querySelectorAll('.cv-card')];
+  cards[activeCard]?.classList.add('cv-current');
+  steps.innerHTML = SCENE_KEYS.map(key =>
+   `<button type="button" class="cv-button" data-k="${key}">${esc(L.sc[key][2])}</button>`
+  ).join('');
+  hint.textContent = L.hint;
+  wire.textContent = L.wire;
+  fallback.textContent = L.unavailable;
+  label();
+  highlight(pinned);
+  refreshProperties();
+ }
+
+ doc.addEventListener('pointerover', event => {
+  const chip = event.target.closest('[data-sk]');
+  if (chip && !pinned) highlight(chip.dataset.sk);
+ });
+ doc.addEventListener('pointerout', event => {
+  const chip = event.target.closest('[data-sk]');
+  if (chip && !chip.contains(event.relatedTarget) && !pinned) highlight(null);
+ });
+ doc.addEventListener('click', event => {
+  const chip = event.target.closest('[data-sk]');
+  if (chip) {
+   pinned = pinned === chip.dataset.sk ? null : chip.dataset.sk;
+   highlight(pinned);
+   return;
+  }
+  const card = event.target.closest('.cv-card');
+  if (card && !event.target.closest('a')) {
+   manualUntil = performance.now() + 900;
+   selectScene(card.dataset.scene, cards.indexOf(card));
+  }
+ });
+ steps.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  manualUntil = performance.now() + 900;
+  selectScene(button.dataset.k);
+ });
+ wire.addEventListener('click', () => {
+  const enabled = app.classList.toggle('cv-wire');
+  wire.setAttribute('aria-pressed', enabled);
+  setWire(enabled);
+ });
+
+ function updateSceneFromScroll() {
+  if (performance.now() < manualUntil) return;
+  if (scrollY < 80) {
+   selectScene('frame');
+   return;
+  }
+  const headerBottom = header.getBoundingClientRect().bottom;
+  const stacked = matchMedia('(width < 900px)').matches;
+  const viewportBottom = stacked ? vp.getBoundingClientRect().bottom : headerBottom;
+  const visibleTop = Math.max(headerBottom, viewportBottom);
+  const focusY = visibleTop + (innerHeight - visibleTop) * .45;
+  let nearest = -1, distance = Infinity;
+  for (const [index, card] of cards.entries()) {
+   const { top, bottom } = card.getBoundingClientRect();
+   const delta = Math.max(top - focusY, focusY - bottom, 0);
+   if (delta >= distance) continue;
+   nearest = index;
+   distance = delta;
+  }
+  if (nearest >= 0) selectScene(cards[nearest].dataset.scene, nearest);
+ }
+
+ let scrollFrame = 0;
+ const queueSceneUpdate = () => {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+   scrollFrame = 0;
+   updateSceneFromScroll();
+  });
+ };
+ render();
+ i18n?.onChange(render);
+ addEventListener('scroll', queueSceneUpdate, { passive:true });
+ addEventListener('resize', queueSceneUpdate);
+ addEventListener('pageshow', queueSceneUpdate);
+ queueSceneUpdate();
+
+ return {
+  mount(THREE) {
+   if (!THREE || !mountScene(THREE)) {
+    fallback.hidden = false;
+    return;
+   }
+   wire.disabled = false;
+   hint.hidden = false;
+   vp.classList.add('cv-interactive');
+  }
+ };
+
+ function mountScene(THREE) {
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let R;
+ try {
+  R = new THREE.WebGLRenderer({antialias:true, alpha:true});
+ } catch {
+  return false;
+ }
+ R.domElement.setAttribute('aria-hidden', 'true');
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+ vp.prepend(R.domElement);
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(32,1,.1,300);
+ const sky=new THREE.HemisphereLight(0xffffff,0xb8b2a8,.75);S.add(sky);
+ const sun=new THREE.DirectionalLight(0xfff4e6,1.5);sun.position.set(14,24,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,far:70});sun.shadow.bias=-.0005;S.add(sun);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.18}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
+ const grid=new THREE.GridHelper(40,40,0x8a8a8a,0x8a8a8a);grid.material.transparent=true;grid.material.opacity=.14;S.add(grid);
+ const M=(c,r=.75,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+ const concrete=M(0xd3cec6),slab=M(0xe9e6e0,.9),steel=M(0x4a5566,.45,.4),glass=new THREE.MeshStandardMaterial({color:0x9fb8c8,roughness:.1,transparent:true,opacity:.45}),me=M(0xf25a1d,.5),pipe=M(0x2f7fbf,.35,.3),duct=M(0xb7bec7,.5,.5),sel=new THREE.MeshStandardMaterial({color:0xf25a1d,emissive:0x5a1800,roughness:.5});
+ const mats=[concrete,slab,steel,glass,me,pipe,duct,sel];setWire=on=>mats.forEach(m=>{m.wireframe=on;m.needsUpdate=true});ground.visible=true;
+ const groups={};SCENE_KEYS.forEach(k=>{groups[k]=new THREE.Group();S.add(groups[k])});
+ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+ const add=(k,geo,mat,pos,o={})=>{const m=new THREE.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;const g=new THREE.Group();g.add(m);g.position.copy(pos);if(o.q)g.quaternion.copy(o.q);
+  m.userData={p:o.p,base:mat};g.userData={l:o.l||0,from:o.from,kind:o.kind,m};groups[k].add(g);return g};
+ const frame=k=>{const NX=4,NZ=3,NY=4,SP=3.2,H=3,ox=(NX-1)*SP/2,oz=(NZ-1)*SP/2;
+  for(let y=0;y<NY;y++){
+   for(let x=0;x<NX;x++)for(let z=0;z<NZ;z++){const mine=y==NY-1&&x==NX-1&&z==0;const g=new THREE.BoxGeometry(.4,H,.4);g.translate(0,H/2,0);
+    add(k,g,mine?me:concrete,V(x*SP-ox,y*H,z*SP-oz),{l:y,kind:'col',p:mine?{Family:'Nguyễn Trường Giang',Type:'C# / C++ Developer',Company:'Formax Technologies',Since:'10/2025',Location:'Hà Nội'}:{Family:'Concrete Column',Type:'400 × 400',Level:'L'+(y+1),Height:H*1000+' mm'}})}
+   for(let x=0;x<NX-1;x++)for(let z=0;z<NZ;z++)add(k,new THREE.BoxGeometry(SP,.45,.3),concrete,V(x*SP-ox+SP/2,(y+1)*H-.22,z*SP-oz),{l:y+.35,kind:'beam',p:{Family:'Concrete Beam',Type:'300 × 450',Level:'L'+(y+1),Span:SP*1000+' mm'}});
+   for(let x=0;x<NX;x++)for(let z=0;z<NZ-1;z++)add(k,new THREE.BoxGeometry(.3,.45,SP),concrete,V(x*SP-ox,(y+1)*H-.22,z*SP-oz+SP/2),{l:y+.35,kind:'beam',p:{Family:'Concrete Beam',Type:'300 × 450',Level:'L'+(y+1),Span:SP*1000+' mm'}});
+   add(k,new THREE.BoxGeometry((NX-1)*SP+.6,.18,(NZ-1)*SP+.6),slab,V(0,(y+1)*H+.09,0),{l:y+.6,kind:'slab',p:{Family:'Floor',Type:'Slab 180',Level:'L'+(y+1)}});
+   if(y<NY-1)add(k,new THREE.BoxGeometry((NX-1)*SP,H-.6,.06),glass,V(0,y*H+H/2,oz+.25),{l:y+.8,kind:'slab'})}};
+ frame('frame');frame('ifc');
+ // IFC: a point cloud per member that resolves into the solid
+ groups.ifc.children.forEach(g=>{const geo=g.userData.m.geometry,pts=[];geo.computeBoundingBox();const b=geo.boundingBox;for(let i=0;i<40;i++)pts.push(b.min.x+Math.random()*(b.max.x-b.min.x),b.min.y+Math.random()*(b.max.y-b.min.y),b.min.z+Math.random()*(b.max.z-b.min.z));
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));const p=new THREE.Points(pg,new THREE.PointsMaterial({color:0xf25a1d,size:.09,transparent:true}));g.add(p);g.userData.pts=p});
+ // JSON: a small house whose parts fly to their coordinates
+ let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;const far=()=>V((rnd()-.5)*30,10+rnd()*10,(rnd()-.5)*30);
+ const W=9,D=6.5,Hh=3;
+ [0,1].forEach(y=>{add('json',new THREE.BoxGeometry(W+.4,.25,D+.4),slab,V(0,y*Hh+.12,0),{l:y*1.4,from:far(),p:{Element:'Slab',Story:y+1,'z':y*Hh*1000+' mm',Source:'model.json'}});
+  [[0,-D/2,W,.25],[0,D/2,W,.25],[-W/2,0,.25,D],[W/2,0,.25,D]].forEach(([x,z,w,d],i)=>add('json',new THREE.BoxGeometry(w,Hh-.25,d),y==1&&i==0?me:concrete,V(x,y*Hh+Hh/2+.12,z),{l:y*1.4+.25+i*.18,from:far(),p:y==1&&i==0?{Element:'Wall',Author:'Nguyễn Trường Giang',Tool:'ArchiCAD Add-on (C++)',Source:'model.json'}:{Element:'Wall',Story:y+1,'x':Math.round(x*1000)+' mm',Source:'model.json'}}))});
+ const roof=new THREE.ConeGeometry(6.6,2.4,4);roof.rotateY(Math.PI/4);roof.scale(1,1,.75);add('json',roof,steel,V(0,2*Hh+1.35,0),{l:3.2,from:far(),p:{Element:'Roof',Story:'Roof',Source:'model.json'}});
+ // MEP: pipe run + duct, segments grow along the route
+ const run=(pts,r,mat,base,sys)=>pts.slice(1).forEach((b,i)=>{const a=pts[i],len=a.distanceTo(b),g=new THREE.CylinderGeometry(r,r,len,20);g.translate(0,len/2,0);
+  add('mep',g,mat,a,{q:new THREE.Quaternion().setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize()),l:base+i*.55,kind:'grow',p:{System:sys,Size:r>.3?'DN100':'DN50',Length:Math.round(len*1000)+' mm',Segment:'#'+(i+1)}});
+  if(i)add('mep',new THREE.SphereGeometry(r*1.25,20,14),mat,a,{l:base+i*.55-.08,kind:'pop',p:{Family:'Elbow 90°',System:sys}})});
+ run([V(-8,.6,-4),V(-1,.6,-4),V(-1,.6,3),V(-1,5,3),V(6,5,3),V(6,5,-3)],.32,pipe,0,'Cold Water');
+ run([V(-8,1.6,-2),V(2,1.6,-2),V(2,1.6,4),V(2,7,4)],.2,me,.5,'Hot Water');
+ const dg=new THREE.BoxGeometry(14,1,1.4);add('mep',dg,duct,V(0,7.6,-1),{l:2.6,kind:'grow',p:{System:'Supply Air',Size:'1400 × 1000'}});
+ [-5,0,5].forEach((x,i)=>{add('mep',new THREE.BoxGeometry(.9,.25,.9),steel,V(x,7,-1),{l:3+i*.2,kind:'pop',p:{Family:'Air Terminal',Flow:'250 L/s'}})});
+
+ const ease=k=>1-(1-k)**3,cl=v=>Math.max(0,Math.min(1,v));
+ // ---- Scaffolding: frames, braces, decks and a stair along a building wall
+ const scafGreen=M(0x3f7d5a,.5,.3),plank=M(0xb8bcc2,.55,.5),wall=M(0xddd8cf,.9);
+ mats.push(scafGreen,plank,wall);
+ add('scaf',new THREE.BoxGeometry(16,9,4),wall,V(0,4.5,-3.2),{l:0,kind:'pop'});
+ const BX=6,BY=4,BW=1.829*1.4,LH=1.7*1.3,FW=1.219*1.1,x0=-BX*BW/2;
+ for(let y=0;y<BY;y++){
+  for(let b=0;b<=BX;b++){const x=x0+b*BW;[0,FW].forEach(z=>{const g=new THREE.CylinderGeometry(.06,.06,LH,10);g.translate(0,LH/2,0);add('scaf',g,scafGreen,V(x,y*LH,z),{l:y*.9+b*.05,kind:'col',p:{Family:'N28_KhungDung',Type:'A4055B_W1219_H1700',品名:'鳥居型建枠 W1219×H1700',段:(y+1)+'段目'}})});
+   add('scaf',new THREE.BoxGeometry(.07,.07,FW),scafGreen,V(x,(y+1)*LH-.15,FW/2),{l:y*.9+.2,kind:'pop'})}
+  for(let b=0;b<BX;b++){const x=x0+b*BW+BW/2,len=Math.hypot(BW,LH);
+   [1,-1].forEach(sg=>{const br=add('scaf',new THREE.BoxGeometry(len,.05,.05),y==BY-1&&b==0?me:steel,V(x,y*LH+LH/2,FW+.08),{l:y*.9+.35,kind:'pop',p:y==BY-1&&b==0?{Family:'N28_GiangCheo',Author:'Nguyễn Trường Giang',Product:'Scaffolding for Revit',Since:'10/2025'}:{Family:'N28_GiangCheo',Type:'A14_1829_1219',品名:'交叉筋違 1829×1219',段:(y+1)+'段目'}});br.rotation.z=sg*Math.atan2(LH,BW)});
+   if(!(b==BX-1&&y<BY-1))add('scaf',new THREE.BoxGeometry(BW-.06,.06,FW-.1),plank,V(x,(y+1)*LH,FW/2),{l:y*.9+.5,kind:'pop',p:{Family:'N28_VanSan',Type:'N6_500_1829',品名:'鋼製布板 500×1829',段:(y+1)+'段目'}})}
+  // stair flight inside the last bay
+  const sx=x0+(BX-1)*BW+BW/2,st=new THREE.BoxGeometry(Math.hypot(BW*.8,LH),.08,FW*.7);const s1=add('scaf',st,me,V(sx,y*LH+LH/2,FW/2),{l:y*.9+.6,kind:'pop',p:{Family:'N28_CauThang',品名:'アルミ階段枠',段:(y+1)+'段目'}});s1.rotation.z=(y%2?-1:1)*Math.atan2(LH,BW*.8)}
+ // ---- Fire: sprinkler network under a ceiling, water after it is built
+ const red=M(0xc62b22,.45,.35),brass=M(0xc9a24a,.35,.7),water=new THREE.MeshStandardMaterial({color:0x5aa9e6,transparent:true,opacity:.75,roughness:.1});
+ mats.push(red,brass,water);
+ add('fire',new THREE.BoxGeometry(18,.25,12),glass,V(0,6.4,0),{l:0,kind:'pop'});
+ const pipeRun=(a,b,r,l,p)=>{const len=a.distanceTo(b),g=new THREE.CylinderGeometry(r,r,len,16);g.translate(0,len/2,0);return add('fire',g,red,a,{q:new THREE.Quaternion().setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize()),l,kind:'grow',p})};
+ pipeRun(V(-9,0,-5),V(-9,5.8,-5),.28,.2,{Role:'Riser 立管',Size:'DN100'});
+ pipeRun(V(-9,5.8,-5),V(8,5.8,-5),.26,.5,{Role:'Main 主管',Size:'DN100',Elevation:'CH −600'});
+ const heads=[];
+ [-6,-2,2,6].forEach((x,i)=>{pipeRun(V(x,5.8,-5),V(x,5.8,4.5),.14,1+i*.25,{Role:'Branch 枝管',Size:'DN32'});
+  [-3,0,3].forEach((z,j)=>{const h=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,.35,10),brass),d=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.04,16),brass);d.position.y=-.2;h.add(c,d);
+   const g=add('fire',new THREE.CylinderGeometry(.05,.05,.3,8),red,V(x,5.55,z),{l:1.6+i*.25+j*.1,kind:'pop',p:{Role:'Sprinkler head',Type:'K80 · 72°C',Coverage:'≤ 10 m²',Spacing:'3.0 × 4.0 m'}});h.position.y=-.3;g.add(h);heads.push(g)})});
+ const drops=[];for(let i=0;i<180;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.05,6,4),water);d.userData={kind:'sel',h:heads[i%heads.length],o:Math.random(),a:Math.random()*Math.PI*2,r:Math.random()*1.6};d.visible=false;groups.fire.add(d);drops.push(d)}
+ // ---- sniplite: a monitor, a selection being drawn, pinned shots floating out
+ const dark=M(0x22262c,.4,.2),screen=new THREE.MeshStandardMaterial({color:0xf3f4f6,roughness:.4,emissive:0x202020}),blue=M(0x1677e5,.5),win=M(0xffffff,.6);
+ mats.push(dark,screen,blue,win);
+ add('snip',new THREE.BoxGeometry(12,7.2,.4),dark,V(0,4.6,0),{l:0,kind:'pop',p:{Tool:'sniplite',Core:'x64 assembly',Size:'≈ 400 KB',License:'MIT'}});
+ add('snip',new THREE.BoxGeometry(11.3,6.5,.05),screen,V(0,4.6,.22),{l:.1,kind:'pop'});
+ add('snip',new THREE.BoxGeometry(1.2,1.4,.6),dark,V(0,.7,0),{l:0,kind:'pop'});add('snip',new THREE.BoxGeometry(4,.15,2),dark,V(0,.07,0),{l:0,kind:'pop'});
+ [[-3,5.6,4,2.6,blue],[1.8,3.6,5,3,win],[-2.6,2.9,3.2,1.6,win]].forEach(([x,y,w,h,m],i)=>add('snip',new THREE.BoxGeometry(w,h,.04),m,V(x,y,.27),{l:.3+i*.15,kind:'pop'}));
+ const selG=new THREE.Group();selG.position.set(-.6,4.3,.32);groups.snip.add(selG);selG.userData={l:1.2,kind:'sel',m:null};
+ [[0,1.3,4.6,.06],[0,-1.3,4.6,.06],[-2.3,0,.06,2.6],[2.3,0,.06,2.6]].forEach(([x,y,w,h])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,.04),me);b.position.set(x,y,0);selG.add(b)});
+ [[-4.5,6.5,3.4,2.1,2.2],[5.2,7.2,2.8,1.8,2.7],[4.2,2,3,2,3.1]].forEach(([x,y,w,h,l],i)=>{const g=add('snip',new THREE.BoxGeometry(w,h,.08),i==0?me:win,V(x,y,2.6+i*.6),{l,kind:'fly',from:V(-.6,4.3,.4),p:{Pin:'#'+(i+1),Shortcut:i==0?'F3':'Ctrl+T',Zoom:'mouse wheel'}});g.userData.bob=i})
+ // ---- school: a student walking along the road to the university
+ const road=M(0x5c6068,.9),grass=M(0x9cc47a,.95),red2=M(0xb8433a,.7),skin=M(0xe6b796,.8),shirt=M(0xffffff,.8),pants=M(0x2b3442,.8),leaf=M(0x5e9b4f,.9),trunk=M(0x7a5a3c,.9);
+ mats.push(road,grass,red2,skin,shirt,pants,leaf,trunk);
+ add('school',new THREE.BoxGeometry(30,.05,3),road,V(0,.03,2),{l:0,kind:'pop'});
+ add('school',new THREE.BoxGeometry(30,.04,9),grass,V(0,.02,-4),{l:0,kind:'pop'});
+ add('school',new THREE.BoxGeometry(11,5,5),wall,V(7,2.5,-5),{l:.2,kind:'col',p:{Building:'Đại học Giao thông Vận tải',Major:'Tự động hoá thiết kế cầu đường',Years:'2017 – 2021'}});
+ for(let i=0;i<4;i++)add('school',new THREE.BoxGeometry(1.3,1,.06),glass,V(3.6+i*2.3,3.3,-2.47),{l:.5,kind:'pop'}),add('school',new THREE.BoxGeometry(1.3,1,.06),glass,V(3.6+i*2.3,1.6,-2.47),{l:.5,kind:'pop'});
+ add('school',new THREE.BoxGeometry(11.6,.4,5.6),red2,V(7,5.2,-5),{l:.4,kind:'pop'});
+ add('school',new THREE.CylinderGeometry(.05,.05,6,8),steel,V(1,3,-1.5),{l:.5,kind:'col'});
+ const flag=add('school',new THREE.BoxGeometry(1.4,.9,.03),me,V(1.7,5.5,-1.5),{l:.7,kind:'pop'});
+ [-11,-7,-3].forEach((x,i)=>{add('school',new THREE.CylinderGeometry(.15,.2,1.6,8),trunk,V(x,.8,-.8),{l:.3+i*.1,kind:'col'});add('school',new THREE.SphereGeometry(1.1,14,10),leaf,V(x,2.2,-.8),{l:.45+i*.1,kind:'pop'})});
+ const kid=new THREE.Group(),part=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;kid.add(m);return m};
+ const body=part(new THREE.BoxGeometry(.55,.75,.32),shirt,0,1.35,0);part(new THREE.SphereGeometry(.26,16,12),skin,0,2,0);part(new THREE.SphereGeometry(.27,16,12,0,Math.PI*2,0,Math.PI/2),pants,0,2.05,0);
+ part(new THREE.BoxGeometry(.45,.55,.22),me,0,1.42,-.27);
+ const leg=x=>{const p=new THREE.Group();p.position.set(x,.98,0);const m=new THREE.Mesh(new THREE.BoxGeometry(.2,.9,.22),pants);m.position.y=-.45;m.castShadow=true;p.add(m);kid.add(p);return p};
+ const arm=x=>{const p=new THREE.Group();p.position.set(x,1.68,0);const m=new THREE.Mesh(new THREE.BoxGeometry(.14,.65,.16),shirt);m.position.y=-.32;m.castShadow=true;p.add(m);kid.add(p);return p};
+ const legs=[leg(-.14),leg(.14)],arms=[arm(-.36),arm(.36)];
+ body.userData={p:{Name:'Nguyễn Trường Giang',School:'ĐH Giao thông Vận tải',Major:'Tự động hoá thiết kế cầu đường',Years:'2017 – 2021',Thesis:'IFC → Revit add-in'},base:shirt};
+ kid.rotation.y=Math.PI/2;kid.userData={l:0,kind:'kid',m:body,tick:t=>{const x=-13+((t*1.6)%16),ph=t*7;kid.position.set(Math.min(x,2.2),0,2);const walk=x<2.2?1:0;
+  legs[0].rotation.x=Math.sin(ph)*.6*walk;legs[1].rotation.x=-Math.sin(ph)*.6*walk;arms[0].rotation.x=-Math.sin(ph)*.5*walk;arms[1].rotation.x=Math.sin(ph)*.5*walk;kid.position.y=Math.abs(Math.sin(ph))*.06*walk}};
+ groups.school.add(kid);flag.userData.tick=t=>{flag.rotation.y=Math.sin(t*3)*.25};
+ groups.fire.userData.tick=t=>{const on=t>3.6;for(const d of drops){d.visible=on;if(!on)continue;const u=d.userData,k=(t*.7+u.o)%1,h=u.h.position;d.position.set(h.x+Math.cos(u.a)*u.r*k,5.1-k*5,h.z+Math.sin(u.a)*u.r*k)}};
+ groups.snip.userData.tick=t=>{const k=ease(cl((t-1.2)/.8));selG.scale.set(k||.001,k||.001,1);selG.visible=k>0};
+
+ const views={frame:[V(18,13,20),V(0,5,0)],ifc:[V(-17,11,19),V(0,5,0)],json:[V(14,9,15),V(0,3,0)],mep:[V(16,13,17),V(0,3.5,0)],scaf:[V(-14,10,24),V(0,4,0)],fire:[V(14,3,16),V(0,4.2,0)],snip:[V(6,5.5,17),V(0,4,0)],school:[V(-3,6,21),V(-3,1.5,0)]};
+ let camPos=views.frame[0].clone(),camTgt=views.frame[1].clone(),yaw=0,pitch=0,drag=null,moved=0,pick=null;
+ const clear=()=>{if(pick){pick.material=pick.userData.base;pick=null}props.hidden=true};
+ onSceneChange=k=>{t0=performance.now();yaw=pitch=0;clear();for(const g in groups)groups[g].visible=g===k};
+ for(const g in groups)groups[g].visible=g===scene;
+ vp.addEventListener('pointerdown',e=>{if(e.target.closest('button,.cv-properties,.cv-steps'))return;drag=[e.clientX,e.clientY,yaw,pitch];moved=0;vp.setPointerCapture(e.pointerId)});
+ vp.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));yaw=drag[2]-dx*.006;pitch=Math.max(-.35,Math.min(.5,drag[3]+dy*.004))});
+ vp.addEventListener('lostpointercapture',()=>{drag=null});
+ const ray=new THREE.Raycaster();
+ vp.addEventListener('pointerup',e=>{const was=drag;drag=null;if(!was||moved>5)return;const r=vp.getBoundingClientRect();
+  ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},C);
+  const hit=ray.intersectObjects(groups[scene].children.map(g=>g.userData&&g.userData.m).filter(m=>m&&m.userData.p&&m.visible&&m.parent.visible))[0];clear();if(!hit)return;
+  pick=hit.object;pick.material=sel;showProperties()});
+ const showProperties=()=>{props.innerHTML=`<header>Properties<button aria-label="${esc(T[lang].close)}">×</button></header>`+Object.entries(pick.userData.p).map(([k,v])=>`<div><span>${esc(k)}</span>${esc(v)}</div>`).join('');props.hidden=false};
+ refreshProperties=()=>{if(pick)showProperties()};
+ props.addEventListener('click',e=>{if(e.target.closest('button'))clear()});
+ const size=()=>{const w=vp.clientWidth,h=vp.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<h?44:32;C.updateProjectionMatrix()};
+ const ro=new ResizeObserver(size);ro.observe(vp);size();
+  const loop=now=>{const t=reduce?99:(now-t0)/1000,idle=reduce?0:now/1000;
+  const [vp0,vt]=views[scene];camTgt.lerp(vt,.06);
+  const off=vp0.clone().sub(vt),rad=off.length()*(C.aspect<1?1.5:1),a0=Math.atan2(off.x,off.z)+yaw+(drag||reduce?0:Math.sin(idle*.25)*.12),e0=Math.asin(off.y/rad)+pitch;
+  camPos.lerp(V(Math.sin(a0)*Math.cos(e0)*rad,Math.sin(e0)*rad,Math.cos(a0)*Math.cos(e0)*rad).add(vt),.08);C.position.copy(camPos);C.lookAt(camTgt);
+  for(const g of groups[scene].children){const u=g.userData;
+   if(scene==='json'){const k=ease(cl((t-u.l*.4)/.9));if(!u.home)u.home=g.position.clone();g.position.lerpVectors(u.from,u.home,k);g.visible=k>0;g.rotation.y=(1-k)*1.5}
+   else if(scene==='mep'){const k=ease(cl((t-u.l)/.6));g.visible=k>0;if(u.kind==='grow')g.scale.set(1,k||.001,1);else g.scale.setScalar(k||.001)}
+   else if(scene==='ifc'){const p=cl((t-u.l*.25)/.5),k=ease(cl((t-1.8-u.l*.3)/.6));g.visible=p>0;u.pts.material.opacity=1-k;u.pts.visible=k<1;u.m.visible=k>0;u.m.scale.setScalar(k||.001)}
+   else if(u.kind==='fly'){const k=ease(cl((t-u.l)/.8));if(!u.home)u.home=g.position.clone();g.position.lerpVectors(u.from,u.home,k);g.position.y+=Math.sin(t*1.4+u.bob)*.12*k;g.visible=k>0;g.scale.setScalar(.3+.7*k);g.rotation.y=Math.sin(t*.8+u.bob)*.15}
+   else if(u.kind==='sel'||u.kind==='kid'){}
+   else{const k=ease(cl((t-u.l*.4)/.55));g.visible=k>0;(u.kind==='col'||u.kind==='grow')?g.scale.set(1,k||.001,1):g.scale.setScalar(scene==='frame'?.6+.4*k:(k||.001))}
+   if(u.tick)u.tick(t)}
+  if(groups[scene].userData.tick)groups[scene].userData.tick(t);
+  R.render(S,C);requestAnimationFrame(loop)};
+ const applyTheme = () => {
+  const night = document.documentElement.dataset.theme === 'night';
+  const styles = getComputedStyle(vp);
+  const token = name => styles.getPropertyValue(name).trim();
+  me.color.setStyle(token('--orange'));
+  sel.color.copy(me.color);
+  sel.emissive.copy(me.color).multiplyScalar(.22);
+  pipe.color.setStyle(token('--blue'));
+  sky.groundColor.setStyle(token('--paper-2'));
+  sky.intensity = night ? 1.15 : .75;
+  sun.color.set(night ? 0xb3d0ff : 0xfff4e6);
+  sun.intensity = night ? 1.3 : 1.5;
+  concrete.color.set(night ? 0x8da6c2 : 0xc1ad99);
+  slab.color.set(night ? 0x9bb1c9 : 0xd7c6b4);
+  steel.color.set(night ? 0x7796bc : 0x4a5566);
+  grid.material.color.setStyle(token('--blue'));
+  grid.material.opacity = night ? .32 : .18;
+ };
+ new MutationObserver(applyTheme).observe(document.documentElement, {
+  attributes:true, attributeFilter:['data-theme']
+ });
+ applyTheme();
+ requestAnimationFrame(loop);
+ return true;
+ }
+}

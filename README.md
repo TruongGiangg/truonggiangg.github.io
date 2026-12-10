@@ -17,6 +17,7 @@ Mở [http://localhost:8765/](http://localhost:8765/) trong trình duyệt.
 | Đường dẫn | Nội dung |
 | --- | --- |
 | `index.html` | Markup, nội dung tiếng Việt và các liên kết CSS, JavaScript |
+| `cv.html` | CV Việt, Anh, Nhật với tám cảnh 3D tương tác |
 | `css/` | Kiểu dùng chung, bố cục, thành phần, từng khu vực và hiệu ứng |
 | `js/main.js` | Thứ tự khởi tạo các tính năng |
 | `js/core/` | Cấu hình, ngôn ngữ, bộ tải trang và giao diện ngày/đêm |
