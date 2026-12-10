@@ -1,5 +1,8 @@
 // Japanese translations for site and app labels.
 export const JA = {
+  "mail.subject":"自動化ツールの作成について","mail.body":"Giang 様\r\n\r\n繰り返し行っている作業：\r\nお使いのソフトウェアとバージョン：\r\nサンプルファイルの概要（添付は不要です）：\r\n希望納期：\r\n",
+  "visit.count":"{n} 回表示",
+  "stats.sprinklers":"スプリンクラー","stats.pipes":"配管","stats.bridge":"橋梁の部材","stats.scaffold":"足場部材","stats.caption":"上のデモモデルの数値です。",
     "bridge.xray":"鉄筋を表示","bridge.elev":"立面","bridge.hint":"部材をクリックすると名称とコンクリート量が表示されます。","bridge.note":"鉄筋は形状から自動配置した参考表示で、構造設計ではありません。","bridge.i.part":"{name} ・ コンクリート {vol} m³",
   "bridge.l.pile":"杭","bridge.l.abut":"橋台","bridge.l.pier":"橋脚","bridge.l.girder":"桁・床版","bridge.l.deck":"C30 床版層","bridge.l.approach":"踏掛版","bridge.l.road":"舗装・路面標示","bridge.l.bearing":"支承・伸縮装置","bridge.l.rail":"高欄","bridge.l.slope":"盛土","bridge.l.rebar":"鉄筋",
   "pccc.layers":"表示レイヤー","lab.soon":"このプロジェクトの3Dモデルは近日追加します。","pccc.loading":"モデルを読み込み中…","pccc.fail":"モデルを読み込めませんでした。","pccc.iso":"3D","pccc.top":"平面",
@@ -24,7 +27,7 @@ export const JA = {
   "story.5h":"仕上げて納品","story.5p":"完成したモデルをチェックし、IFC で書き出して納品します。","story.hint":"スクロールで建物を組み立てる ↓",
   "st.live":"運用中","st.dev":"開発中","st.soon":"近日公開","st.rel":"公開中","ph.img":"イメージ · 1400 × 600",
   "t1.h":"スプリンクラーヘッド自動配置","t1.p":"部屋の形状と必要な間隔から、Revit 上にスプリンクラーヘッドを自動配置。1 つずつ手で置く必要はありません。",
-  "t2.h":"橋梁鉄筋の自動配置","t2.p":"Revit の部材形状から、橋脚梁・桁・橋台・橋脚の鉄筋を自動で配置します。",
+  "t2.h":"Revit の桁橋モデル","t2.p":"Revit で作成した 2 径間の桁橋モデルです。部材をクリックすると名称とコンクリート量を表示します。鉄筋の自動配置は開発中です。",
   "t3.p":"モデルを VN2000 座標系へ移動し、ワンコマンドで IFC を出力します。","t4.p":"現場の点群上に足場と朝顔を配置した Revit モデルです。","scaf.hint":"部材をクリックすると名称と数量が表示されます。","scaf.i.part":"{name} ・ {n} 個","scaf.l.frame":"足場","scaf.l.awning":"朝顔","scaf.l.cloud":"点群",
   "sv.h2":"サービス","sv.p":"時間を取られている作業を教えてください。ツールにします。",
   "th.code":"コード","th.item":"内容","th.inc":"含まれるもの","th.tech":"技術",

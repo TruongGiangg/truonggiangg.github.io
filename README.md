@@ -46,3 +46,7 @@ Tạo từ điển `js/data/dict-<mã-ngôn-ngữ>.js` theo mẫu tiếng Anh ho
 - Dữ liệu: `data/pccc-model.json` (hình học đã xuất từ Revit, đơn vị mét, trục Y hướng lên). Chỉ chứa hình học và thông số kỹ thuật, không có tên dự án hay khách hàng.
 - Viewer: `js/three/pccc-viewer.js` (class `PcccViewer`), style ở `css/sections/pccc-viewer.css`, markup `#pcccView` trong mục Autodesk.
 - Muốn đổi model: xuất lại dữ liệu từ Revit rồi thay `data/pccc-model.json`; số lượng từng lớp hiển thị nằm trong `#renderLabels()`.
+
+## Bộ đếm lượt xem
+
+Chân trang hiện số lượt xem thật từ [Abacus](https://abacus.jasoncameron.dev), namespace `truonggiangg-github-io`, key `site`. Lần tải đầu mỗi phiên tab gọi `/hit` (tăng 1), các lần tải lại trong cùng phiên chỉ gọi `/get`; mở tab mới tính là lượt mới nên đây là lượt truy cập chứ không phải người duy nhất. Chạy trên localhost không đếm. Số bắt đầu từ 01, hiện ngay khi có lượt đầu tiên, và ai gọi URL `/hit` cũng làm tăng được nên chỉ mang tính tham khảo.

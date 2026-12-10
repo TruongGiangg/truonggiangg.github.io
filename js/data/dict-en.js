@@ -1,5 +1,8 @@
 // English translations for site and app labels.
 export const EN = {
+  "mail.subject":"Help with an automation tool","mail.body":"Hi Giang,\r\n\r\nWhat task do you do repeatedly?\r\nWhich software and version do you use?\r\nWhich sample file could you share? Please describe it here and leave attachments out.\r\nWhen do you need it?\r\n",
+  "visit.count":"{n} views",
+  "stats.sprinklers":"sprinklers","stats.pipes":"pipe segments","stats.bridge":"bridge parts","stats.scaffold":"scaffold members","stats.caption":"Figures from the demo models above.",
     "bridge.xray":"Show rebar","bridge.elev":"Elevation","bridge.hint":"Click a part to see its name and concrete volume.","bridge.note":"Rebar is illustrative (auto-laid from the geometry), not a structural design.","bridge.i.part":"{name} · concrete {vol} m³",
   "bridge.l.pile":"Piles","bridge.l.abut":"Abutments","bridge.l.pier":"Piers","bridge.l.girder":"Girders and slabs","bridge.l.deck":"C30 deck layer","bridge.l.approach":"Approach slabs","bridge.l.road":"Pavement and markings","bridge.l.bearing":"Bearings and joints","bridge.l.rail":"Railing","bridge.l.slope":"Embankments","bridge.l.rebar":"Rebar",
   "pccc.layers":"Layers","lab.soon":"The 3D model for this project will be added soon.","pccc.loading":"Loading model…","pccc.fail":"The model could not be loaded.","pccc.iso":"3D","pccc.top":"Plan",
@@ -24,7 +27,7 @@ export const EN = {
   "story.5h":"Finish and hand over","story.5p":"A complete model, checked and exported to IFC, ready for the client.","story.hint":"Scroll to build ↓",
   "st.live":"In use","st.dev":"In development","st.soon":"Coming soon","st.rel":"Released","ph.img":"Illustration · 1400 × 600",
   "t1.h":"Automatic fire sprinkler layout","t1.p":"Places sprinkler heads in Revit from the room shape and required spacing, instead of placing each head by hand.",
-  "t2.h":"Automatic bridge reinforcement","t2.p":"Lays out rebar for pier caps, girders, abutments and piers from the element geometry in Revit.",
+  "t2.h":"Girder bridge in Revit","t2.p":"A two-pier girder bridge built in Revit; click a part to see its name and concrete volume. Automatic rebar layout is in development.",
   "t3.p":"Moves the model to the VN2000 coordinate system and exports IFC in one command.","t4.p":"Scaffold and canopies over a site point cloud, built from the Revit model.","scaf.hint":"Click a member to see its name and count.","scaf.i.part":"{name} · {n} pcs","scaf.l.frame":"Scaffold","scaf.l.awning":"Canopies","scaf.l.cloud":"Point cloud",
   "sv.h2":"Services","sv.p":"Tell me what eats your time; I turn it into a tool.",
   "th.code":"Code","th.item":"Service","th.inc":"Includes","th.tech":"Tech",

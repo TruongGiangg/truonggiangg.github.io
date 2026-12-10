@@ -88,7 +88,10 @@ export class ServicesEffects {
       });
     });
     table.addEventListener("animationend", event => {
-      if (event.target === table.tBodies[0].rows[3]) table.classList.remove("fx-drawing");
+      const rows = table.tBodies[0].rows;
+      if (event.target === rows[rows.length - 1] && event.animationName === "sv-reveal-row") {
+        table.classList.remove("fx-drawing");
+      }
     });
 
     let nearTimeline = false;

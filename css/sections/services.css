@@ -35,17 +35,13 @@
 #services .spec-table tr:hover .sv-icon{color:var(--orange)}
 #services .spec-table.fx-drawing{border-color:transparent;background:transparent}
 #services .spec-table.fx-drawing tr{
-  animation:sv-reveal-row 600ms ease-out both;
   background:var(--paper);
   box-shadow:inset 1px 0 var(--ink),inset -1px 0 var(--ink),inset 0 -1px var(--line);
 }
 #services .spec-table.fx-drawing thead tr{
+  animation:sv-reveal-row 600ms ease-out both;
   box-shadow:inset 1px 0 var(--ink),inset -1px 0 var(--ink),inset 0 1px var(--ink),inset 0 -1px var(--ink);
 }
-#services .spec-table.fx-drawing tbody tr{animation-delay:120ms}
-#services .spec-table.fx-drawing tbody tr:nth-child(2){animation-delay:240ms}
-#services .spec-table.fx-drawing tbody tr:nth-child(3){animation-delay:360ms}
-#services .spec-table.fx-drawing tbody tr:nth-child(4){animation-delay:480ms}
 #services .spec-table.fx-drawing tbody tr:last-child{
   box-shadow:inset 1px 0 var(--ink),inset -1px 0 var(--ink),inset 0 -1px var(--ink);
 }

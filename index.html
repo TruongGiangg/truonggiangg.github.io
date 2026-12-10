@@ -48,6 +48,7 @@
 </div>
 
 <header class="bar">
+  <div class="scroll-progress" aria-hidden="true"></div>
   <div class="wrap">
     <a href="#top" class="brand" aria-label="GiangLab">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#17202b"/><path d="M18.6 7.38A9 9 0 1 0 24.92 17.2H16.5" fill="none" stroke="#f3efe6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.8" cy="10" r="2.3" fill="#e8590c"/></svg>
@@ -205,9 +206,9 @@
             <p data-i18n="t1.p">Tự đặt đầu phun sprinkler trong Revit theo hình dạng phòng và khoảng cách yêu cầu, thay cho việc đặt tay từng đầu.</p>
             <div class="spec">Revit · C# · Fire protection</div></div></article>
           <article class="tool" data-pane="bridge" tabindex="0" role="button" aria-pressed="false"><div class="code">AD-02</div><div>
-            <h4><span data-i18n="t2.h">Tự động thép cho cầu</span> <span class="pill soon" data-i18n="st.dev">Đang phát triển</span></h4>
-            <p data-i18n="t2.p">Tự bố trí cốt thép cho xà mũ, dầm, mố, trụ cầu từ hình học cấu kiện trong Revit.</p>
-            <div class="spec">Revit 2024–2026 · Rebar API</div></div></article>
+            <h4><span data-i18n="t2.h">Cầu dầm Super-T trên Revit</span> <span class="pill soon" data-i18n="st.dev">Đang phát triển</span></h4>
+            <p data-i18n="t2.p">Mô hình cầu dầm hai trụ dựng từ Revit, bấm từng bộ phận để xem tên và thể tích bê tông. Tự động bố trí thép đang được phát triển.</p>
+            <div class="spec">Revit 2024-2026 · Structure · 3D</div></div></article>
           <article class="tool" data-pane="lab" tabindex="0" role="button" aria-pressed="false"><div class="code">AD-03</div><div>
             <h4>Export IFC (VN2000) <span class="pill live" data-i18n="st.live">Đang dùng</span></h4>
             <p data-i18n="t3.p">Dời mô hình về hệ tọa độ VN2000 rồi xuất IFC chỉ với một lệnh.</p>
@@ -218,6 +219,15 @@
             <div class="spec">Revit</div></div></article>
         </div>
       </div>
+      <figure class="demo-stats">
+        <ul>
+          <li><strong data-count-up="188">188</strong><span data-i18n="stats.sprinklers">đầu phun</span></li>
+          <li><strong data-count-up="557">557</strong><span data-i18n="stats.pipes">đoạn ống</span></li>
+          <li><strong data-count-up="27">27</strong><span data-i18n="stats.bridge">bộ phận cầu</span></li>
+          <li><strong data-count-up="319">319</strong><span data-i18n="stats.scaffold">cấu kiện giàn giáo</span></li>
+        </ul>
+        <figcaption data-i18n="stats.caption">Số liệu trong các mô hình demo ở trên.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -228,24 +238,24 @@
       <table class="spec-table">
         <thead><tr><th aria-hidden="true"></th><th data-i18n="th.item">Hạng mục</th><th data-i18n="th.inc">Bao gồm</th><th data-i18n="th.tech">Công nghệ</th></tr></thead>
         <tbody>
-          <tr><td class="sv-cell">
+          <tr tabindex="0"><td class="sv-cell">
             <svg class="sv-icon" aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20 4 34 12v16l-14 8L6 28V12Z"/><path d="M6 12l14 8 14-8M20 20v16"/>
             </svg>
           </td><td><h4 data-i18n="sv1.h">Add-in Revit / AutoCAD</h4><p data-i18n="sv1.p">Biến thao tác lặp trong Revit/AutoCAD thành một lệnh.</p></td><td><p data-i18n="sv1.i">Bố trí đối tượng tự động, kiểm tra và xuất dữ liệu mô hình, hỗ trợ nhiều phiên bản, kèm bộ cài và hướng dẫn.</p></td><td class="stack">C# · Revit API · AutoCAD API</td></tr>
-          <tr><td class="sv-cell">
+          <tr tabindex="0"><td class="sv-cell">
             <svg class="sv-icon" aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="7" width="32" height="26" rx="3"/><path d="M4 16h32"/>
               <circle cx="9" cy="11.5" r=".5"/><circle cx="13" cy="11.5" r=".5"/><circle cx="17" cy="11.5" r=".5"/>
             </svg>
           </td><td><h4 data-i18n="sv2.h">App Windows</h4><p data-i18n="sv2.p">Phần mềm desktop làm riêng cho công việc của bạn.</p></td><td><p data-i18n="sv2.i">Xử lý hàng loạt Excel, PDF, ảnh; giao diện gọn, dễ dùng; bộ cài MSI.</p></td><td class="stack">C# · .NET · WPF</td></tr>
-          <tr><td class="sv-cell">
+          <tr tabindex="0"><td class="sv-cell">
             <svg class="sv-icon" aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <rect x="10" y="10" width="20" height="20"/><rect x="16" y="16" width="8" height="8"/>
               <path d="M15 5v5m5-5v5m5-5v5M15 30v5m5-5v5m5-5v5M5 15h5m-5 5h5m-5 5h5M30 15h5m-5 5h5m-5 5h5"/>
             </svg>
           </td><td><h4 data-i18n="sv3.h">Tự động hóa có AI</h4><p data-i18n="sv3.p">Để AI làm phần việc giấy tờ lặp lại.</p></td><td><p data-i18n="sv3.i">Tóm tắt, phân loại, trích xuất dữ liệu từ tài liệu; biên bản họp; dịch tài liệu đa ngôn ngữ bằng AI.</p></td><td class="stack">Claude · Codex · Python</td></tr>
-          <tr><td class="sv-cell">
+          <tr tabindex="0"><td class="sv-cell">
             <svg class="sv-icon" aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="7" width="32" height="26"/><path d="M4 15h32M15 20l-4 4 4 4m10-8 4 4-4 4m-3-10-4 12"/>
             </svg>
@@ -292,7 +302,7 @@
         <div>
           <p class="tb-label" data-i18n="ab.contact">Liên hệ</p><p class="tb-val" data-i18n="ab.cta">Có việc cần tự động hóa?</p>
           <div class="contact-list">
-            <a href="mailto:ntgiangg3007@gmail.com"><i class="fa-regular fa-envelope"></i>ntgiangg3007@gmail.com</a>
+            <a href="mailto:ntgiangg3007@gmail.com" data-mail><i class="fa-regular fa-envelope"></i>ntgiangg3007@gmail.com</a>
             <a href="https://github.com/TruongGiangg" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>github.com/TruongGiangg</a>
             <a href="https://www.linkedin.com/in/nguy%E1%BB%85n-giang-3505a4355/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a>
             <a href="https://www.facebook.com/ntgiang3007/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i>Facebook</a>
@@ -306,7 +316,7 @@
 <section class="band" id="cta">
   <div class="wrap">
     <div><div class="tag">// NEXT STEP</div><h2 data-i18n="band.h">Có việc lặp lại?<br>Gửi mình một file mẫu.</h2></div>
-    <a class="btn" href="mailto:ntgiangg3007@gmail.com"><i class="fa-regular fa-envelope"></i> <span data-i18n="band.btn">Gửi email cho mình</span></a>
+    <a class="btn" href="mailto:ntgiangg3007@gmail.com" data-mail><i class="fa-regular fa-envelope"></i> <span data-i18n="band.btn">Gửi email cho mình</span></a>
   </div>
 </section>
 
@@ -315,12 +325,18 @@
 <button id="cadBtn" type="button" aria-expanded="false" aria-controls="cadCmd" title="Command line">&gt;_</button>
 <div id="cadCmd"><div class="cmds" id="cadList"></div><div class="log" id="cadLog"></div><div class="line"><span>Command:</span> <span id="cadIn"></span><i class="caret"></i></div></div>
 <nav class="social-dock" aria-label="Liên hệ nhanh">
-  <a class="sd-btn" href="mailto:ntgiangg3007@gmail.com" aria-label="Gửi email" data-sd-label="sd.mail"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
+  <a class="sd-btn" href="mailto:ntgiangg3007@gmail.com" data-mail aria-label="Gửi email" data-sd-label="sd.mail"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
   <a class="sd-btn" href="https://www.facebook.com/ntgiang3007/" target="_blank" rel="noopener" aria-label="Facebook" data-sd-label="sd.fb"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
   <a class="sd-btn" href="https://github.com/TruongGiangg" target="_blank" rel="noopener" aria-label="GitHub" data-sd-label="sd.gh"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
 </nav>
 
-<footer><div class="wrap"><span>© <span id="year"></span> GIANGLAB · GIANG NGUYỄN</span><span>DRAWING GL-001 · REV B</span></div></footer>
+<footer><div class="wrap">
+  <div class="footer-credit">
+    <span>© <span id="year"></span> GIANGLAB · GIANG NGUYỄN</span>
+    <span class="footer-visits"><span id="visit-counter" hidden></span></span>
+  </div>
+  <span>DRAWING GL-001 · REV B</span>
+</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>

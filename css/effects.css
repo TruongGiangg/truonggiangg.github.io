@@ -7,7 +7,7 @@
 @keyframes draw-underline{from{transform:scaleX(0)}}
 
 /* Section entrances: replay every time a section scrolls (or is jumped) into view, one style per section */
-.sec-fx #products:not(.sec-in) .os,.sec-fx #autodesk:not(.sec-in) .lab,.sec-fx #services:not(.sec-in) .spec-table,.sec-fx #about:not(.sec-in) .titleblock{opacity:0}
+.sec-fx #products:not(.sec-in) .os,.sec-fx #autodesk:not(.sec-in) .lab,.sec-fx #about:not(.sec-in) .titleblock{opacity:0}
 .sec-fx #autodesk:not(.sec-in) .tool{opacity:0}
 /* 01 GiangOS boots: the screen opens from a bright line in the middle, like an old monitor */
 #products.sec-in .os{animation:fx-boot .8s cubic-bezier(.2,.8,.2,1) both}
@@ -19,9 +19,6 @@
 @keyframes fx-plot{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 #autodesk.sec-in .tool{animation:fx-slide .55s ease-out both;animation-delay:calc(.55s + var(--i,0) * 110ms)}
 @keyframes fx-slide{from{opacity:0;transform:translateX(40px)}}
-/* 03 Services table comes into focus, like a lens */
-#services.sec-in .spec-table{animation:fx-focus .75s ease-out both}
-@keyframes fx-focus{from{opacity:0;transform:scale(.93);filter:blur(8px)}}
 /* 04 About title block is stamped onto the drawing */
 #about.sec-in .titleblock{animation:fx-stamp .6s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes fx-stamp{0%{opacity:0;transform:scale(1.14) rotate(-2.5deg)}70%{opacity:1}100%{transform:none}}
@@ -66,3 +63,36 @@ body,.bar,.lab-view,.titleblock,.spec-table,.lab{transition:background-color .4s
 
 /* Tool cards slide in from the right; clip so the page never gets a horizontal scrollbar mid-animation */
 #autodesk{overflow-x:clip}
+.scroll-progress{position:absolute;top:0;left:0;width:100%;height:3px;background:var(--orange);transform-origin:left;transform:scaleX(0);pointer-events:none}
+.bar .wrap{position:relative;z-index:1}
+
+:is(#services .spec-table tbody tr):focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+  :is(#services .spec-table tbody tr){transition:translate 160ms,box-shadow 160ms}
+  :is(#services .spec-table tbody tr):focus-visible{
+    translate:0 -3px;box-shadow:inset 2px 0 var(--orange),0 3px 8px var(--line)
+  }
+  .sec-fx :is(#services:not(.sec-in) tbody tr:not(.sec-in)):not(:focus-visible){opacity:0}
+  #services.sec-in .spec-table tbody tr.sec-in{
+    animation:card-arrival 360ms ease-out both;
+    animation-delay:calc(var(--i,0) * 60ms)
+  }
+  #services .spec-table.fx-drawing tbody tr{
+    animation:card-arrival 360ms ease-out both,sv-reveal-row 600ms ease-out both;
+    animation-delay:calc(var(--i,0) * 60ms)
+  }
+  :is(#services .spec-table tbody tr):focus-visible{opacity:1!important}
+  .head.sweep{position:relative}
+  .head.sweep::after{
+    content:"";position:absolute;inset:auto 0 -1.5px;height:2px;background:var(--orange);
+    pointer-events:none;transform-origin:left;animation:section-sweep 500ms ease-out both
+  }
+}
+@media (pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  :is(#services .spec-table tbody tr):hover{
+    translate:0 -3px;box-shadow:inset 2px 0 var(--orange),0 3px 8px var(--line)
+  }
+}
+@media (prefers-reduced-motion:reduce){.scroll-progress{display:none}}
+@keyframes card-arrival{from{opacity:0;transform:translateY(12px)}}
+@keyframes section-sweep{from{transform:scaleX(0)}65%{transform:scaleX(1);opacity:1}to{opacity:0}}
