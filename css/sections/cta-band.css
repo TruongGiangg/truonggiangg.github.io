@@ -1,0 +1,9 @@
+/* Orange call-to-action band */
+.band{background:var(--orange);color:#17202b;border-top:1.5px solid #17202b;border-bottom:1.5px solid #17202b;padding:72px 0;overflow:hidden;position:relative}
+.band::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(23,32,43,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(23,32,43,.08) 1px,transparent 1px);background-size:24px 24px}
+.band .wrap{position:relative;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
+.band .tag{font-family:var(--mono);font-size:12px;letter-spacing:.14em;margin-bottom:14px}
+.band h2{font-family:var(--cond);font-weight:700;font-size:clamp(40px,6.4vw,92px);line-height:.95;margin:0;text-transform:uppercase}
+.band .btn{background:#17202b;color:#fff;border-color:#17202b;font-size:15px;padding:16px 24px}
+.band .btn:hover{box-shadow:4px 4px 0 #fff}
+@media (max-width:700px){.band .wrap{grid-template-columns:1fr}.band{padding:52px 0}}

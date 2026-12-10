@@ -1,0 +1,30 @@
+/* Theme: a living technical drawing. Paper, blueprint ink, one safety-orange accent. */
+:root{
+  --paper:#f3efe6;--paper-2:#ebe5d8;--ink:#17202b;--ink-2:#3b4654;--muted:#6b7380;
+  --blue:#1f4e8c;--blue-soft:rgba(31,78,140,.08);--line:rgba(31,78,140,.22);--orange:#e8590c;
+  --mono:"IBM Plex Mono",monospace;--cond:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;
+  --max:1220px;--glass:rgba(243,239,230,.86);--labbg:#eae5da;--loader-fade:600ms;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--blue-soft) 1px,transparent 1px),linear-gradient(90deg,var(--blue-soft) 1px,transparent 1px),linear-gradient(rgba(31,78,140,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(31,78,140,.04) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+main,header,footer{position:relative;z-index:1}
+.wrap{width:min(100% - 40px,var(--max));margin:0 auto}
+.mono{font-family:var(--mono)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.tag b{color:var(--orange);font-weight:600}
+
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border:1.5px solid var(--ink);border-radius:4px;font-family:var(--mono);font-size:13px;font-weight:600;background:var(--paper);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.orange:hover{box-shadow:3px 3px 0 var(--ink)}
+
+.pill{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:3px 8px;border-radius:3px;background:#e4e8ef;color:#4b5565;text-transform:uppercase;font-weight:600}
+.pill.live{background:#dcfce7;color:#166534}.pill.soon{background:#ffedd5;color:#9a3412}
+
+/* Night blueprint palette */
+html[data-theme="night"]{--paper:#0b1f3a;--paper-2:#10284a;--ink:#e8f0fb;--ink-2:#c3d2e6;--muted:#8ea6c4;--blue:#8cbcff;--blue-soft:rgba(140,188,255,.07);--line:rgba(140,188,255,.24);--orange:#ff6b2c;--glass:rgba(11,31,58,.82);--labbg:#0e2644}

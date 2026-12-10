@@ -1,0 +1,48 @@
+# GiangLab
+
+Trang giới thiệu các ứng dụng GiangOS, công cụ Autodesk và dịch vụ phát triển phần mềm. GitHub Pages phục vụ trực tiếp HTML, CSS và JavaScript. Trang dùng ES modules gốc của trình duyệt và tải three.js r128 cùng OrbitControls từ CDN.
+
+## Chạy trên máy
+
+Chạy lệnh sau từ thư mục gốc của dự án.
+
+```sh
+python -m http.server 8765
+```
+
+Mở [http://localhost:8765/](http://localhost:8765/) trong trình duyệt.
+
+## Cấu trúc thư mục
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `index.html` | Markup, nội dung tiếng Việt và các liên kết CSS, JavaScript |
+| `css/` | Kiểu dùng chung, bố cục, thành phần, từng khu vực và hiệu ứng |
+| `js/main.js` | Thứ tự khởi tạo các tính năng |
+| `js/core/` | Cấu hình, ngôn ngữ, bộ tải trang và giao diện ngày/đêm |
+| `js/data/` | Danh sách ứng dụng và từ điển |
+| `js/three/` | Hero, câu chuyện 3D, Autodesk Lab và hàm dựng cảnh dùng chung |
+| `js/ui/` | GiangOS, chế độ CAD, dock liên hệ và hiệu ứng |
+| `assets/` | Ảnh và biểu tượng |
+
+## Thêm app vào GiangOS
+
+Thêm một mục vào `APPS` trong `js/data/apps.js`, với `id` duy nhất. Dùng mục hiện có làm mẫu cho tên, trạng thái, ảnh, mô tả, điểm nổi bật và liên kết. Đặt `shot: null` nếu chưa có ảnh chụp màn hình.
+
+## Thêm công cụ Autodesk
+
+Thêm một mục `.tool` vào danh sách `.tools` trong phần `#autodesk` của `index.html` theo mẫu hiện có. Đặt khóa `data-i18n` riêng cho nội dung cần dịch và thêm bản dịch tương ứng vào các từ điển.
+
+## Thêm ngôn ngữ
+
+Tạo từ điển `js/data/dict-<mã-ngôn-ngữ>.js` theo mẫu tiếng Anh hoặc tiếng Nhật, rồi nhập và đăng ký từ điển trong `js/core/i18n.js`. Thêm nút `data-lang` có cùng mã vào nhóm `.lang` trong `index.html`. Bổ sung bản dịch trong danh sách ứng dụng và vùng About, rồi cập nhật bảng locale của đồng hồ trong `js/ui/giangos.js`.
+
+## Triển khai
+
+Đẩy các tệp của trang lên nhánh `main` của repo GitHub Pages để xuất bản. [GiangLab trên GitHub Pages](https://truonggiangg.github.io/)
+
+## Mô hình PCCC 3D
+
+- Dữ liệu: `data/pccc-model.json` (hình học đã xuất từ Revit, đơn vị mét, trục Y hướng lên). Chỉ chứa hình học và thông số kỹ thuật, không có tên dự án hay khách hàng.
+- Viewer: `js/three/pccc-viewer.js` (class `PcccViewer`), style ở `css/sections/pccc-viewer.css`, markup `#pcccView` trong mục Autodesk.
+- Muốn đổi model: xuất lại dữ liệu từ Revit rồi thay `data/pccc-model.json`; số lượng từng lớp hiển thị nằm trong `#renderLabels()`.

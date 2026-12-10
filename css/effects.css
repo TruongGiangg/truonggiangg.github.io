@@ -1,0 +1,68 @@
+.hero-line,.hero-line-text{display:block}
+.hero-reveal .hero-line{--reveal-delay:calc(var(--loader-fade) + var(--line-index) * 120ms);clip-path:inset(-.08em -.08em -.08em);animation:unmask-hero 0s calc(var(--reveal-delay) + 720ms) forwards}
+.hero-reveal .hero-line-text{animation:draw-hero-line 720ms var(--reveal-delay) cubic-bezier(.2,.7,.2,1) both}
+.hero-reveal em::after{animation:draw-underline 380ms calc(var(--loader-fade) + 840ms) ease-out both}
+@keyframes draw-hero-line{from{transform:translateY(calc(100% + .16em))}}
+@keyframes unmask-hero{to{clip-path:none}}
+@keyframes draw-underline{from{transform:scaleX(0)}}
+
+/* Section entrances: replay every time a section scrolls (or is jumped) into view, one style per section */
+.sec-fx #products:not(.sec-in) .os,.sec-fx #autodesk:not(.sec-in) .lab,.sec-fx #services:not(.sec-in) .spec-table,.sec-fx #about:not(.sec-in) .titleblock{opacity:0}
+.sec-fx #autodesk:not(.sec-in) .tool{opacity:0}
+/* 01 GiangOS boots: the screen opens from a bright line in the middle, like an old monitor */
+#products.sec-in .os{animation:fx-boot .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fx-boot{0%{clip-path:inset(49.5% 0 49.5% 0);filter:brightness(2.2)}45%{clip-path:inset(49.5% 0 49.5% 0);filter:brightness(2.2)}100%{clip-path:inset(0);filter:none}}
+#products.sec-in .icon{animation:fx-pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.7s + var(--i,0) * 70ms)}
+@keyframes fx-pop{from{opacity:0;transform:scale(.4)}}
+/* 02 Autodesk lab is plotted left to right, then the tool sheets slide in */
+#autodesk.sec-in .lab{animation:fx-plot .9s cubic-bezier(.6,0,.2,1) both}
+@keyframes fx-plot{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#autodesk.sec-in .tool{animation:fx-slide .55s ease-out both;animation-delay:calc(.55s + var(--i,0) * 110ms)}
+@keyframes fx-slide{from{opacity:0;transform:translateX(40px)}}
+/* 03 Services table comes into focus, like a lens */
+#services.sec-in .spec-table{animation:fx-focus .75s ease-out both}
+@keyframes fx-focus{from{opacity:0;transform:scale(.93);filter:blur(8px)}}
+/* 04 About title block is stamped onto the drawing */
+#about.sec-in .titleblock{animation:fx-stamp .6s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes fx-stamp{0%{opacity:0;transform:scale(1.14) rotate(-2.5deg)}70%{opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.sec-fx #products .os,.sec-fx #autodesk .lab,.sec-fx #autodesk .tool,.sec-fx #services .spec-table,.sec-fx #about .titleblock,#products .icon{opacity:1!important;animation:none!important}}
+
+.head.is-revealing h2{animation:reveal-heading 550ms ease-out both}
+.num-roll{position:absolute;inset:0;display:flex;pointer-events:none}
+.num-roll-window{clip-path:inset(-.08em 0 -.08em)}
+.num-roll-reel{display:block;animation:roll-digit 700ms cubic-bezier(.22,.7,.3,1) both}
+.num-roll-reel span{display:block}
+.num:has(.num-roll) .num-value{opacity:0}
+@keyframes reveal-heading{from{opacity:0;transform:translateY(16px)}}
+@keyframes roll-digit{to{transform:translateY(var(--roll-distance))}}
+
+body,.bar,.lab-view,.titleblock,.spec-table,.lab{transition:background-color .4s,color .4s,border-color .4s}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .win,.hero-reveal .hero-line,.hero-reveal .hero-line-text,.hero-reveal em::after,.head.is-revealing h2,.marquee-track{animation:none}
+  .hero-reveal .hero-line{clip-path:none}
+  .num-roll,.marquee-group[aria-hidden],.marquee-group span[aria-hidden]{display:none}
+  .num:has(.num-roll) .num-value{opacity:1}
+  .marquee-track,.marquee-group{width:auto;min-width:0;white-space:normal;text-align:center}
+}
+
+/* Services & About effects */
+@keyframes sv-reveal-row{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes tl-highlight{from{color:var(--orange)}to{color:var(--ink)}}
+@keyframes tb-draw-top{from{transform:scaleX(0)}}
+@keyframes tb-draw-side{from{transform:scaleY(0)}}
+@keyframes tb-fade{from{opacity:0}}
+@keyframes tb-corner-enter{from{opacity:0;margin:-28px}}
+@keyframes tb-corner-color{from{color:var(--orange)}to{color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){
+  #services .spec-table.fx-drawing,#services .spec-table.fx-drawing tr,
+  #services .timeline.fx-scroll .stage.lit h4,
+  #about .titleblock.fx-dimensions .tb-dimension::before,
+  #about .titleblock.fx-dimensions .tb-dim-end,#about .titleblock.fx-dimensions .tb-dim-label,
+  #about .tb-photo.fx-viewfinder .tb-corner{animation:none}
+  #services .timeline.fx-scroll .stage{opacity:1;transition:none}
+}
+
+/* Tool cards slide in from the right; clip so the page never gets a horizontal scrollbar mid-animation */
+#autodesk{overflow-x:clip}

@@ -1,0 +1,7 @@
+/* Technology marquee */
+.marquee{overflow:hidden;border-block:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:500 12px/1.6 var(--mono);letter-spacing:.08em;padding-block:10px}
+.marquee-track{display:flex;width:max-content;animation:scroll-marquee 40s linear infinite}
+.marquee-group{display:flex;min-width:100vw;justify-content:space-around;white-space:nowrap}
+.marquee-group span{padding-inline:1ch}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scroll-marquee{to{transform:translateX(-50%)}}

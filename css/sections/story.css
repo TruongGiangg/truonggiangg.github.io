@@ -1,0 +1,28 @@
+/* Scroll story: one pinned section, the building is drawn as you scroll */
+.story{position:relative;height:520vh;border-bottom:1.5px solid var(--ink)}
+.story-pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(300px,420px) 1fr;width:min(100% - 40px,var(--max));margin:0 auto;padding-top:64px}
+.story-text{position:relative;align-self:center;padding-right:24px}
+.story-steps{list-style:none;margin:18px 0 0;padding:0;position:relative;height:220px}
+.story-step{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s;pointer-events:none}
+.story-step.on{opacity:1;transform:none}
+.story-step b{font-family:var(--cond);font-size:64px;line-height:1;color:var(--orange)}
+.story-step h3{font-family:var(--cond);font-size:clamp(30px,3.4vw,44px);line-height:1.05;text-transform:uppercase;margin:8px 0 12px}
+.story-step p{color:var(--ink-2);font-size:17px;margin:0;max-width:360px}
+.story-bar{height:3px;background:var(--line);margin-top:28px;max-width:360px}
+.story-bar i{display:block;height:100%;width:0;background:var(--orange)}
+.story-view{position:relative;min-height:0}
+#storyCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.story-scroll{position:absolute;right:140px;bottom:24px;font-size:11px;color:var(--muted);transition:opacity .3s}
+.story.no-webgl{display:none}
+@media (max-width:700px){
+  .story{height:460vh}
+  .story-pin{grid-template-columns:1fr;grid-template-rows:1fr auto;padding-top:58px}
+  .story-text{order:2;padding:0 0 22px}
+  .story-steps{height:150px;margin-top:10px}
+  .story-step b{font-size:40px}
+  .story-step p{font-size:15px}
+}
+
+@media (max-width:700px){
+  .story-scroll{right:60px}
+}

@@ -1,0 +1,21 @@
+/* Social dock */
+.social-dock{position:fixed;right:18px;bottom:18px;z-index:62;display:flex;flex-direction:column;gap:10px}
+.social-dock.is-pending{visibility:hidden}
+.sd-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:17px;box-shadow:3px 3px 0 var(--ink);transition:background-color 150ms,color 150ms,transform 150ms,box-shadow 150ms}
+.sd-btn:is(:hover,:focus-visible){background:var(--orange);color:#fff;transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.sd-btn[data-tip]::before{content:attr(data-tip);position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);background:var(--ink);color:var(--paper);font:11px var(--mono);padding:4px 8px;border-radius:3px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 150ms}
+.sd-btn:is(:hover,:focus-visible)::before{opacity:1}
+.social-dock.is-entering .sd-btn{animation:sd-enter 350ms var(--loader-fade) ease-out backwards}
+.social-dock.is-entering .sd-btn:nth-child(2){animation-delay:calc(var(--loader-fade) + 80ms)}
+.social-dock.is-entering .sd-btn:nth-child(3){animation-delay:calc(var(--loader-fade) + 160ms)}
+@keyframes sd-enter{from{visibility:hidden;opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){
+  .social-dock.is-entering .sd-btn{animation:none}
+  .sd-btn,.sd-btn[data-tip]::before{transition:none}
+}
+
+@media (max-width:700px){
+  .social-dock{right:12px;bottom:12px;gap:8px}
+  .sd-btn{width:40px;height:40px}
+  .sd-btn[data-tip]::before{display:none}
+}

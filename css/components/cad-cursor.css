@@ -1,0 +1,28 @@
+/* CAD cursor, selection box, command line (desktop mouse only) */
+html.cad,html.cad *{cursor:none!important}
+#cadCur,#cadSel,#cadCmd{display:none}
+#cadCmd .cmds{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 4px}
+#cadCmd .cmds button{font-family:var(--mono);font-size:11px;padding:4px 8px;border:1px solid #3b4a5c;border-radius:3px;background:none;color:#dfe6ee}
+#cadCmd .cmds button:hover{border-color:var(--orange);color:var(--orange)}
+html.cad #cadCur{display:block;position:fixed;left:0;top:0;z-index:90;pointer-events:none}
+#cadCur::before,#cadCur::after{content:"";position:absolute;background:var(--ink)}
+#cadCur::before{left:-28px;top:0;width:56px;height:1px}
+#cadCur::after{left:0;top:-28px;width:1px;height:56px}
+#cadCur .pick{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border:1px solid var(--ink)}
+#cadCur .xy{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:10px;color:var(--blue);background:var(--glass);padding:1px 5px;white-space:nowrap}
+html.cad #cadSel{display:block;position:fixed;z-index:89;pointer-events:none;border:1.5px dashed var(--orange);opacity:0;transition:opacity .15s}
+#cadSel.on{opacity:1}
+#cadSel i{position:absolute;width:7px;height:7px;background:var(--blue);border:1px solid var(--paper)}
+#cadSel i:nth-child(1){left:-4px;top:-4px}#cadSel i:nth-child(2){right:-4px;top:-4px}#cadSel i:nth-child(3){left:-4px;bottom:-4px}#cadSel i:nth-child(4){right:-4px;bottom:-4px}
+#cadSel b{position:absolute;left:0;right:0;top:-20px;text-align:center;font-family:var(--mono);font-size:10px;font-weight:500;color:var(--orange)}
+html.cad #cadBtn{display:grid}
+#cadBtn{display:none;place-items:center;position:fixed;left:16px;bottom:16px;z-index:61;width:42px;height:42px;border:0;border-radius:4px;background:var(--ink);color:var(--orange);font-family:var(--mono);font-size:14px;font-weight:600;box-shadow:3px 3px 0 var(--orange)}
+#cadBtn[aria-expanded="true"]{color:#dfe6ee}
+html.cad #cadCmd.open{display:flex;position:fixed;left:16px;bottom:68px;z-index:60;width:min(440px,calc(100vw - 32px));flex-direction:column;font-family:var(--mono);font-size:12px;background:var(--ink);color:#dfe6ee;border-radius:4px;box-shadow:4px 4px 0 var(--orange)}
+#cadCmd .log{padding:6px 12px 0;color:#8ea0b5;min-height:18px;white-space:pre-wrap}
+#cadCmd .line{padding:6px 12px 8px}
+#cadCmd .line span{color:var(--orange)}
+#cadCmd .caret{display:inline-block;width:7px;height:13px;background:#dfe6ee;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+#cadCmd .line #cadIn{color:inherit}

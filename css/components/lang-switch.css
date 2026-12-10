@@ -1,0 +1,14 @@
+/* Language switch */
+.lang{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:0 4px}
+.lang button{font-family:var(--mono);font-size:11px;padding:6px 9px;border:0;background:none;color:var(--ink-2);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+:lang(ja) body,:lang(ja) .head h2,:lang(ja) .hero-text h1,:lang(ja) .tool h4,:lang(ja) .stage h4,:lang(ja) .spec-table h4{font-family:"IBM Plex Sans JP","IBM Plex Sans",sans-serif}
+:lang(ja) .hero-text h1{font-size:clamp(40px,6vw,82px);line-height:1.08}
+
+@media (max-width:700px){
+  .lang button{padding:6px 7px}
+}
+
+@media (max-width:400px){
+  .lang button{padding-inline:5px}
+}

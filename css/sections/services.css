@@ -1,0 +1,71 @@
+/* Services as a spec table */
+.spec-table{width:100%;border-collapse:collapse;border:1.5px solid var(--ink);background:var(--paper)}
+.spec-table th,.spec-table td{border:1px solid var(--line);padding:18px 20px;text-align:left;vertical-align:top}
+.spec-table thead th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;border-bottom:1.5px solid var(--ink)}
+.spec-table td:first-child{font-family:var(--mono);color:var(--orange);width:84px;white-space:nowrap}
+.spec-table td.sv-cell{width:84px;text-align:center;vertical-align:middle}
+.spec-table td.sv-cell .sv-icon{display:block;margin:0 auto!important}
+.spec-table h4{margin:0 0 4px;font-family:var(--cond);font-size:22px}
+.spec-table p{margin:0;color:var(--ink-2);font-size:14.5px}
+.spec-table .stack{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.spec-table tr:hover td{background:var(--blue-soft)}
+
+/* Process timeline with dimension line */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:18px;height:1.5px;background:var(--ink)}
+.stage{position:relative;padding:44px 22px 0 0}
+.stage::before{content:"";position:absolute;left:0;top:10px;width:1.5px;height:18px;background:var(--ink)}
+.stage::after{content:attr(data-n);position:absolute;left:10px;top:-2px;font-family:var(--mono);font-size:11px;color:var(--orange);background:var(--paper);padding:0 6px}
+.stage h4{margin:0 0 6px;font-family:var(--cond);font-size:24px;text-transform:uppercase}
+.stage p{margin:0;color:var(--ink-2);font-size:14.5px}
+
+@media (max-width:980px){
+  .timeline{grid-template-columns:1fr 1fr;row-gap:30px}
+}
+
+@media (max-width:700px){
+  .timeline{grid-template-columns:1fr}
+  .spec-table thead{display:none}
+  .spec-table td{display:block;border:0;padding:6px 16px}
+  .spec-table tr{display:block;border-bottom:1px solid var(--line);padding:12px 0}
+}
+
+/* Services drawing and timeline */
+#services .sv-icon{display:block;margin-top:10px;color:var(--ink)}
+#services .spec-table tr:hover .sv-icon{color:var(--orange)}
+#services .spec-table.fx-drawing{border-color:transparent;background:transparent}
+#services .spec-table.fx-drawing tr{
+  animation:sv-reveal-row 600ms ease-out both;
+  background:var(--paper);
+  box-shadow:inset 1px 0 var(--ink),inset -1px 0 var(--ink),inset 0 -1px var(--line);
+}
+#services .spec-table.fx-drawing thead tr{
+  box-shadow:inset 1px 0 var(--ink),inset -1px 0 var(--ink),inset 0 1px var(--ink),inset 0 -1px var(--ink);
+}
+#services .spec-table.fx-drawing tbody tr{animation-delay:120ms}
+#services .spec-table.fx-drawing tbody tr:nth-child(2){animation-delay:240ms}
+#services .spec-table.fx-drawing tbody tr:nth-child(3){animation-delay:360ms}
+#services .spec-table.fx-drawing tbody tr:nth-child(4){animation-delay:480ms}
+#services .spec-table.fx-drawing tbody tr:last-child{
+  box-shadow:inset 1px 0 var(--ink),inset -1px 0 var(--ink),inset 0 -1px var(--ink);
+}
+#services .spec-table.fx-drawing :is(tr,th,td){border-color:transparent}
+#services .spec-table.fx-drawing :is(th,td):not(:last-child){box-shadow:inset -1px 0 var(--line)}
+
+#services .tl-progress{
+  position:absolute;top:18px;left:0;width:100%;height:3px;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--orange) 0 10px,transparent 10px 16px);
+}
+#services .timeline.fx-scroll .stage{opacity:.45;transition:opacity 300ms}
+#services .timeline.fx-scroll .stage.lit{opacity:1}
+#services .timeline .stage.lit::before{background:var(--orange);height:24px}
+#services .timeline.fx-scroll .stage.lit h4{animation:tl-highlight 600ms}
+@media (max-width:700px){
+  #services .spec-table.fx-drawing tbody tr:first-child{
+    box-shadow:inset 1px 0 var(--ink),inset -1px 0 var(--ink),inset 0 1px var(--ink),inset 0 -1px var(--line);
+  }
+  #services .spec-table.fx-drawing td:not(:last-child){box-shadow:none}
+  #services .timeline::before{top:0;right:auto;width:1.5px;height:100%}
+  #services .tl-progress{top:0;width:3px;height:100%;background-image:repeating-linear-gradient(180deg,var(--orange) 0 10px,transparent 10px 16px)}
+  #services .timeline .stage{padding-left:18px}
+}

@@ -1,0 +1,25 @@
+/* PCCC 3D pane (lives inside the lab view) and the lab pane switching */
+.pane{position:absolute;inset:0}
+.pane[hidden]{display:none}
+.pane-soon{display:grid;place-items:center;text-align:center;padding:24px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.tool{cursor:pointer}
+.tool.active{background:var(--blue-soft);box-shadow:inset 3px 0 0 var(--orange)}
+.tool:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+#pcccCanvas,#bridgeCanvas,#scafCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.pccc-loading{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--muted);pointer-events:none}
+.pccc-loading.done{display:none}
+.pccc-views{position:absolute;right:14px;top:14px;display:flex;gap:6px}
+.pccc-views button{font-family:var(--mono);font-size:11px;padding:6px 9px;background:var(--paper);border:1px solid var(--ink);border-radius:3px;cursor:pointer}
+.pccc-views button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.pccc-info{position:absolute;left:14px;bottom:14px;right:14px;font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--glass);padding:8px 11px;border:1px solid var(--line);border-radius:3px;pointer-events:none}
+.pccc-box{position:absolute;left:14px;top:14px;width:196px;background:var(--glass);border:1px solid var(--ink);border-radius:3px;padding:8px 11px}
+.pccc-box summary{font-family:var(--mono);font-size:11px;cursor:pointer;list-style:none}
+.pccc-box summary::before{content:"▾ "}
+.pccc-box:not([open]) summary::before{content:"▸ "}
+.pccc-layers{margin-top:6px}
+.pccc-layers label{display:flex;gap:8px;align-items:center;padding:3px 0;font-size:13px;cursor:pointer}
+.pccc-layers input{accent-color:var(--orange);width:14px;height:14px}
+.pccc-layers .n{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.pccc-legend{font-family:var(--mono);font-size:10px;color:var(--ink-2);display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.pccc-legend i{display:inline-block;width:16px;height:5px;margin-right:7px;border-radius:2px;vertical-align:middle}
+@media (max-width:980px){.pccc-box{width:170px}.pccc-info{bottom:10px}}
