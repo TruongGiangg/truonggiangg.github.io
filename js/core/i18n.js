@@ -13,7 +13,50 @@ export class I18n {
     this.#nodes = [...document.querySelectorAll("[data-i18n]")];
     this.#nodes.forEach(n => this.#dictionary.vi[n.dataset.i18n] ??= n.innerHTML);
     try { const saved = localStorage.getItem("lang"); if (this.#dictionary[saved]) this.#lang = saved; } catch {}
-    document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => this.set(b.dataset.lang)));
+    const trigger = document.querySelector(".lang-trigger");
+    const group = trigger.parentElement;
+    const menu = document.getElementById(trigger.getAttribute("aria-controls"));
+    const options = [...document.querySelectorAll(".lang [data-lang]")];
+    const close = (restoreFocus = false) => {
+      trigger.setAttribute("aria-expanded", "false");
+      if (restoreFocus) trigger.focus();
+      menu.hidden = true;
+    };
+    const open = () => {
+      menu.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      (options.find(option => option.dataset.lang === this.#lang) ?? options[0]).focus();
+    };
+    trigger.addEventListener("click", () => {
+      if (menu.hidden) open();
+      else close();
+    });
+    group.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !menu.hidden) {
+        event.preventDefault();
+        close(true);
+      } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (menu.hidden) {
+          open();
+        } else {
+          const focused = options.indexOf(document.activeElement);
+          const index = focused >= 0 ? focused : options.findIndex(option => option.dataset.lang === this.#lang);
+          const direction = event.key === "ArrowDown" ? 1 : -1;
+          options[(index + direction + options.length) % options.length].focus();
+        }
+      }
+    });
+    group.addEventListener("focusout", event => {
+      if (!group.contains(event.relatedTarget)) close();
+    });
+    document.addEventListener("click", event => {
+      if (!group.contains(event.target)) close();
+    });
+    options.forEach(option => option.addEventListener("click", () => {
+      this.set(option.dataset.lang);
+      close(true);
+    }));
     this.set(this.#lang);
   }
 
@@ -36,7 +79,11 @@ export class I18n {
     try { localStorage.setItem("lang", lang); } catch {}
     document.documentElement.lang = lang;
     this.#nodes.forEach(n => n.innerHTML = this.t(n.dataset.i18n));
-    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    document.querySelectorAll(".lang [data-lang]").forEach(option => {
+      const selected = option.dataset.lang === lang;
+      option.setAttribute("aria-selected", selected);
+      if (selected) document.querySelector(".lang-label").textContent = option.textContent;
+    });
     this.#listeners.forEach(f => f(lang));
   }
 }

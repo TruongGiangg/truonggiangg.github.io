@@ -8,7 +8,11 @@ export class ThemeSwitch {
 
   init() {
     const btn = document.getElementById("themeBtn"), meta = document.querySelector('meta[name="theme-color"]');
-    const sync = () => { const night = themeName() === "night"; btn.innerHTML = `<i class="fa-solid ${night ? "fa-sun" : "fa-moon"}"></i>`; btn.setAttribute("aria-pressed", night); meta.content = night ? "#0b1f3a" : "#f3efe6"; };
+    const sync = () => {
+      const night = themeName() === "night";
+      btn.setAttribute("aria-checked", night);
+      meta.content = night ? "#0b1f3a" : "#f3efe6";
+    };
     btn.addEventListener("click", () => {
       const next = themeName() === "night" ? "day" : "night";
       if (next === "night") document.documentElement.dataset.theme = "night"; else delete document.documentElement.dataset.theme;
