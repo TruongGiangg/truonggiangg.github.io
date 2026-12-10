@@ -33,6 +33,10 @@ Thêm một mục vào `APPS` trong `js/data/apps.js`, với `id` duy nhất. D�
 
 Thêm một mục `.tool` vào danh sách `.tools` trong phần `#autodesk` của `index.html` theo mẫu hiện có. Đặt khóa `data-i18n` riêng cho nội dung cần dịch và thêm bản dịch tương ứng vào các từ điển.
 
+## Playground
+
+Mở [Playground](playground.html) để chơi Nối hình, Kỹ sư chạy, Nối ống hoặc đổi đơn vị Revit. Nối ống có 10 cấp mở lần lượt khi cấp nước cho tất cả đầu phun. Trình duyệt chỉ tải module của trò đang được chọn khi khu vực chơi vào vùng hiển thị. Để thêm trò chơi, tạo module trong `js/play/`, đăng ký hàm tải module trong `js/ui/playground.js`, thêm pane và thẻ có cùng `data-pane` trong `playground.html`, rồi bổ sung khóa vào ba từ điển trong `js/data/`.
+
 ## Thêm ngôn ngữ
 
 Tạo từ điển `js/data/dict-<mã-ngôn-ngữ>.js` theo mẫu tiếng Anh hoặc tiếng Nhật, rồi nhập và đăng ký từ điển trong `js/core/i18n.js`. Thêm nút `data-lang` có cùng mã vào nhóm `.lang` trong `index.html`. Bổ sung bản dịch trong danh sách ứng dụng và vùng About, rồi cập nhật bảng locale của đồng hồ trong `js/ui/giangos.js`.

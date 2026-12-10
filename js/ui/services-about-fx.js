@@ -2,29 +2,10 @@
 import { scheduleDraw } from "../three/three-helpers.js";
 
 export class AboutEffects {
-  #i18n;
   #titleblock;
   #photo;
 
-  constructor({ i18n }) { this.#i18n = i18n; }
-
   init() {
-    const i18n = this.#i18n;
-    const ABOUT_DIMS = {
-      top:  { vi: "AUTODESK · WINDOWS · AI · WEB", en: "AUTODESK · WINDOWS · AI · WEB", ja: "AUTODESK · WINDOWS · AI · WEB" },
-      side: { vi: "REVIT 2024 – 2026", en: "REVIT 2024 – 2026", ja: "REVIT 2024 – 2026" }
-    };
-    const labels = Object.entries(ABOUT_DIMS).map(([side, translations]) => {
-      const key = `ab.dim.${side}`;
-      const label = document.querySelector(`#about [data-i18n="${key}"]`);
-      i18n.addTranslations(key, translations);
-      return [label, translations];
-    });
-    const renderDims = () => labels.forEach(([label, translations]) => {
-      label.textContent = i18n.localize(translations);
-    });
-    renderDims();
-    i18n.onChange(renderDims);
     this.#titleblock = document.querySelector("#about .titleblock");
     this.#photo = this.#titleblock.querySelector(".tb-photo");
   }

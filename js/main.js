@@ -38,7 +38,7 @@ new TextMotion({ i18n, loader }).init();
 const giangOS = new GiangOS({ i18n });
 giangOS.init();
 if (matchMedia("(pointer: fine)").matches && !REDUCED) new CadMode({ i18n }).init();
-const about = new AboutEffects({ i18n });
+const about = new AboutEffects();
 about.init();
 new ServicesEffects({ i18n, loader, about }).init();
 new SectionEntrance().init();
@@ -50,9 +50,9 @@ try { if (!window.THREE) throw new Error("three.js not loaded"); new HeroScene({
 catch (e) { console.warn("Hero 3D disabled:", e); document.getElementById("hero").classList.add("no-webgl"); }
 try { if (!window.THREE) throw new Error("three.js not loaded"); new StoryScene().init(); }
 catch (e) { console.warn("Story 3D disabled:", e); document.getElementById("story").classList.add("no-webgl"); }
-new LabSwitcher().init();
+new LabSwitcher({ root: "#autodesk" }).init();
 try { if (!window.THREE) throw new Error("three.js not loaded"); new AutodeskLab().init(); }
-catch (e) { console.warn("Lab 3D disabled:", e); document.querySelector(".lab-view").style.display = "none"; }
+catch (e) { console.warn("Lab 3D disabled:", e); document.getElementById("labStage").style.display = "none"; }
 try { if (!window.THREE) throw new Error("three.js not loaded"); new ScaffoldViewer({ i18n }).init(); }
 catch (e) { console.warn("Scaffold viewer disabled:", e); }
 try { if (!window.THREE) throw new Error("three.js not loaded"); new BridgeViewer({ i18n }).init(); }

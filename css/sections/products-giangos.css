@@ -1,5 +1,5 @@
 /* GiangOS desktop */
-.os{position:relative;aspect-ratio:16/9.4;min-height:560px;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;background:#0f2a4a;box-shadow:10px 10px 0 var(--ink);user-select:none}
+.os{position:relative;width:100%;aspect-ratio:16/9.4;min-height:560px;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;background:#0f2a4a;box-shadow:10px 10px 0 var(--ink);user-select:none}
 .os-wall{position:absolute;inset:0;background:radial-gradient(900px 500px at 75% 15%,rgba(232,89,12,.35),transparent 60%),radial-gradient(700px 500px at 10% 90%,rgba(80,140,220,.45),transparent 60%),linear-gradient(160deg,#173a63,#0c1f38);}
 .os-wall::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
 .os-wall .mark{position:absolute;right:40px;bottom:70px;font-family:var(--cond);font-weight:700;font-size:72px;color:rgba(255,255,255,.08);letter-spacing:-.02em}

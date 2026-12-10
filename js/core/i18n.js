@@ -12,9 +12,20 @@ export class I18n {
   init() {
     this.#nodes = [...document.querySelectorAll("[data-i18n]")];
     this.#nodes.forEach(n => this.#dictionary.vi[n.dataset.i18n] ??= n.innerHTML);
-    try { const saved = localStorage.getItem("lang"); if (this.#dictionary[saved]) this.#lang = saved; } catch {}
+    const savedLanguage = () => {
+      try {
+        const saved = localStorage.getItem("lang");
+        if (Object.hasOwn(this.#dictionary, saved)) return saved;
+      } catch {}
+      return this.#lang;
+    };
     document.querySelectorAll(".footer-lang [data-lang]").forEach(b => b.addEventListener("click", () => this.set(b.dataset.lang)));
-    this.set(this.#lang);
+    this.set(savedLanguage());
+    addEventListener("pageshow", event => {
+      if (!event.persisted) return;
+      const saved = savedLanguage();
+      if (saved !== this.#lang) this.set(saved);
+    });
   }
 
   get lang() { return this.#lang; }

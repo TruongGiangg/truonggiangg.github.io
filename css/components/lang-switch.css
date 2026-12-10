@@ -55,7 +55,7 @@ html[data-theme="night"] .header-controls{--control-blue:#7fa6d8;--contact-ink:#
 .header-controls .cta:is(:hover,:focus-visible){background:var(--control-orange);color:#fff}
 .header-controls .cta:is(:hover,:focus-visible) i{transform:translateX(3px)}
 
-:lang(ja) body,:lang(ja) .head h2,:lang(ja) .hero-text h1,:lang(ja) .tool h4,:lang(ja) .stage h4,:lang(ja) .spec-table h4{font-family:"IBM Plex Sans JP","IBM Plex Sans",sans-serif}
+:lang(ja) body,:lang(ja) .head :is(h1,h2),:lang(ja) .hero-text h1,:lang(ja) .tool h4,:lang(ja) .stage h4,:lang(ja) .spec-table h4{font-family:"IBM Plex Sans JP","IBM Plex Sans",sans-serif}
 :lang(ja) .hero-text h1{font-size:clamp(40px,6vw,82px);line-height:1.08}
 
 @media (max-width:700px){
