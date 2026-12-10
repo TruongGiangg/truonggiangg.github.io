@@ -204,7 +204,7 @@ const render=()=>{const L=T[lang];SC=L.sc;document.documentElement.lang=lang;
  <div class="contact" style="--i:3"><a href="mailto:ntgiangg3007@gmail.com">ntgiangg3007@gmail.com</a><span>${esc(L.loc)}</span></div>
  <div class="dim mono" style="--i:4" aria-hidden="true"><i style="left:0;width:${p(2021)}%"></i><i style="left:${p(2023.17)}%;width:${(p(2025.7)-p(2023.17)).toFixed(2)}%"></i><i style="left:${p(2025.78)}%;width:${(100-p(2025.78)).toFixed(2)}%"></i>
   <span style="left:0;transform:none">2017</span><span style="left:${p(2021)}%">2021</span><span style="left:${p(2023.17)}%">03/2023</span><span style="left:${p(2025.78)}%">10/2025</span>
-  <b style="left:${p(2019)}%">${esc(L.study)} · 4 ${esc(L.yrs)}</b><b style="left:${p(2024.45)}%">Harmony AT · 2.5 ${esc(L.yrs)}</b><b style="right:0;left:auto;transform:none">Formax</b></div>
+  <b style="left:${p(2019)}%">${esc(L.study)} · 4 ${esc(L.yrs)}</b><b style="left:${p(2024.45)}%">Harmony</b><b style="right:0;left:auto;transform:none">Formax</b></div>
  <p class="lead" style="--i:5">${esc(L.lead)}</p>
  <h2 style="--i:6">${esc(L.exp)}</h2><div style="--i:7">${sec('exp')}</div>
  <h2 style="--i:8">${esc(L.proj)}</h2><div style="--i:9">${sec('proj')}</div>
@@ -335,7 +335,7 @@ if(window.THREE){
  groups.fire.userData.tick=t=>{const on=t>3.6;for(const d of drops){d.visible=on;if(!on)continue;const u=d.userData,k=(t*.7+u.o)%1,h=u.h.position;d.position.set(h.x+Math.cos(u.a)*u.r*k,5.1-k*5,h.z+Math.sin(u.a)*u.r*k)}};
  groups.snip.userData.tick=t=>{const k=ease(cl((t-1.2)/.8));selG.scale.set(k||.001,k||.001,1);selG.visible=k>0};
 
- const views={frame:[V(18,13,20),V(0,5,0)],ifc:[V(-17,11,19),V(0,5,0)],json:[V(14,9,15),V(0,3,0)],mep:[V(16,13,17),V(0,3.5,0)],scaf:[V(-12,9,20),V(0,4,0)],fire:[V(14,3,16),V(0,4.2,0)],snip:[V(6,5.5,17),V(0,4,0)],school:[V(-2,5.5,17),V(-1,2,0)]};
+ const views={frame:[V(18,13,20),V(0,5,0)],ifc:[V(-17,11,19),V(0,5,0)],json:[V(14,9,15),V(0,3,0)],mep:[V(16,13,17),V(0,3.5,0)],scaf:[V(-14,10,24),V(0,4,0)],fire:[V(14,3,16),V(0,4.2,0)],snip:[V(6,5.5,17),V(0,4,0)],school:[V(-3,6,21),V(-3,1.5,0)]};
  let camPos=views.frame[0].clone(),camTgt=views.frame[1].clone(),yaw=0,pitch=0,drag=null,moved=0,pick=null;
  const clear=()=>{if(pick){pick.material=pick.userData.base;pick=null}props.classList.remove('on')};
  go=k=>{if(k===scene)return;scene=k;t0=performance.now();yaw=pitch=0;clear();for(const g in groups)groups[g].visible=g===k;label(k)};
@@ -352,7 +352,7 @@ if(window.THREE){
  const ro=new ResizeObserver(size);ro.observe(vp);size();
   const loop=now=>{const t=reduce?99:(now-t0)/1000,idle=reduce?0:now/1000;
   const [vp0,vt]=views[scene];camTgt.lerp(vt,.06);
-  const off=vp0.clone().sub(vt),rad=off.length(),a0=Math.atan2(off.x,off.z)+yaw+(drag||reduce?0:Math.sin(idle*.25)*.12),e0=Math.asin(off.y/rad)+pitch;
+  const off=vp0.clone().sub(vt),rad=off.length()*(C.aspect<1?1.5:1),a0=Math.atan2(off.x,off.z)+yaw+(drag||reduce?0:Math.sin(idle*.25)*.12),e0=Math.asin(off.y/rad)+pitch;
   camPos.lerp(V(Math.sin(a0)*Math.cos(e0)*rad,Math.sin(e0)*rad,Math.cos(a0)*Math.cos(e0)*rad).add(vt),.08);C.position.copy(camPos);C.lookAt(camTgt);
   for(const g of groups[scene].children){const u=g.userData;
    if(scene==='json'){const k=ease(cl((t-u.l*.4)/.9));if(!u.home)u.home=g.position.clone();g.position.lerpVectors(u.from,u.home,k);g.visible=k>0;g.rotation.y=(1-k)*1.5}
