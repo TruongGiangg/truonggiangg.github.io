@@ -20,7 +20,7 @@ html[data-theme="night"] .header-controls{--control-blue:#7fa6d8;--contact-ink:#
   border-radius:6px;
   white-space:nowrap;
 }
-.header-controls .cta{padding:0 14px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;font-weight:600}
+.header-controls .cta{padding:0 14px;border:1.5px solid var(--control-orange);color:var(--ink);background:transparent;font-weight:600}
 html[data-theme="night"] .header-controls .cta{border-color:var(--control-orange);background:var(--control-orange);color:#17202b}
 .header-controls .cta i{font-size:12px;transition:transform 180ms ease}
 .header-controls .cta:is(:hover,:focus-visible){background:var(--control-orange);border-color:var(--control-orange);color:#17202b}
