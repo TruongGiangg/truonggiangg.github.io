@@ -1,4 +1,4 @@
-﻿import { formaxLogoShapes } from './data/formax-logo-shapes.js';
+import { formaxLogoShapes } from './data/formax-logo-shapes.js';
 import { harmonyLogoShapes } from './data/harmony-logo-shapes.js';
 import { utcLogoShapes } from './data/utc-logo-shapes.js';
 
@@ -8,7 +8,7 @@ vi:{back:'← Về trang chủ',role:'Add-in · App Windows · Web',loc:'Hà N�
  exp:'Kinh nghiệm',ee:'Kinh nghiệm & học vấn',proj:'Dự án tiêu biểu',edu:'Học vấn',skills:'Kỹ năng',shint:'Rê chuột hoặc bấm vào một kỹ năng để thấy dự án nào dùng nó.',now:'nay',study:'Học',yrs:'năm',oss:'Mã nguồn mở',
  hint:'Kéo để xoay · bấm cấu kiện',wire:'Wireframe',close:'Đóng',unavailable:'Không thể tải mô hình 3D.',foot:'Bản mockup · thông số trong bảng Properties là số minh hoạ.',
  tb:['Hồ sơ năng lực','Người lập','Tỷ lệ','Phiên bản','Tờ'],
- sc:{frame:['Kết cấu khung','Revit · Structural framing','Khung'],scaf:['Giàn giáo','Khung, giằng, sàn thao tác, cầu thang','Giàn giáo'],fire:['Chữa cháy sprinkler','Ống chính → nhánh → đầu phun','PCCC'],ifc:['IFC → Revit Native','Điểm IFC thành cột, dầm, sàn','IFC'],json:['JSON → ArchiCAD','Đối tượng đặt theo toạ độ','JSON'],mep:['Hệ thống MEP','Tuyến ống tự nối','MEP'],snip:['sniplite','Chụp, khoanh vùng, ghim lên màn hình','sniplite'],formax:['Formax Technologies','Lập trình viên add-in Revit · 10/2025 – nay','Formax'],harmony:['Harmony Advanced Technologies','Lập trình viên · 03/2023 – 09/2025','Harmony'],utc:['Đại học Giao thông Vận tải','Kỹ sư Tự động hoá thiết kế cầu đường · 2017–2021','ĐH GTVT']},
+ sc:{desk:['Góc làm việc','Add-in · App Windows · Web','Bàn làm việc'],frame:['Kết cấu khung','Revit · Structural framing','Khung'],scaf:['Giàn giáo','Khung, giằng, sàn thao tác, cầu thang','Giàn giáo'],fire:['Chữa cháy sprinkler','Ống chính → nhánh → đầu phun','PCCC'],ifc:['IFC → Revit Native','Điểm IFC thành cột, dầm, sàn','IFC'],json:['JSON → ArchiCAD','Đối tượng đặt theo toạ độ','JSON'],mep:['Hệ thống MEP','Tuyến ống tự nối','MEP'],snip:['sniplite','Chụp, khoanh vùng, ghim lên màn hình','sniplite'],formax:['Formax Technologies','Lập trình viên add-in Revit · 10/2025 – nay','Formax'],harmony:['Harmony Advanced Technologies','Lập trình viên · 03/2023 – 09/2025','Harmony'],utc:['Đại học Giao thông Vận tải','Kỹ sư Tự động hoá thiết kế cầu đường · 2017–2021','ĐH GTVT']},
  sg:['Ngôn ngữ','Nền tảng CAD/BIM','Giao diện','Phát hành & chất lượng','Công cụ'],
  cards:{x:['Formax Technologies','Lập trình viên add-in Revit',['Phát triển add-in Revit cho khách hàng Nhật Bản, một mã nguồn chạy trên Revit 2024–2027 (C#, WPF/MVVM).','Làm chính hai sản phẩm: thiết kế giàn giáo tự động và mạng chữa cháy sprinkler.','Viết unit test, review code, quản lý issue và merge request trên GitLab.','Sản phẩm: Scaffolding (giàn giáo) và Sprinkler (mạng chữa cháy), xem ở mục Dự án tiêu biểu.']],
   h:['Harmony Advanced Technologies','Lập trình viên',['Add-in Revit, Civil 3D, AutoCAD (C#) và ArchiCAD (C++) cho khách hàng trong và ngoài nước.','PM một số dự án: phân tích yêu cầu, chia việc, bàn giao cho khách.','Launcher, license, installer và mã hoá chống dịch ngược cho sản phẩm thương mại.','Hướng dẫn thực tập sinh, viết tài liệu kỹ thuật.','Dự án tiêu biểu: Tepsco IFC Convert, ArchiCAD reading JSON, Flash BIM Việt Nam, Dirits Solution.']],
@@ -24,7 +24,7 @@ en:{back:'← Back to home',role:'Add-ins · Windows apps · Web',loc:'Hanoi, Vi
  exp:'Experience',ee:'Experience & education',proj:'Selected projects',edu:'Education',skills:'Skills',shint:'Hover or tap a skill to see which projects use it.',now:'now',study:'Study',yrs:'yrs',oss:'Open source',
  hint:'Drag to orbit · click a member',wire:'Wireframe',close:'Close',unavailable:'The 3D model is unavailable.',foot:'Mockup · values in the Properties panel are illustrative.',
  tb:['Résumé','Drawn by','Scale','Revision','Sheet'],
- sc:{frame:['Structural frame','Revit · Structural framing','Frame'],scaf:['Scaffolding','Frames, braces, decks, stairs','Scaffold'],fire:['Sprinkler system','Main → branch → heads','Fire'],ifc:['IFC → Revit native','IFC points become columns, beams, slabs','IFC'],json:['JSON → ArchiCAD','Elements placed by coordinates','JSON'],mep:['MEP systems','Pipe runs that connect themselves','MEP'],snip:['sniplite','Capture, select, pin to screen','sniplite'],formax:['Formax Technologies','Revit add-in developer · 10/2025 – now','Formax'],harmony:['Harmony Advanced Technologies','Software developer · 03/2023 – 09/2025','Harmony'],utc:['University of Transport and Communications','Automated Bridge & Road Design · 2017–2021','UTC']},
+ sc:{desk:['Workspace','Add-ins · Windows apps · Web','Desk'],frame:['Structural frame','Revit · Structural framing','Frame'],scaf:['Scaffolding','Frames, braces, decks, stairs','Scaffold'],fire:['Sprinkler system','Main → branch → heads','Fire'],ifc:['IFC → Revit native','IFC points become columns, beams, slabs','IFC'],json:['JSON → ArchiCAD','Elements placed by coordinates','JSON'],mep:['MEP systems','Pipe runs that connect themselves','MEP'],snip:['sniplite','Capture, select, pin to screen','sniplite'],formax:['Formax Technologies','Revit add-in developer · 10/2025 – now','Formax'],harmony:['Harmony Advanced Technologies','Software developer · 03/2023 – 09/2025','Harmony'],utc:['University of Transport and Communications','Automated Bridge & Road Design · 2017–2021','UTC']},
  sg:['Languages','CAD/BIM platforms','UI','Delivery & quality','Tools'],
  cards:{x:['Formax Technologies','Revit add-in developer',['Revit add-ins for Japanese clients, one codebase for Revit 2024–2027 (C#, WPF/MVVM).','Lead developer on two products: automated scaffolding design and sprinkler networks.','Unit tests, code review, issues and merge requests on GitLab.','Products: Scaffolding and Sprinkler, see Selected projects below.']],
   h:['Harmony Advanced Technologies','Software developer',['Add-ins for Revit, Civil 3D, AutoCAD (C#) and ArchiCAD (C++) for local and overseas clients.','Project manager on several projects: requirements, task split, delivery.','Launchers, licensing, installers and anti-decompilation for commercial products.','Mentoring interns and writing technical documentation.','Selected projects: Tepsco IFC Convert, ArchiCAD reading JSON, Flash BIM Vietnam, Dirits Solution.']],
@@ -40,7 +40,7 @@ ja:{back:'← ホームへ戻る',role:'アドイン・Windows アプリ・Web',
  exp:'職歴',ee:'職歴・学歴',proj:'主なプロジェクト',edu:'学歴',skills:'スキル',shint:'スキルにカーソルを合わせると、使用したプロジェクトが強調されます。',now:'現在',study:'学業',yrs:'年',oss:'オープンソース',
  hint:'ドラッグで回転・部材をクリック',wire:'ワイヤーフレーム',close:'閉じる',unavailable:'3D モデルを表示できません。',foot:'モックアップ・プロパティの数値は例示です。',
  tb:['職務経歴書','作成者','縮尺','改訂','図面番号'],
- sc:{frame:['構造フレーム','Revit・構造フレーム','フレーム'],scaf:['足場','建枠・ブレース・布板・階段','足場'],fire:['スプリンクラー設備','主管 → 枝管 → ヘッド','消火'],ifc:['IFC → Revit ネイティブ','IFC の点群が柱・梁・床に','IFC'],json:['JSON → ArchiCAD','座標どおりに要素を配置','JSON'],mep:['設備（MEP）','配管ルートが自動で接続','MEP'],snip:['sniplite','キャプチャ・範囲選択・画面に固定','sniplite'],formax:['Formax Technologies','Revit アドイン開発者・2025/10 – 現在','Formax'],harmony:['Harmony Advanced Technologies','ソフトウェア開発者・2023/03 – 2025/09','Harmony'],utc:['交通運輸大学','橋梁・道路設計自動化・2017–2021','UTC']},
+ sc:{desk:['ワークスペース','アドイン・Windows アプリ・Web','デスク'],frame:['構造フレーム','Revit・構造フレーム','フレーム'],scaf:['足場','建枠・ブレース・布板・階段','足場'],fire:['スプリンクラー設備','主管 → 枝管 → ヘッド','消火'],ifc:['IFC → Revit ネイティブ','IFC の点群が柱・梁・床に','IFC'],json:['JSON → ArchiCAD','座標どおりに要素を配置','JSON'],mep:['設備（MEP）','配管ルートが自動で接続','MEP'],snip:['sniplite','キャプチャ・範囲選択・画面に固定','sniplite'],formax:['Formax Technologies','Revit アドイン開発者・2025/10 – 現在','Formax'],harmony:['Harmony Advanced Technologies','ソフトウェア開発者・2023/03 – 2025/09','Harmony'],utc:['交通運輸大学','橋梁・道路設計自動化・2017–2021','UTC']},
  sg:['言語','CAD/BIM プラットフォーム','UI','配布・品質','ツール'],
  cards:{x:['Formax Technologies','Revit アドイン開発者',['日本のお客様向け Revit アドインを開発。1 つのコードで Revit 2024–2027 に対応（C#、WPF/MVVM）。','足場の自動設計とスプリンクラー配管の 2 製品を主担当。','単体テスト、コードレビュー、GitLab での課題・マージリクエスト管理。','製品：Scaffolding（足場）と Sprinkler（スプリンクラー）。「主なプロジェクト」を参照。']],
   h:['Harmony Advanced Technologies','ソフトウェア開発者',['国内外のお客様向けに Revit・Civil 3D・AutoCAD（C#）、ArchiCAD（C++）のアドインを開発。','複数プロジェクトの PM（要件分析・タスク分担・納品）。','商用製品のランチャー、ライセンス、インストーラー、難読化。','インターンの指導と技術資料の作成。','主なプロジェクト：Tepsco IFC Convert、ArchiCAD reading JSON、Flash BIM ベトナム、Dirits Solution。']],
@@ -64,7 +64,7 @@ const CARDS=[['exp','x','formax','10/2025',null,['C#','WPF','Revit API','Unit te
  ['edu','u','utc','2017','2021',['C#','WPF','Revit API','IFC']]];
 const SK=[['C#','C++','Assembly'],['Revit API','AutoCAD .NET','Civil 3D','ArchiCAD SDK','IFC','JSON','MEP'],['WPF','WinForms','Material Design','Win32'],['Installer','License','Unit test','Excel','OCR'],['Git','GitLab','SVN','Visual Studio']];
 
-const SCENE_KEYS = ['frame','scaf','fire','ifc','json','mep','snip','formax','harmony','utc'];
+const SCENE_KEYS = ['desk','frame','scaf','fire','ifc','json','mep','snip','formax','harmony','utc'];
 const SNIPLITE_REPO = 'github.com/TruongGiangg/sniplite';
 
 function projectText(text) {
@@ -85,7 +85,7 @@ export function initCv({ i18n } = {}) {
  const title = document.getElementById('cv-scene-title');
  const description = document.getElementById('cv-scene-description');
  const header = document.querySelector('.bar');
- let lang = 'vi', scene = 'frame', t0 = performance.now();
+ let lang = 'vi', scene = SCENE_KEYS[0], t0 = performance.now();
  let cards = [], activeCard = -1, pinned = null, manualUntil = 0;
  let onSceneChange = () => {}, setWire = () => {}, refreshProperties = () => {};
 
@@ -118,6 +118,7 @@ export function initCv({ i18n } = {}) {
 
  function highlight(skill) {
   for (const card of cards) {
+   if (!card.hasAttribute('data-tags')) continue;
    const matches = !!skill && card.dataset.tags.split('|').includes(skill);
    card.classList.toggle('cv-dimmed', !!skill && !matches);
    card.classList.toggle('cv-match', matches);
@@ -137,10 +138,10 @@ export function initCv({ i18n } = {}) {
   if(sec==='proj')return `<article class="cv-card" data-scene="${sc}" data-tags="${esc(tags.join('|'))}"><div class="cv-card-head"><h3>${esc(t)}</h3><span class="cv-date">${a==='oss'?esc(L.oss):esc(a)+' – '+esc(b||L.now)}</span></div><p class="cv-card-sub">${esc(s)}</p>${ul}</article>`;
   return `<article class="cv-card cv-level${b?' cv-past':''}" data-scene="${sc}" data-tags="${esc(tags.join('|'))}"><div class="cv-lh"><b>${esc(a)}</b><i>${esc(b||L.now)}</i></div><div class="cv-lb"><h3>${esc(t)}</h3><p class="cv-card-sub">${esc(s)}</p>${ul}</div></article>`};
  const sec=n=>CARDS.filter(c=>c[0]===n).map(card).join('');
- doc.innerHTML=`<div class="cv-head"><img class="cv-avatar" src="assets/avatar.webp" alt="" width="96" height="96"><div><h1>Nguyễn Trường Giang</h1>
+ doc.innerHTML=`<div class="cv-card cv-intro" data-scene="desk"><div class="cv-head"><img class="cv-avatar" src="assets/avatar.webp" alt="" width="96" height="96"><div><h1>Nguyễn Trường Giang</h1>
  <p class="cv-role"><b>C# / C++ Developer</b> · ${esc(L.role)}</p></div></div>
  <div class="cv-contact"><a href="mailto:ntgiangg3007@gmail.com">ntgiangg3007@gmail.com</a><span>${esc(L.loc)}</span></div>
- <p class="cv-lead">${esc(L.lead)}</p>
+ <p class="cv-lead">${esc(L.lead)}</p></div>
  <h2>${esc(L.ee)}</h2><div>${sec('exp')}${sec('edu')}</div>
  <h2>${esc(L.proj)}</h2><div>${sec('proj')}</div>
  <h2>${esc(L.skills)}</h2>
@@ -148,7 +149,7 @@ export function initCv({ i18n } = {}) {
  <div class="cv-title-block"><div class="cv-title-row"><span>Nguyễn Trường Giang · ${esc(L.tb[0])}</span><span>C# / C++ · BIM</span></div>
   <div><small>${esc(L.tb[1])}</small>NTG</div><div><small>${esc(L.tb[2])}</small>1 : 1</div><div><small>${esc(L.tb[3])}</small>2026.12</div><div><small>${esc(L.tb[4])}</small>CV-001</div></div>`;
 
-  cards = [...doc.querySelectorAll('.cv-card')];
+  cards = [...doc.querySelectorAll('.cv-card[data-scene]')];
   cards[activeCard]?.classList.add('cv-current');
   steps.innerHTML = SCENE_KEYS.map(key =>
    `<button type="button" class="cv-button" data-k="${key}">${esc(L.sc[key][2])}</button>`
@@ -197,7 +198,7 @@ export function initCv({ i18n } = {}) {
  function updateSceneFromScroll() {
   if (performance.now() < manualUntil) return;
   if (scrollY < 80) {
-   selectScene('frame');
+   selectScene(cards[0].dataset.scene, 0);
    return;
   }
   const headerBottom = header.getBoundingClientRect().bottom;
@@ -385,8 +386,179 @@ export function initCv({ i18n } = {}) {
  groups.fire.userData.tick=t=>{const on=t>3.6;for(const d of drops){d.visible=on;if(!on)continue;const u=d.userData,k=(t*.7+u.o)%1,h=u.h.position;d.position.set(h.x+Math.cos(u.a)*u.r*k,5.1-k*5,h.z+Math.sin(u.a)*u.r*k)}};
  groups.snip.userData.tick=t=>{const k=ease(cl((t-1.2)/.8));selG.scale.set(k||.001,k||.001,1);selG.visible=k>0};
 
- const views={frame:[V(18,13,20),V(0,5,0)],ifc:[V(-17,11,19),V(0,5,0)],json:[V(14,9,15),V(0,3,0)],mep:[V(16,13,17),V(0,3.5,0)],scaf:[V(-14,10,24),V(0,4,0)],fire:[V(14,3,16),V(0,4.2,0)],snip:[V(6,5.5,17),V(0,4,0)],formax:[V(0,6.6,17),V(0,5,0)],harmony:[V(0,6,20),V(0,5,0)],utc:[V(0,6,19),V(0,3.8,0)]};
- let camPos=views.frame[0].clone(),camTgt=views.frame[1].clone(),yaw=0,pitch=0,drag=null,moved=0,pick=null;
+ // ---- Desk: a CAD and coding workspace, seen from behind the chair.
+ const buildDesk=()=>{
+  const paper=M(0xf1eee7), metal=M(0xa6b4c2,.55,.25), ink=M(0x17202b);
+  const jacket=M(0x27394c), hair=M(0x15171a), skin=M(0xc68d6b), cobalt=M(0x1f4e9c), orange=M(0xe8590c);
+  const display=new THREE.MeshBasicMaterial({color:0x18283b});
+  const displayBar=new THREE.MeshBasicMaterial({color:0x3d5670});
+  const chalk=new THREE.MeshBasicMaterial({color:0xadc4d7});
+  const cyan=new THREE.MeshBasicMaterial({color:0x61baff});
+  const amber=new THREE.MeshBasicMaterial({color:0xffa461});
+  mats.push(paper,metal,ink,jacket,hair,skin,cobalt,orange,display,displayBar,chalk,cyan,amber);
+
+  // A straight bevel on the major blocks catches the light along their edges.
+  const block=(w,h,d,b)=>{
+   if (!b) return new THREE.BoxGeometry(w,h,d);
+   const x=w/2-b,y=h/2-b,shape=new THREE.Shape();
+   shape.moveTo(-x,-y);shape.lineTo(x,-y);shape.lineTo(x,y);shape.lineTo(-x,y);shape.closePath();
+   return new THREE.ExtrudeGeometry(shape,{
+    depth:d-2*b,bevelThickness:b,bevelSize:b,bevelSegments:1,steps:1
+   }).translate(0,0,b-d/2);
+  };
+  const part=(geometry,material,x,y,z,l,{p,shadow=false}={})=>{
+   const group=add('desk',geometry,material,V(x,y,z),{l,kind:'pop',p});
+   group.userData.m.castShadow=shadow;
+   group.userData.m.receiveShadow=shadow;
+   return group;
+  };
+  const box=(material,w,h,d,x,y,z,l,{bevel=0,...options}={})=>
+   part(block(w,h,d,bevel),material,x,y,z,l,options);
+  const cylinder=(material,top,bottom,h,x,y,z,l,options)=>
+   part(new THREE.CylinderGeometry(top,bottom,h,12),material,x,y,z,l,options);
+  const link=(material,start,end,w,d,l,options)=>{
+   const a=V(...start),b=V(...end),mid=a.clone().lerp(b,.5);
+   const group=box(material,w,a.distanceTo(b)+w*.28,d,mid.x,mid.y,mid.z,l,options);
+   group.quaternion.setFromUnitVectors(V(0,1,0),b.sub(a).normalize());
+   return group;
+  };
+  const detail=(group,geometry,material,x,y,z)=>{
+   const mesh=new THREE.Mesh(geometry,material);
+   mesh.position.set(x,y,z);
+   group.add(mesh);
+   return mesh;
+  };
+
+  const surface=4.32;
+  const deskInfo={'Hạng mục':'Bàn làm việc','Bề mặt':'Gỗ sơn mờ'};
+  box(paper,10.4,.32,4.25,0,surface-.16,-.32,0,{bevel:.08,p:deskInfo,shadow:true});
+  for (const x of [-4.65,4.65]) {
+   for (const z of [-2.05,1.35]) {
+    box(paper,.36,4.16,.36,x,2.08,z,.16,{bevel:.04,shadow:true});
+   }
+   box(metal,.25,.24,3.55,x,3.78,-.35,.2);
+  }
+
+  let cursor;
+  for (const side of [-1,1]) {
+   const x=side*1.56-.12,z=-1.32;
+   const isBim=side<0;
+   const p=isBim?{'Màn hình':'Bản vẽ BIM','Công cụ':'Revit API'}:
+    {'Màn hình':'Trình soạn thảo','Công cụ':'C# · WPF · MVVM'};
+   box(metal,1.42,.13,.78,x,surface+.065,z,.65,{bevel:.03,p});
+   box(ink,.24,.81,.28,x,4.78,z,.74,{bevel:.035,p});
+   const monitor=box(ink,2.98,1.99,.22,x,6.05,z,1,{bevel:.05,p,shadow:true});
+   monitor.rotation.y=-side*.16;
+   const pixel=(w,h,px,py,material)=>detail(monitor,new THREE.PlaneGeometry(w,h),material,px,py,.129);
+   detail(monitor,new THREE.PlaneGeometry(2.76,1.75),display,0,.035,.115);
+   detail(monitor,new THREE.PlaneGeometry(2.76,.2),displayBar,0,.81,.122);
+   for (let i=0;i<3;i++) pixel(.075,.06,-1.22+i*.145,.81,i===0?amber:chalk);
+   if (isBim) {
+    detail(monitor,new THREE.PlaneGeometry(.4,1.5),displayBar,-1.18,-.045,.122);
+    for (let i=0;i<5;i++) pixel(.22,.034,-1.18,.52-i*.17,chalk);
+    // Floor plan walls, internal partitions and a dimension string.
+    for (const [w,h,px,py,material] of [
+     [1.74,.045,.13,.49,cyan],[1.74,.045,.13,-.48,cyan],
+     [.045,1,-.72,0,cyan],[.045,1,.98,0,cyan],
+     [.045,.67,-.12,.17,cyan],[1.1,.045,.43,.11,cyan],
+     [.045,.44,.46,-.3,cyan],[.43,.035,-.49,-.17,cyan],
+     [1.74,.018,.13,-.67,chalk],[.018,.14,-.72,-.67,chalk],[.018,.14,.98,-.67,chalk]
+    ]) pixel(w,h,px,py,material);
+   } else {
+    for (const [row,indent,length,material] of [
+     [0,0,1.45,cyan],[1,1,1.7,chalk],[2,2,.68,amber],[2,7,.72,chalk],
+     [3,2,1.32,cyan],[4,2,1.05,chalk],[5,1,.62,amber],[6,0,.26,chalk]
+    ]) pixel(length,.044,-1.14+indent*.15+length/2,.53-row*.176,material);
+    cursor=pixel(.035,.12,-.79,.53-6*.176,chalk);
+   }
+  }
+
+  const keyboardInfo={'Thiết bị':'Bàn phím','Thao tác':'Soạn code · phím tắt'};
+  const keyboard=box(ink,2.42,.13,.88,-.59,4.385,.98,1.36,{bevel:.035,p:keyboardInfo});
+  const key=new THREE.BoxGeometry(.26,.043,.135);
+  for (let row=0;row<2;row++) {
+   for (let col=0;col<6;col++) detail(keyboard,key,row===0&&col===0?orange:paper,(col-2.5)*.35,.082,(row-1)*.21);
+  }
+  detail(keyboard,new THREE.BoxGeometry(1.19,.043,.13),paper,0,.082,.301);
+  box(cobalt,1.16,.034,1.18,1.37,4.337,.97,1.36,{bevel:.012});
+  part(new THREE.SphereGeometry(.5,12,8).scale(.52,.23,.78),paper,1.4,4.437,.96,1.43);
+
+  const mugInfo={'Đồ uống':'Cà phê'};
+  const mug=part(new THREE.LatheGeometry([
+   [.01,0],[.27,0],[.31,.04],[.35,.53],[.35,.59],[.29,.59],[.285,.53],[.25,.07],[.01,.07]
+  ].map(([x,y])=>new THREE.Vector2(x,y)),16),orange,2.7,surface,.48,1.56,{p:mugInfo});
+  detail(mug,new THREE.CylinderGeometry(.29,.29,.018,16),ink,0,.455,0);
+  detail(mug,new THREE.TorusGeometry(.185,.047,6,12),orange,.35,.31,0);
+
+  const booksInfo={'Hạng mục':'Tài liệu','Chủ đề':'Revit API docs · C# · WPF'};
+  [cobalt,orange,jacket].forEach((material,i)=>{
+   const w=1.48-i*.11,d=1.03-i*.07;
+   const book=box(paper,w,.2,d,-3.73,surface+.125+i*.25,.48,1.4+i*.08,{p:booksInfo});
+   book.rotation.y=.13-i*.16;
+   const cover=new THREE.BoxGeometry(w+.07,.045,d+.07);
+   detail(book,cover,material,0,.103,0);
+   detail(book,cover,material,0,-.103,0);
+   detail(book,new THREE.BoxGeometry(.055,.204,d+.05),material,-w/2,0,0);
+  });
+  [-.18,.16].forEach((angle,i)=>{
+   box(paper,1.02,.023,.7,3.81+i*.18,4.334+i*.025,1.05-i*.21,1.48+i*.09).rotation.y=angle;
+  });
+  cylinder(cobalt,.48,.54,.12,4.04,4.38,-1.47,1.25);
+  link(metal,[4.04,4.42,-1.47],[4.12,5.72,-1.47],.11,.11,1.28);
+  link(metal,[4.12,5.72,-1.47],[3.57,6.23,-1.33],.11,.11,1.31);
+  const lampshade=cylinder(cobalt,.17,.45,.34,3.53,6.04,-1.32,1.38);
+  lampshade.rotation.z=-.23;
+  detail(lampshade,new THREE.CylinderGeometry(.38,.38,.026,12),paper,0,-.167,0);
+
+  const chairX=-.64,chairZ=3.12;
+  cylinder(ink,.16,.23,2.04,chairX,1.23,chairZ,1.91);
+  for (let i=0;i<5;i++) {
+   const a=i*Math.PI*2/5,dx=Math.cos(a),dz=Math.sin(a);
+   const foot=box(ink,1.16,.14,.18,chairX+dx*.58,.25,chairZ+dz*.58,1.8,{bevel:.03});
+   foot.rotation.y=-a;
+   const wheel=cylinder(ink,.15,.15,.15,chairX+dx*1.09,.15,chairZ+dz*1.09,1.8);
+   wheel.rotation.set(Math.PI/2,-a,0,'YXZ');
+  }
+  box(cobalt,2.06,.38,1.75,chairX,2.34,chairZ,2.04,{bevel:.1,shadow:true});
+  box(ink,.23,1.73,.24,chairX,3.05,4.02,2.08,{bevel:.04});
+  box(cobalt,1.88,1.66,.33,chairX,3.68,4.02,2.18,{bevel:.13,shadow:true}).rotation.x=.1;
+
+  const developer={'Vai trò':'Lập trình viên','Công cụ':'C# · WPF · Revit API'};
+  const body={p:developer,bevel:.11,shadow:true};
+  const limb={p:developer,bevel:.076};
+  // Proportions follow a seated adult: torso and head about 1.3x the first draft, thighs reach under the desk.
+  const torso=box(jacket,1.8,2.45,1.1,chairX,3.86,3.02,2.66,body);
+  torso.rotation.x=.12;
+  box(jacket,1.3,.62,.7,chairX,5.0,3.45,2.69,limb).rotation.x=.16;
+  cylinder(skin,.31,.34,.5,chairX,5.5,3.0,2.74,{p:developer});
+  const head=box(skin,1.28,1.45,1.18,chairX,6.3,2.98,2.81,body);
+  detail(head,block(1.34,.56,1.24,.11),hair,0,.47,.03);
+  detail(head,block(1.34,.56,.35,.095),hair,0,.08,.5);
+  const hands=[];
+  for (const side of [-1,1]) {
+   const hip=chairX+side*.5;
+   link(ink,[hip,2.8,3.15],[hip,2.95,1.0],.8,.82,2.45,limb);
+   link(ink,[hip,2.95,1.0],[hip,.5,1.25],.66,.68,2.45,limb);
+   box(hair,.72,.4,1.2,hip,.2,1.0,2.45,limb);
+   const shoulder=[chairX+side*.9,4.75,3.0];
+   const elbow=[chairX+side*1.05,3.5,2.9];
+   const wrist=[chairX+side*.63,4.56,1.35];
+   link(jacket,shoulder,elbow,.52,.52,2.75,limb);
+   link(jacket,elbow,wrist,.44,.45,2.79,limb);
+   hands.push(box(skin,.4,.2,.5,wrist[0],wrist[1],1.22,2.85,{bevel:.05,p:developer}));
+  }
+  groups.desk.userData.tick=t=>{
+   cursor.visible=reduce||t%1.1<.62;
+   if (reduce) return;
+   head.rotation.y=Math.sin(t*1.13)*.075;
+   head.rotation.z=Math.sin(t*.88)*.035;
+   hands.forEach((hand,i)=>{hand.position.y=4.56+.045*Math.pow(Math.sin(t*6.6+i*1.4),2)});
+  };
+ };
+ buildDesk();
+
+ const views={desk:[V(14,13.9,19.4),V(0,2.92,.6)],frame:[V(18,13,20),V(0,5,0)],ifc:[V(-17,11,19),V(0,5,0)],json:[V(14,9,15),V(0,3,0)],mep:[V(16,13,17),V(0,3.5,0)],scaf:[V(-14,10,24),V(0,4,0)],fire:[V(14,3,16),V(0,4.2,0)],snip:[V(6,5.5,17),V(0,4,0)],formax:[V(0,6.6,17),V(0,5,0)],harmony:[V(0,6,20),V(0,5,0)],utc:[V(0,6,19),V(0,3.8,0)]};
+ let camPos=views[scene][0].clone(),camTgt=views[scene][1].clone(),yaw=0,pitch=0,drag=null,moved=0,pick=null;
  let previousScene;
  const clear=()=>{if(pick){pick.material=pick.userData.base;pick=null}props.hidden=true};
  onSceneChange=k=>{t0=performance.now();yaw=pitch=0;clear();for(const g in groups)groups[g].visible=g===k};
@@ -397,8 +569,18 @@ export function initCv({ i18n } = {}) {
  const ray=new THREE.Raycaster();
  vp.addEventListener('pointerup',e=>{const was=drag;drag=null;if(!was||moved>5)return;const r=vp.getBoundingClientRect();
   ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},C);
-  const hit=ray.intersectObjects(groups[scene].children.map(g=>g.userData&&g.userData.m).filter(m=>m&&m.userData.p&&m.visible&&m.parent.visible))[0];clear();if(!hit)return;
-  pick=hit.object;pick.material=sel;showProperties()});
+  let target;
+  if(scene==='desk'){
+   const visibleParts=groups.desk.children.filter(g=>g.visible);
+   const hit=ray.intersectObjects(visibleParts,true).find(({object})=>object.visible);
+   // Screen pixels, keys and book covers inherit the Properties of their part.
+   target=hit?.object.parent.userData.m;
+  }else{
+   const hit=ray.intersectObjects(groups[scene].children.map(g=>g.userData&&g.userData.m).filter(m=>m&&m.userData.p&&m.visible&&m.parent.visible))[0];
+   target=hit?.object;
+  }
+  clear();if(!target?.userData.p)return;
+  pick=target;pick.material=sel;showProperties()});
  const showProperties=()=>{props.innerHTML=`<header>Properties<button aria-label="${esc(T[lang].close)}">×</button></header>`+Object.entries(pick.userData.p).map(([k,v])=>`<div><span>${esc(k)}</span>${esc(v)}</div>`).join('');props.hidden=false};
  refreshProperties=()=>{if(pick)showProperties()};
  props.addEventListener('click',e=>{if(e.target.closest('button'))clear()});
@@ -408,6 +590,8 @@ export function initCv({ i18n } = {}) {
   const [vp00,vt0]=views[scene],portraitLogo=logoRadius[scene]&&C.aspect<1,lift=portraitLogo?V(0,logoRadius[scene]*.3,0):V(0,0,0),vp0=vp00.clone().add(lift),vt=vt0.clone().add(lift);camTgt.lerp(vt,.06);
   const off=vp0.clone().sub(vt);
   let rad=off.length()*(C.aspect<1?1.5:1);
+  // The 44° portrait view already adds vertical room. Back away when width limits the desk.
+  if(scene==='desk'&&C.aspect>0&&C.aspect<1) rad=off.length()*Math.max(1,.72/C.aspect);
   let formaxFit=0;const logoR=logoRadius[scene];
   if(logoR&&C.aspect>0){
    const slope=(C.aspect<1?.56:.82)*Math.tan(C.fov*Math.PI/360)*Math.min(1,C.aspect);
@@ -417,6 +601,10 @@ export function initCv({ i18n } = {}) {
   const a0=Math.atan2(off.x,off.z)+yaw+(drag||reduce?0:Math.sin(idle*.25)*.12),e0=Math.asin(off.y/rad)+pitch;
   const nextCamPos=V(Math.sin(a0)*Math.cos(e0)*rad,Math.sin(e0)*rad,Math.cos(a0)*Math.cos(e0)*rad).add(vt);
   camPos.lerp(nextCamPos,.08);
+  if(scene==='desk'&&previousScene!==scene){
+   camTgt.copy(vt);
+   camPos.copy(nextCamPos);
+  }
   if(logoR){
    camTgt.copy(vt);
    const distanceSquared=camPos.distanceToSquared(vt);

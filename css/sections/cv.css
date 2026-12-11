@@ -121,8 +121,8 @@
   padding: clamp(20px, 4vw, 48px) clamp(20px, 4.5vw, 64px) 48px;
 }
 .cv-app .cv-back { margin: 0 0 20px; color: var(--blue); font: 12px/1.5 var(--mono); }
-.cv-app :is(.cv-back, .cv-card) a { text-decoration: underline; text-underline-offset: 3px; }
-.cv-app .cv-card a { color: var(--blue); overflow-wrap: anywhere; }
+.cv-app :is(.cv-back, .cv-card:where(:not(.cv-intro))) a { text-decoration: underline; text-underline-offset: 3px; }
+.cv-app .cv-card:where(:not(.cv-intro)) a { color: var(--blue); overflow-wrap: anywhere; }
 .cv-app h1 { margin: 0; font: 700 clamp(38px, 4.6vw, 58px)/1 var(--cond); }
 .cv-app .cv-role { margin: 12px 0 18px; color: var(--ink-2); font-size: 18px; }
 .cv-app .cv-role b { color: var(--ink); }
@@ -154,7 +154,7 @@
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-.cv-app .cv-card {
+.cv-app .cv-card:where(:not(.cv-intro)) {
   position: relative;
   margin-bottom: 12px;
   padding: 16px 18px;
@@ -165,7 +165,7 @@
   transition: border-color .2s, opacity .2s;
 }
 .cv-app .cv-card:is(:hover, .cv-current) { border-color: var(--ink); }
-.cv-app .cv-card.cv-current::before {
+.cv-app .cv-card.cv-current:where(:not(.cv-intro))::before {
   content: "";
   position: absolute;
   inset: 12px auto 12px -1.5px;
