@@ -5,7 +5,7 @@ export const VI_EXTRA = { "cmd.hint":"Gõ lệnh · help", "st.soon":"Sắp phá
   "scaf.hint":"Bấm vào một cấu kiện để xem tên và số lượng.","scaf.i.part":"{name} · {n} cái","scaf.l.frame":"Giàn giáo","scaf.l.awning":"Mái che","scaf.l.cloud":"Point cloud","pccc.fail":"Không tải được mô hình.","pccc.note":"Đầu phun vẽ lớn hơn thực tế; tường để trong suốt.",
   "pccc.l.walls":"Tường","pccc.l.ground":"Nền","pccc.l.grids":"Trục","pccc.l.doors":"Cửa","pccc.l.pipes":"Ống","pccc.l.fittings":"Phụ kiện","pccc.l.sprinklers":"Đầu phun","pccc.l.hose":"Hộp chữa cháy","pccc.l.valves":"Van báo động",
   "pccc.i.pipe":"Ống DN{dn} · Ø{od} mm · dài {len} m · cao độ +{z} m","pccc.i.spr":"Đầu phun #{n} · loại giấu trần · cao độ +{z} m","pccc.i.hose":"Hộp chữa cháy · loại 2 · âm tường","pccc.i.valve":"Van báo động ướt · DN100",
-  "sd.play":"Giải trí","sd.theme":"Chế độ sáng / tối","sd.top":"Lên đầu trang","sd.nav":"Tiện ích nhanh",
+  "hire.opened":"Ứng dụng email sẽ mở ra. Nếu không thấy gì, hãy dùng Sao chép nội dung rồi gửi email tới {mail}.","hire.copied":"Đã sao chép. Dán vào email gửi tới {mail}.","hire.copyFailed":"Không sao chép được. Hãy tự chọn nội dung và gửi email tới {mail}.","hire.note":"Biểu mẫu chỉ soạn sẵn email trên máy của bạn. Bạn kiểm tra rồi bấm gửi trong ứng dụng email; trang không gửi dữ liệu đi đâu cả.","sd.play":"Giải trí","sd.theme":"Chế độ sáng / tối","sd.top":"Lên đầu trang","sd.nav":"Tiện ích nhanh",
   "mail.subject":"Nhờ làm tool tự động hóa","mail.body":"Chào Giang,\r\n\r\nCông việc bạn thường lặp lại là gì?\r\nBạn đang dùng phần mềm nào, phiên bản nào?\r\nBạn có file mẫu nào? Vui lòng mô tả, không cần đính kèm.\r\nBạn cần hoàn thành trước ngày nào?\r\n",
   "visit.count":"{n} lượt xem",
   "play.loading":"Đang mở bản vẽ… {n}%",

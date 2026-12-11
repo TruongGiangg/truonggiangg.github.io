@@ -38,7 +38,7 @@ export const JA = {
   "pccc.hint":"配管・ヘッド・消火栓・弁をクリックすると情報が表示されます。","pccc.note":"ヘッドは見やすく拡大表示、壁は半透明です。",
   "pccc.l.walls":"壁","pccc.l.ground":"地盤","pccc.l.grids":"通り芯","pccc.l.doors":"扉","pccc.l.pipes":"配管","pccc.l.fittings":"継手","pccc.l.sprinklers":"ヘッド","pccc.l.hose":"消火栓","pccc.l.valves":"警報弁",
   "pccc.i.pipe":"配管 DN{dn} ・ Ø{od} mm ・ 長さ {len} m ・ 高さ +{z} m","pccc.i.spr":"ヘッド #{n} ・ 埋込型 ・ 高さ +{z} m","pccc.i.hose":"消火栓 ・ 2号 ・ 埋込型","pccc.i.valve":"湿式流水検知装置 ・ DN100",
-  "sd.play":"エンタメ","sd.theme":"ライト / ダーク","sd.top":"ページの先頭へ","sd.nav":"クイックツール",
+  "hire.title":"依頼を送る","hire.lead":"お願いしたい内容を簡単にご記入ください。内容を確認し、メールでご返信します。","hire.type":"依頼の種類","hire.o.addin":"Revit / AutoCAD / BricsCAD アドイン","hire.o.app":"Windows アプリ（.NET / WPF）","hire.o.web":"Web サイト / Web アプリ","hire.o.auto":"Python / Excel の自動化","hire.o.doc":"日本語・ベトナム語の翻訳 / 資料 / スライド","hire.o.other":"その他","hire.what":"依頼内容","hire.what.hint":"手作業で繰り返している作業は何ですか。どんな結果を望みますか。","hire.soft":"ソフトとバージョン","hire.when":"希望の期限","hire.name":"お名前","hire.contact":"メールなどの連絡先","hire.send":"メールで送る","hire.copy":"内容をコピー","hire.note":"このフォームはお使いの端末でメールを作成するだけです。内容を確認してメールアプリで送信してください。このページ自体はどこにも送信しません。","hire.opened":"メールアプリが開きます。開かない場合は「内容をコピー」して {mail} に送ってください。","hire.copied":"コピーしました。{mail} 宛のメールに貼り付けてください。","hire.copyFailed":"コピーできませんでした。内容を選択して {mail} に送ってください。","sd.play":"エンタメ","sd.theme":"ライト / ダーク","sd.top":"ページの先頭へ","sd.nav":"クイックツール",
   "ld":"図面を読み込み中...","nav.products":"プロダクト","nav.services":"サービス","nav.about":"プロフィール","nav.contact":"お問い合わせ","nav.cv":"CVを見る",
   "hero.coScreen":"<b>01</b> 画面 → プロダクトへ","hero.coModel":"<b>02</b> モデル → Autodesk ラボへ",
   "hero.title":"<em>つくる人</em>の<br>ためのツール。",

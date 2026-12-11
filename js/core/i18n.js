@@ -1,7 +1,7 @@
 // Language selection, storage, translated markup, and change listeners.
-import { EN } from "../data/dict-en.js";
-import { JA } from "../data/dict-ja.js";
-import { VI_EXTRA } from "../data/dict-vi-extra.js";
+import { EN } from "../data/dict-en.js?v=2";
+import { JA } from "../data/dict-ja.js?v=2";
+import { VI_EXTRA } from "../data/dict-vi-extra.js?v=2";
 
 export class I18n {
   #nodes = [];
