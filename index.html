@@ -19,10 +19,10 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/layout.css?v=4">
   <link rel="stylesheet" href="css/components/loader.css">
-  <link rel="stylesheet" href="css/components/lang-switch.css">
-  <link rel="stylesheet" href="css/components/social-dock.css">
+  <link rel="stylesheet" href="css/components/lang-switch.css?v=4">
+  <link rel="stylesheet" href="css/components/social-dock.css?v=3">
   <link rel="stylesheet" href="css/components/cad-cursor.css">
   <link rel="stylesheet" href="css/components/marquee.css">
   <link rel="stylesheet" href="css/sections/hero.css">
@@ -55,15 +55,11 @@
       GiangLab
     </a>
     <nav class="nav">
-      <a href="#products"><span class="n">01</span><span data-i18n="nav.products">Sản phẩm</span></a>
+      <a href="#about"><span class="n">01</span><span data-i18n="nav.about">Giới thiệu</span></a>
       <a href="#autodesk"><span class="n">02</span>Autodesk</a>
-      <a href="#services"><span class="n">03</span><span data-i18n="nav.services">Dịch vụ</span></a>
-      <a href="#about"><span class="n">04</span><span data-i18n="nav.about">Giới thiệu</span></a>
-      <a href="playground.html"><span class="n">05</span><span data-i18n="nav.play">Chơi thử</span></a>
+      <a href="#products"><span class="n">03</span><span data-i18n="nav.products">Sản phẩm</span></a>
+      <a href="#services"><span class="n">04</span><span data-i18n="nav.services">Dịch vụ</span></a>
       <div class="header-controls">
-        <button type="button" class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="Day / night">
-          <i class="fa-solid fa-sun" aria-hidden="true"></i><i class="fa-solid fa-moon" aria-hidden="true"></i>
-        </button>
         <a href="cv.html" class="cta"><span data-i18n="nav.cv">Xem CV</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
     </nav>
@@ -108,7 +104,6 @@
     </div>
   </div>
 
-  <!-- 01 PRODUCTS: GiangOS desktop -->
   <section class="story" id="story" aria-label="From drawing to building">
     <div class="story-pin">
       <div class="story-text">
@@ -126,20 +121,42 @@
     </div>
   </section>
 
-  <section class="block" id="products" data-section-entrance>
+  <!-- 01 ABOUT + CONTACT as a drawing title block -->
+  <section class="block" id="about" data-section-entrance>
     <div class="wrap">
-      <div class="head"><div class="num">01</div><div><div class="tag">Products</div><h2>GiangOS</h2></div><p data-i18n="products.p">Các app mình tự viết. Bấm icon để mở, kéo thanh tiêu đề để di chuyển cửa sổ.</p></div>
-      <div class="os" id="os">
-        <div class="os-wall"><div class="mark">GiangOS</div></div>
-        <div class="icons" id="icons"></div>
-        <div id="wins"></div>
-        <div class="taskbar">
-          <button class="start" id="startBtn" type="button"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#17202b"/><path d="M18.6 7.38A9 9 0 1 0 24.92 17.2H16.5" fill="none" stroke="#f3efe6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.8" cy="10" r="2.3" fill="#e8590c"/></svg>GiangLab</button>
-          <div class="tasks" id="tasks"></div>
-          <div class="clock" id="clock"></div>
+      <div class="head"><div class="num">01</div><div><div class="tag">About · Contact</div><h2 data-i18n="ab.h2">Về mình</h2></div><p data-i18n="ab.p">Liên hệ trực tiếp, không qua trung gian.</p></div>
+      <div class="titleblock">
+        <span class="tb-dimension top" aria-hidden="true">
+          <span class="tb-dim-end"></span><span class="tb-dim-end"></span>
+          <span class="tb-dim-label" data-i18n="ab.dim.top">AUTODESK · WINDOWS · AI · WEB</span>
+        </span>
+        <span class="tb-dimension side" aria-hidden="true">
+          <span class="tb-dim-end"></span><span class="tb-dim-end"></span>
+          <span class="tb-dim-label" data-i18n="ab.dim.side">REVIT 2024 – 2026</span>
+        </span>
+        <div class="tb-photo">
+          <span class="tb-viewfinder">
+            <img src="assets/avatar.webp" alt="Giang Nguyễn" width="400" height="400">
+            <span class="tb-corner top-left" aria-hidden="true"></span><span class="tb-corner top-right" aria-hidden="true"></span>
+            <span class="tb-corner bottom-left" aria-hidden="true"></span><span class="tb-corner bottom-right" aria-hidden="true"></span>
+          </span>
+        </div>
+        <div>
+          <p class="tb-label" data-i18n="ab.name">Tên</p><p class="tb-val">Giang Nguyễn</p>
+          <p class="tb-label" data-i18n="ab.role">Vai trò</p><p class="tb-val">Software engineer</p><p class="tb-sub mono">Autodesk · Windows · AI · Web</p>
+          <p class="tb-text" data-i18n="ab.text">Mình là kỹ sư phần mềm, làm add-in cho Revit và AutoCAD, app desktop cho Windows, công cụ AI và website. Mình thích biến những thao tác tốn hàng giờ thành vài giây, và làm việc cùng AI mỗi ngày để làm nhanh hơn mà vẫn chắc chắn.</p>
+          <div class="chips"><span>C# / .NET</span><span>WPF</span><span>Revit API</span><span>AutoCAD API</span><span>Rust · Tauri</span><span>Python</span><span>TypeScript</span><span>Claude / Codex</span><span>HTML · CSS</span><span>Three.js</span></div>
+        </div>
+        <div>
+          <p class="tb-label" data-i18n="ab.contact">Liên hệ</p><p class="tb-val" data-i18n="ab.cta">Có việc cần tự động hóa?</p>
+          <div class="contact-list">
+            <a href="mailto:ntgiangg3007@gmail.com" data-mail><i class="fa-regular fa-envelope"></i>ntgiangg3007@gmail.com</a>
+            <a href="https://github.com/TruongGiangg" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>github.com/TruongGiangg</a>
+            <a href="https://www.linkedin.com/in/giang-nguyen-bim/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a>
+            <a href="https://www.facebook.com/ntgiang3007/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i>Facebook</a>
+          </div>
         </div>
       </div>
-      <div class="os-note" data-i18n="products.note">// Mẹo: bấm nút GiangLab ở góc trái taskbar để mở tất cả app. Trên điện thoại, app mở toàn màn hình.</div>
     </div>
   </section>
 
@@ -222,10 +239,28 @@
     </div>
   </section>
 
-  <!-- 03 SERVICES -->
+  <!-- 03 PRODUCTS: GiangOS desktop -->
+  <section class="block" id="products" data-section-entrance>
+    <div class="wrap">
+      <div class="head"><div class="num">03</div><div><div class="tag">Products</div><h2>GiangOS</h2></div><p data-i18n="products.p">Các app mình tự viết. Bấm icon để mở, kéo thanh tiêu đề để di chuyển cửa sổ.</p></div>
+      <div class="os" id="os">
+        <div class="os-wall"><div class="mark">GiangOS</div></div>
+        <div class="icons" id="icons"></div>
+        <div id="wins"></div>
+        <div class="taskbar">
+          <button class="start" id="startBtn" type="button"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#17202b"/><path d="M18.6 7.38A9 9 0 1 0 24.92 17.2H16.5" fill="none" stroke="#f3efe6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.8" cy="10" r="2.3" fill="#e8590c"/></svg>GiangLab</button>
+          <div class="tasks" id="tasks"></div>
+          <div class="clock" id="clock"></div>
+        </div>
+      </div>
+      <div class="os-note" data-i18n="products.note">// Mẹo: bấm nút GiangLab ở góc trái taskbar để mở tất cả app. Trên điện thoại, app mở toàn màn hình.</div>
+    </div>
+  </section>
+
+  <!-- 04 SERVICES -->
   <section class="block" id="services" data-section-entrance>
     <div class="wrap">
-      <div class="head"><div class="num">03</div><div><div class="tag">Services</div><h2 data-i18n="sv.h2">Nhận làm</h2></div><p data-i18n="sv.p">Bạn kể việc đang tốn thời gian, mình biến nó thành một công cụ.</p></div>
+      <div class="head"><div class="num">04</div><div><div class="tag">Services</div><h2 data-i18n="sv.h2">Nhận làm</h2></div><p data-i18n="sv.p">Bạn kể việc đang tốn thời gian, mình biến nó thành một công cụ.</p></div>
       <table class="spec-table">
         <thead><tr><th aria-hidden="true"></th><th data-i18n="th.item">Hạng mục</th><th data-i18n="th.inc">Bao gồm</th><th data-i18n="th.tech">Công nghệ</th></tr></thead>
         <tbody>
@@ -263,45 +298,6 @@
       </div>
     </div>
   </section>
-
-  <!-- 04 ABOUT + CONTACT as a drawing title block -->
-  <section class="block" id="about" data-section-entrance>
-    <div class="wrap">
-      <div class="head"><div class="num">04</div><div><div class="tag">About · Contact</div><h2 data-i18n="ab.h2">Về mình</h2></div><p data-i18n="ab.p">Liên hệ trực tiếp, không qua trung gian.</p></div>
-      <div class="titleblock">
-        <span class="tb-dimension top" aria-hidden="true">
-          <span class="tb-dim-end"></span><span class="tb-dim-end"></span>
-          <span class="tb-dim-label" data-i18n="ab.dim.top">AUTODESK · WINDOWS · AI · WEB</span>
-        </span>
-        <span class="tb-dimension side" aria-hidden="true">
-          <span class="tb-dim-end"></span><span class="tb-dim-end"></span>
-          <span class="tb-dim-label" data-i18n="ab.dim.side">REVIT 2024 – 2026</span>
-        </span>
-        <div class="tb-photo">
-          <span class="tb-viewfinder">
-            <img src="assets/avatar.webp" alt="Giang Nguyễn" width="400" height="400">
-            <span class="tb-corner top-left" aria-hidden="true"></span><span class="tb-corner top-right" aria-hidden="true"></span>
-            <span class="tb-corner bottom-left" aria-hidden="true"></span><span class="tb-corner bottom-right" aria-hidden="true"></span>
-          </span>
-        </div>
-        <div>
-          <p class="tb-label" data-i18n="ab.name">Tên</p><p class="tb-val">Giang Nguyễn</p>
-          <p class="tb-label" data-i18n="ab.role">Vai trò</p><p class="tb-val">Software engineer</p><p class="tb-sub mono">Autodesk · Windows · AI · Web</p>
-          <p class="tb-text" data-i18n="ab.text">Mình là kỹ sư phần mềm, làm add-in cho Revit và AutoCAD, app desktop cho Windows, công cụ AI và website. Mình thích biến những thao tác tốn hàng giờ thành vài giây, và làm việc cùng AI mỗi ngày để làm nhanh hơn mà vẫn chắc chắn.</p>
-          <div class="chips"><span>C# / .NET</span><span>WPF</span><span>Revit API</span><span>AutoCAD API</span><span>Rust · Tauri</span><span>Python</span><span>TypeScript</span><span>Claude / Codex</span><span>HTML · CSS</span><span>Three.js</span></div>
-        </div>
-        <div>
-          <p class="tb-label" data-i18n="ab.contact">Liên hệ</p><p class="tb-val" data-i18n="ab.cta">Có việc cần tự động hóa?</p>
-          <div class="contact-list">
-            <a href="mailto:ntgiangg3007@gmail.com" data-mail><i class="fa-regular fa-envelope"></i>ntgiangg3007@gmail.com</a>
-            <a href="https://github.com/TruongGiangg" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>github.com/TruongGiangg</a>
-            <a href="https://www.linkedin.com/in/giang-nguyen-bim/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a>
-            <a href="https://www.facebook.com/ntgiang3007/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i>Facebook</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <section class="band" id="cta">
@@ -315,10 +311,9 @@
 <div id="cadSel" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
 <button id="cadBtn" type="button" aria-expanded="false" aria-controls="cadCmd" title="Command line">&gt;_</button>
 <div id="cadCmd"><div class="cmds" id="cadList"></div><div class="log" id="cadLog"></div><div class="line"><span>Command:</span> <span id="cadIn"></span><i class="caret"></i></div></div>
-<nav class="social-dock" aria-label="Liên hệ nhanh">
-  <a class="sd-btn" href="mailto:ntgiangg3007@gmail.com" data-mail aria-label="Gửi email" data-sd-label="sd.mail"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
-  <a class="sd-btn" href="https://www.facebook.com/ntgiang3007/" target="_blank" rel="noopener" aria-label="Facebook" data-sd-label="sd.fb"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-  <a class="sd-btn" href="https://github.com/TruongGiangg" target="_blank" rel="noopener" aria-label="GitHub" data-sd-label="sd.gh"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+<nav class="social-dock" aria-label="Tiện ích nhanh">
+  <button type="button" class="sd-btn sd-theme" id="themeBtn" role="switch" aria-checked="false" aria-label="Day / night" data-sd-label="sd.theme"><i class="fa-solid fa-moon" aria-hidden="true"></i><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+  <a class="sd-btn" href="playground.html" aria-label="Chơi thử" data-sd-label="sd.play"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></a>
   <button type="button" class="sd-btn sd-top" data-sd-label="sd.top" aria-label="Lên đầu trang"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 </nav>
 

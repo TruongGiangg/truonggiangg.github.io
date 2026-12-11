@@ -11,7 +11,7 @@ export class CadMode {
     document.documentElement.classList.add("cad");
     const cur = document.getElementById("cadCur"), xy = cur.querySelector(".xy"), sel = document.getElementById("cadSel"), dim = sel.querySelector("b");
     const log = document.getElementById("cadLog"), inp = document.getElementById("cadIn");
-    const PICK = ".btn,.sd-btn,.icon,.task,.tool,.stage,.spec-table tbody tr,.contact-list a,.nav a,.footer-lang button,.theme,.lab-ctrl button,.chips span,.tb-photo";
+    const PICK = ".btn,.sd-btn,.icon,.task,.tool,.stage,.spec-table tbody tr,.contact-list a,.nav a,.footer-lang button,.lab-ctrl button,.chips span,.tb-photo";
     let picked = null, mx = 0, my = 0;
     const place = () => {
       if (!picked || !picked.isConnected) { sel.classList.remove("on"); return; }
@@ -32,8 +32,8 @@ export class CadMode {
     const go = id => document.getElementById(id).scrollIntoView({ behavior: "smooth" });
     const CMDS = {
       help: () => "PRODUCTS · AUTODESK · SERVICES · ABOUT · CONTACT · FILL · CLEAR · OPEN · VI/EN/JA · TOP",
-      products: () => (go("products"), "Đi tới 01 GiangOS"), autodesk: () => (go("autodesk"), "Đi tới 02 Autodesk lab"),
-      services: () => (go("services"), "Đi tới 03"), about: () => (go("about"), "Đi tới 04"), contact: () => (go("cta"), "Đi tới liên hệ"),
+      products: () => (go("products"), "Đi tới 03 GiangOS"), autodesk: () => (go("autodesk"), "Đi tới 02 Autodesk lab"),
+      services: () => (go("services"), "Đi tới 04"), about: () => (go("about"), "Đi tới 01"), contact: () => (go("cta"), "Đi tới liên hệ"),
       top: () => (scrollTo({ top: 0, behavior: "smooth" }), "OK"),
       fill: () => (go("autodesk"), document.getElementById("labFill").click(), "Lưới đã đầy cột"),
       clear: () => (go("autodesk"), document.getElementById("labClear").click(), "Đã xoá cột"),

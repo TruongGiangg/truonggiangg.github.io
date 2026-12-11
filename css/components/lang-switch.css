@@ -16,43 +16,15 @@ html[data-theme="night"] .header-controls{--control-blue:#7fa6d8;--contact-ink:#
   align-items:center;
   justify-content:center;
   gap:6px;
-  height:36px;
+  height:32px;
   border-radius:6px;
   white-space:nowrap;
 }
-.theme:hover{background:var(--blue-soft)}
-
-.theme{
-  position:relative;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  place-items:center;
-  width:52px;
-  height:28px;
-  padding:0;
-  border:1px solid var(--control-blue);
-  border-radius:999px;
-  background:transparent;
-}
-.header-controls .theme{color:var(--control-blue)}
-.theme::before{
-  content:"";
-  position:absolute;
-  top:3px;
-  left:3px;
-  width:20px;
-  height:20px;
-  border-radius:50%;
-  background:var(--control-orange);
-  transition:transform 180ms ease;
-}
-.theme[aria-checked="true"]::before{transform:translateX(24px)}
-.theme i{position:relative;font-size:11px}
-.theme[aria-checked="false"] .fa-sun,.theme[aria-checked="true"] .fa-moon{color:#17202b}
-
-.header-controls .cta{padding:0 14px;border:1.5px solid var(--control-orange);color:var(--contact-ink);background:transparent}
+.header-controls .cta{padding:0 14px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;font-weight:600}
+html[data-theme="night"] .header-controls .cta{border-color:var(--control-orange);background:var(--control-orange);color:#17202b}
 .header-controls .cta i{font-size:12px;transition:transform 180ms ease}
-.header-controls .cta:is(:hover,:focus-visible){background:var(--control-orange);color:#fff}
+.header-controls .cta:is(:hover,:focus-visible){background:var(--control-orange);border-color:var(--control-orange);color:#17202b}
+html[data-theme="night"] .header-controls .cta:is(:hover,:focus-visible){background:var(--contact-ink);border-color:var(--contact-ink)}
 .header-controls .cta:is(:hover,:focus-visible) i{transform:translateX(3px)}
 
 :lang(ja) body,:lang(ja) .head :is(h1,h2),:lang(ja) .hero-text h1,:lang(ja) .tool h4,:lang(ja) .stage h4,:lang(ja) .spec-table h4{font-family:"IBM Plex Sans JP","IBM Plex Sans",sans-serif}
@@ -67,7 +39,7 @@ html[data-theme="night"] .header-controls{--control-blue:#7fa6d8;--contact-ink:#
 }
 
 @media (prefers-reduced-motion:reduce){
-  .theme::before,.header-controls .cta i{transition:none}
+  .header-controls .cta i{transition:none}
 }
 
 /* Footer language switch: VI · EN · 日本 */

@@ -405,14 +405,14 @@ export function initCv({ i18n } = {}) {
  const size=()=>{const w=vp.clientWidth,h=vp.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<h?44:32;C.updateProjectionMatrix()};
  const ro=new ResizeObserver(size);ro.observe(vp);size();
   const loop=now=>{const t=reduce?99:(now-t0)/1000,idle=reduce?0:now/1000;
-  const [vp0,vt]=views[scene];camTgt.lerp(vt,.06);
+  const [vp00,vt0]=views[scene],portraitLogo=logoRadius[scene]&&C.aspect<1,lift=portraitLogo?V(0,logoRadius[scene]*.3,0):V(0,0,0),vp0=vp00.clone().add(lift),vt=vt0.clone().add(lift);camTgt.lerp(vt,.06);
   const off=vp0.clone().sub(vt);
   let rad=off.length()*(C.aspect<1?1.5:1);
   let formaxFit=0;const logoR=logoRadius[scene];
   if(logoR&&C.aspect>0){
-   const slope=.82*Math.tan(C.fov*Math.PI/360)*Math.min(1,C.aspect);
+   const slope=(C.aspect<1?.56:.82)*Math.tan(C.fov*Math.PI/360)*Math.min(1,C.aspect);
    formaxFit=logoR/Math.sin(Math.atan(slope));
-   rad=Math.max(rad,formaxFit);
+   rad=formaxFit;
   }
   const a0=Math.atan2(off.x,off.z)+yaw+(drag||reduce?0:Math.sin(idle*.25)*.12),e0=Math.asin(off.y/rad)+pitch;
   const nextCamPos=V(Math.sin(a0)*Math.cos(e0)*rad,Math.sin(e0)*rad,Math.cos(a0)*Math.cos(e0)*rad).add(vt);

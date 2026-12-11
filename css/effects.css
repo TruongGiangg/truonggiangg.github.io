@@ -9,7 +9,7 @@
 /* Section entrances: replay every time a section scrolls (or is jumped) into view, one style per section */
 .sec-fx #products:not(.sec-in) .os,.sec-fx #autodesk:not(.sec-in) .lab,.sec-fx #about:not(.sec-in) .titleblock{opacity:0}
 .sec-fx #autodesk:not(.sec-in) .tool{opacity:0}
-/* 01 GiangOS boots: the screen opens from a bright line in the middle, like an old monitor */
+/* 03 GiangOS boots: the screen opens from a bright line in the middle, like an old monitor */
 #products.sec-in .os{animation:fx-boot .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes fx-boot{0%{clip-path:inset(49.5% 0 49.5% 0);filter:brightness(2.2)}45%{clip-path:inset(49.5% 0 49.5% 0);filter:brightness(2.2)}100%{clip-path:inset(0);filter:none}}
 #products.sec-in .icon{animation:fx-pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.7s + var(--i,0) * 70ms)}
@@ -19,7 +19,7 @@
 @keyframes fx-plot{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 #autodesk.sec-in .tool{animation:fx-slide .55s ease-out both;animation-delay:calc(.55s + var(--i,0) * 110ms)}
 @keyframes fx-slide{from{opacity:0;transform:translateX(40px)}}
-/* 04 About title block is stamped onto the drawing */
+/* 01 About title block is stamped onto the drawing */
 #about.sec-in .titleblock{animation:fx-stamp .6s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes fx-stamp{0%{opacity:0;transform:scale(1.14) rotate(-2.5deg)}70%{opacity:1}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.sec-fx #products .os,.sec-fx #autodesk .lab,.sec-fx #autodesk .tool,.sec-fx #services .spec-table,.sec-fx #about .titleblock,#products .icon{opacity:1!important;animation:none!important}}

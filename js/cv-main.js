@@ -5,7 +5,7 @@ import { SocialDock } from "./ui/social-dock.js";
 import { MailLinks } from "./ui/mail-links.js";
 import { VisitCounter } from "./ui/visit-counter.js";
 import { ScrollProgress } from "./ui/scroll-progress.js";
-import { initCv } from "./cv-scene.js?v=12";
+import { initCv } from "./cv-scene.js?v=16";
 
 function init(name, callback) {
   try { callback()?.catch(error => console.warn(`${name} disabled:`, error)); }

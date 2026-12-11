@@ -2,17 +2,23 @@
 .social-dock{position:fixed;right:18px;bottom:18px;z-index:62;display:flex;flex-direction:column;gap:10px}
 .social-dock.is-pending{visibility:hidden}
 .sd-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:17px;box-shadow:3px 3px 0 var(--ink);transition:background-color 150ms,color 150ms,transform 150ms,box-shadow 150ms}
-.sd-btn:is(:hover,:focus-visible){background:var(--orange);color:#fff;transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.sd-btn:focus-visible{background:var(--orange);color:#fff;transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+@media (hover:hover){.sd-btn:hover{background:var(--orange);color:#fff;transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}}
 .sd-btn[data-tip]::before{content:attr(data-tip);position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);background:var(--ink);color:var(--paper);font:11px var(--mono);padding:4px 8px;border-radius:3px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 150ms}
 .sd-btn:is(:hover,:focus-visible)::before{opacity:1}
+.sd-theme{padding:0;font-family:inherit;cursor:pointer}
+.sd-theme .fa-sun,html[data-theme="night"] .sd-theme .fa-moon{display:none}
+html[data-theme="night"] .sd-theme .fa-sun{display:inline}
 .social-dock.is-entering .sd-btn:not(.sd-top){animation:sd-enter 350ms var(--loader-fade) ease-out backwards}
 .social-dock.is-entering .sd-btn:nth-child(2){animation-delay:calc(var(--loader-fade) + 80ms)}
 .social-dock.is-entering .sd-btn:nth-child(3){animation-delay:calc(var(--loader-fade) + 160ms)}
+.social-dock.is-entering .sd-btn:nth-child(4){animation-delay:calc(var(--loader-fade) + 240ms)}
 /* Back-to-top: collapses to nothing when hidden, so the other buttons glide down; grows in and pushes them up when shown */
 .sd-top{padding:0;font-family:inherit;cursor:pointer;max-height:0;margin-top:-10px;border-width:0;box-shadow:none;opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none;
   transition:max-height .35s ease,margin-top .35s ease,border-width .35s ease,box-shadow .35s ease,opacity .3s ease,transform .35s ease,visibility 0s linear .35s,background-color 150ms,color 150ms}
 .sd-top.show{max-height:44px;margin-top:0;border-width:1.5px;box-shadow:3px 3px 0 var(--ink);opacity:1;transform:none;visibility:visible;pointer-events:auto;transition-delay:0s}
-.sd-top.show:is(:hover,:focus-visible){transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.sd-top.show:focus-visible{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+@media (hover:hover){.sd-top.show:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}}
 @keyframes sd-enter{from{visibility:hidden;opacity:0;transform:translateY(16px)}}
 @media (prefers-reduced-motion:reduce){
   .social-dock.is-entering .sd-btn{animation:none}
