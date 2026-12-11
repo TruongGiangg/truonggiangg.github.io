@@ -1,7 +1,7 @@
 // Japanese translations for site and app labels.
 export const JA = {
   "ab.dim.top":"AUTODESK · WINDOWS · AI · WEB","ab.dim.side":"REVIT 2024 – 2026",
-  "nav.play":"あそび場","play.tag":"あそび場","play.title":"試してみる","play.intro":"ブラウザ上でそのまま動く、小さなゲームとツールです。",
+  "nav.play":"エンタメ","play.tag":"あそび場","play.title":"エンタメ","play.intro":"ブラウザ上でそのまま動く、小さなゲームとツールです。",
   "play.back":"← ホームへ戻る","play.loading":"図面を開いています… {n}%",
   "play.focus":"プレイ画面をクリックするとキーボードで操作できます","play.loadError":"読み込めませんでした。カードを選び直すと再試行できます。",
   "match.title":"ペアをつなぐ","match.description":"2 回以内に曲がってつなぐ","match.spec":"ゲーム · Canvas 不使用 · JS",
@@ -38,7 +38,7 @@ export const JA = {
   "pccc.hint":"配管・ヘッド・消火栓・弁をクリックすると情報が表示されます。","pccc.note":"ヘッドは見やすく拡大表示、壁は半透明です。",
   "pccc.l.walls":"壁","pccc.l.ground":"地盤","pccc.l.grids":"通り芯","pccc.l.doors":"扉","pccc.l.pipes":"配管","pccc.l.fittings":"継手","pccc.l.sprinklers":"ヘッド","pccc.l.hose":"消火栓","pccc.l.valves":"警報弁",
   "pccc.i.pipe":"配管 DN{dn} ・ Ø{od} mm ・ 長さ {len} m ・ 高さ +{z} m","pccc.i.spr":"ヘッド #{n} ・ 埋込型 ・ 高さ +{z} m","pccc.i.hose":"消火栓 ・ 2号 ・ 埋込型","pccc.i.valve":"湿式流水検知装置 ・ DN100",
-  "sd.play":"試してみる","sd.theme":"ライト / ダーク","sd.top":"ページの先頭へ","sd.nav":"クイックツール",
+  "sd.play":"エンタメ","sd.theme":"ライト / ダーク","sd.top":"ページの先頭へ","sd.nav":"クイックツール",
   "ld":"図面を読み込み中...","nav.products":"プロダクト","nav.services":"サービス","nav.about":"プロフィール","nav.contact":"お問い合わせ","nav.cv":"CVを見る",
   "hero.coScreen":"<b>01</b> 画面 → プロダクトへ","hero.coModel":"<b>02</b> モデル → Autodesk ラボへ",
   "hero.title":"<em>つくる人</em>の<br>ためのツール。",

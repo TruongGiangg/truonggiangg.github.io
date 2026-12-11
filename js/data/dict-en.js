@@ -1,7 +1,7 @@
 // English translations for site and app labels.
 export const EN = {
   "ab.dim.top":"AUTODESK · WINDOWS · AI · WEB","ab.dim.side":"REVIT 2024 – 2026",
-  "nav.play":"Playground","play.tag":"Playground","play.title":"Try it","play.intro":"A few small games and tools that run right in your browser.",
+  "nav.play":"Entertainment","play.tag":"Playground","play.title":"Entertainment","play.intro":"A few small games and tools that run right in your browser.",
   "play.back":"← Back to home","play.loading":"Opening drawing… {n}%",
   "play.focus":"Click the stage to focus the keyboard","play.loadError":"Could not load this pane. Select its card to retry.",
   "match.title":"Match pairs","match.description":"Pair tiles in ≤ 2 turns","match.spec":"Game · Canvas-free · JS",
@@ -38,7 +38,7 @@ export const EN = {
   "pccc.hint":"Click a pipe, sprinkler, hose cabinet or valve to see its data.","pccc.note":"Sprinklers are drawn larger than life; walls are translucent.",
   "pccc.l.walls":"Walls","pccc.l.ground":"Ground slab","pccc.l.grids":"Grids","pccc.l.doors":"Doors","pccc.l.pipes":"Pipes","pccc.l.fittings":"Fittings","pccc.l.sprinklers":"Sprinklers","pccc.l.hose":"Hose cabinets","pccc.l.valves":"Alarm valves",
   "pccc.i.pipe":"Pipe DN{dn} · Ø{od} mm · {len} m long · elevation +{z} m","pccc.i.spr":"Sprinkler #{n} · concealed type · elevation +{z} m","pccc.i.hose":"Hose cabinet · type 2 · recessed","pccc.i.valve":"Wet alarm valve · DN100",
-  "sd.play":"Playground","sd.theme":"Light / dark mode","sd.top":"Back to top","sd.nav":"Quick tools",
+  "sd.play":"Entertainment","sd.theme":"Light / dark mode","sd.top":"Back to top","sd.nav":"Quick tools",
   "ld":"Opening drawing...","nav.products":"Products","nav.services":"Services","nav.about":"About","nav.contact":"Contact","nav.cv":"View CV",
   "hero.coScreen":"<b>01</b> Screen → open products","hero.coModel":"<b>02</b> Model → Autodesk lab",
   "hero.title":"Tools for people<br>who <em>build</em>.",
