@@ -1,13 +1,15 @@
-﻿const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+﻿import { formaxLogoShapes } from './data/formax-logo-shapes.js';
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
-vi:{back:'← Về trang chủ',role:'Autodesk Add-in',loc:'Hà Nội, Việt Nam',lead:'Lập trình viên C# / C++ với hơn 3 năm làm add-in cho phần mềm CAD/BIM. Mình viết công cụ trên Revit, AutoCAD, Civil 3D và ArchiCAD để tự động hoá việc dựng mô hình: chuyển IFC, JSON thành đối tượng native, thiết kế giàn giáo, mạng chữa cháy và hệ MEP. Hiện làm tại Formax Technologies, phát triển add-in Revit cho khách hàng Nhật Bản.',
- exp:'Kinh nghiệm',proj:'Dự án tiêu biểu',edu:'Học vấn',skills:'Kỹ năng',shint:'Rê chuột hoặc bấm vào một kỹ năng để thấy dự án nào dùng nó. Số nhỏ là số dự án.',now:'nay',study:'Học',yrs:'năm',oss:'Mã nguồn mở',
+vi:{back:'← Về trang chủ',role:'Add-in · App Windows · Web',loc:'Hà Nội, Việt Nam',lead:'Lập trình viên C# / C++ với 4 năm kinh nghiệm làm add-in CAD/BIM trên Revit, AutoCAD, Civil 3D và ArchiCAD: chuyển IFC, JSON thành đối tượng native, tự động hoá giàn giáo, mạng chữa cháy và hệ MEP. Hiện làm tại Formax Technologies cho khách hàng Nhật Bản. Ngoài add-in, mình còn làm app Windows, công cụ AI và website (như sniplite và chính trang GiangLab này) để biến việc lặp đi lặp lại thành một nút bấm.',
+ exp:'Kinh nghiệm',ee:'Kinh nghiệm & học vấn',proj:'Dự án tiêu biểu',edu:'Học vấn',skills:'Kỹ năng',shint:'Rê chuột hoặc bấm vào một kỹ năng để thấy dự án nào dùng nó.',now:'nay',study:'Học',yrs:'năm',oss:'Mã nguồn mở',
  hint:'Kéo để xoay · bấm cấu kiện',wire:'Wireframe',close:'Đóng',unavailable:'Không thể tải mô hình 3D.',foot:'Bản mockup · thông số trong bảng Properties là số minh hoạ.',
  tb:['Hồ sơ năng lực','Người lập','Tỷ lệ','Phiên bản','Tờ'],
- sc:{frame:['Kết cấu khung','Revit · Structural framing','Khung'],scaf:['Giàn giáo','Khung, giằng, sàn thao tác, cầu thang','Giàn giáo'],fire:['Chữa cháy sprinkler','Ống chính → nhánh → đầu phun','PCCC'],ifc:['IFC → Revit Native','Điểm IFC thành cột, dầm, sàn','IFC'],json:['JSON → ArchiCAD','Đối tượng đặt theo toạ độ','JSON'],mep:['Hệ thống MEP','Tuyến ống tự nối','MEP'],snip:['sniplite','Chụp, khoanh vùng, ghim lên màn hình','sniplite'],school:['Đường đến trường','ĐH Giao thông Vận tải · 2017–2021','Học vấn']},
+ sc:{frame:['Kết cấu khung','Revit · Structural framing','Khung'],scaf:['Giàn giáo','Khung, giằng, sàn thao tác, cầu thang','Giàn giáo'],fire:['Chữa cháy sprinkler','Ống chính → nhánh → đầu phun','PCCC'],ifc:['IFC → Revit Native','Điểm IFC thành cột, dầm, sàn','IFC'],json:['JSON → ArchiCAD','Đối tượng đặt theo toạ độ','JSON'],mep:['Hệ thống MEP','Tuyến ống tự nối','MEP'],snip:['sniplite','Chụp, khoanh vùng, ghim lên màn hình','sniplite'],formax:['Formax Technologies','Lập trình viên add-in Revit · 10/2025 – nay','Formax'],harmony:['Harmony Advanced Technologies','Lập trình viên · 03/2023 – 09/2025','Harmony'],utc:['Đại học Giao thông Vận tải','Kỹ sư Tự động hoá thiết kế cầu đường · 2017–2021','ĐH GTVT']},
  sg:['Ngôn ngữ','Nền tảng CAD/BIM','Giao diện','Phát hành & chất lượng','Công cụ'],
- cards:{x:['Formax Technologies','Lập trình viên add-in Revit',['Phát triển add-in Revit cho khách hàng Nhật Bản, một mã nguồn chạy trên Revit 2024–2027 (C#, WPF/MVVM).','Làm chính hai sản phẩm: thiết kế giàn giáo tự động và mạng chữa cháy sprinkler.','Viết unit test, review code, quản lý issue và merge request trên GitLab.']],
-  h:['Harmony Advanced Technologies','Lập trình viên',['Add-in Revit, Civil 3D, AutoCAD (C#) và ArchiCAD (C++) cho khách hàng trong và ngoài nước.','PM một số dự án: phân tích yêu cầu, chia việc, bàn giao cho khách.','Launcher, license, installer và mã hoá chống dịch ngược cho sản phẩm thương mại.','Hướng dẫn thực tập sinh, viết tài liệu kỹ thuật.']],
+ cards:{x:['Formax Technologies','Lập trình viên add-in Revit',['Phát triển add-in Revit cho khách hàng Nhật Bản, một mã nguồn chạy trên Revit 2024–2027 (C#, WPF/MVVM).','Làm chính hai sản phẩm: thiết kế giàn giáo tự động và mạng chữa cháy sprinkler.','Viết unit test, review code, quản lý issue và merge request trên GitLab.','Sản phẩm: Scaffolding (giàn giáo) và Sprinkler (mạng chữa cháy), xem ở mục Dự án tiêu biểu.']],
+  h:['Harmony Advanced Technologies','Lập trình viên',['Add-in Revit, Civil 3D, AutoCAD (C#) và ArchiCAD (C++) cho khách hàng trong và ngoài nước.','PM một số dự án: phân tích yêu cầu, chia việc, bàn giao cho khách.','Launcher, license, installer và mã hoá chống dịch ngược cho sản phẩm thương mại.','Hướng dẫn thực tập sinh, viết tài liệu kỹ thuật.','Dự án tiêu biểu: Tepsco IFC Convert, ArchiCAD reading JSON, Flash BIM Việt Nam, Dirits Solution.']],
   s:['Scaffolding · Giàn giáo trên Revit','Thiết kế và thống kê giàn giáo tự động',['Dựng giàn giáo theo tuyến tường: khung, giằng, sàn thao tác, lan can, cầu thang.','Xuất bảng thống kê vật tư (集計表) theo tầng ra Excel.','Hỗ trợ Revit 2024–2027, hơn 1.000 unit test.']],
   p:['Sprinkler · Mạng chữa cháy (PCCC)','Tự dựng mạng ống sprinkler trong Revit',['Dựng mạng ống chính → ống nhánh → đầu phun theo quy định của khách hàng.','Xử lý riêng cao độ, đường kính, phụ kiện và kết nối cho từng loại ống.']],
   t:['Tepsco IFC Convert','Chuyển IFC sang đối tượng Revit native',['Trích xuất hình học từ IFC, tự tạo cột, dầm, tường, sàn, MEP, lan can đúng kích thước và góc xoay.','Kỹ sư làm trực tiếp trên Revit thay vì dựng lại thủ công; áp dụng trong dự án của Tepsco.']],
@@ -16,14 +18,14 @@ vi:{back:'← Về trang chủ',role:'Autodesk Add-in',loc:'Hà Nội, Việt Na
   d:['Dirits Solution','Công cụ hỗ trợ BIM trên Revit',['License online/offline, installer đa phiên bản.','Giảm thao tác gán thông số MEP, đồng bộ Family.']],
   n:['sniplite','Công cụ chụp và ghim màn hình cho Windows',['Lõi chụp và vẽ viết bằng assembly, cả chương trình khoảng 400 KB.','Chụp, chú thích, ghim ảnh, nhận dạng chữ (kể cả bảng), chụp cuộn trang; 8 ngôn ngữ.','Mã nguồn mở MIT: github.com/TruongGiangg/sniplite']],
   u:['Đại học Giao thông Vận tải','Kỹ sư Tự động hoá thiết kế cầu đường',['Đồ án: add-in tự tạo đối tượng Revit từ mô hình IFC, giảm 60–70% thao tác thiết kế.']]}},
-en:{back:'← Back to home',role:'Autodesk Add-in',loc:'Hanoi, Vietnam',lead:'C# / C++ developer with 3+ years building add-ins for CAD/BIM software. I write tools for Revit, AutoCAD, Civil 3D and ArchiCAD that automate modelling: turning IFC and JSON into native elements, and designing scaffolding, sprinkler networks and MEP systems. I currently work at Formax Technologies on Revit add-ins for Japanese clients.',
- exp:'Experience',proj:'Selected projects',edu:'Education',skills:'Skills',shint:'Hover or tap a skill to see which projects use it. The small number is the project count.',now:'now',study:'Study',yrs:'yrs',oss:'Open source',
+en:{back:'← Back to home',role:'Add-ins · Windows apps · Web',loc:'Hanoi, Vietnam',lead:'C# / C++ developer with 4 years of experience building CAD/BIM add-ins for Revit, AutoCAD, Civil 3D and ArchiCAD: turning IFC and JSON into native elements and automating scaffolding, sprinkler networks and MEP systems. I currently work at Formax Technologies for Japanese clients. Beyond add-ins I build Windows apps, AI tools and websites (such as sniplite and this GiangLab site) that turn repetitive work into one click.',
+ exp:'Experience',ee:'Experience & education',proj:'Selected projects',edu:'Education',skills:'Skills',shint:'Hover or tap a skill to see which projects use it.',now:'now',study:'Study',yrs:'yrs',oss:'Open source',
  hint:'Drag to orbit · click a member',wire:'Wireframe',close:'Close',unavailable:'The 3D model is unavailable.',foot:'Mockup · values in the Properties panel are illustrative.',
  tb:['Résumé','Drawn by','Scale','Revision','Sheet'],
- sc:{frame:['Structural frame','Revit · Structural framing','Frame'],scaf:['Scaffolding','Frames, braces, decks, stairs','Scaffold'],fire:['Sprinkler system','Main → branch → heads','Fire'],ifc:['IFC → Revit native','IFC points become columns, beams, slabs','IFC'],json:['JSON → ArchiCAD','Elements placed by coordinates','JSON'],mep:['MEP systems','Pipe runs that connect themselves','MEP'],snip:['sniplite','Capture, select, pin to screen','sniplite'],school:['The way to school','Univ. of Transport and Communications · 2017–2021','Education']},
+ sc:{frame:['Structural frame','Revit · Structural framing','Frame'],scaf:['Scaffolding','Frames, braces, decks, stairs','Scaffold'],fire:['Sprinkler system','Main → branch → heads','Fire'],ifc:['IFC → Revit native','IFC points become columns, beams, slabs','IFC'],json:['JSON → ArchiCAD','Elements placed by coordinates','JSON'],mep:['MEP systems','Pipe runs that connect themselves','MEP'],snip:['sniplite','Capture, select, pin to screen','sniplite'],formax:['Formax Technologies','Revit add-in developer · 10/2025 – now','Formax'],harmony:['Harmony Advanced Technologies','Software developer · 03/2023 – 09/2025','Harmony'],utc:['University of Transport and Communications','Automated Bridge & Road Design · 2017–2021','UTC']},
  sg:['Languages','CAD/BIM platforms','UI','Delivery & quality','Tools'],
- cards:{x:['Formax Technologies','Revit add-in developer',['Revit add-ins for Japanese clients, one codebase for Revit 2024–2027 (C#, WPF/MVVM).','Lead developer on two products: automated scaffolding design and sprinkler networks.','Unit tests, code review, issues and merge requests on GitLab.']],
-  h:['Harmony Advanced Technologies','Software developer',['Add-ins for Revit, Civil 3D, AutoCAD (C#) and ArchiCAD (C++) for local and overseas clients.','Project manager on several projects: requirements, task split, delivery.','Launchers, licensing, installers and anti-decompilation for commercial products.','Mentoring interns and writing technical documentation.']],
+ cards:{x:['Formax Technologies','Revit add-in developer',['Revit add-ins for Japanese clients, one codebase for Revit 2024–2027 (C#, WPF/MVVM).','Lead developer on two products: automated scaffolding design and sprinkler networks.','Unit tests, code review, issues and merge requests on GitLab.','Products: Scaffolding and Sprinkler, see Selected projects below.']],
+  h:['Harmony Advanced Technologies','Software developer',['Add-ins for Revit, Civil 3D, AutoCAD (C#) and ArchiCAD (C++) for local and overseas clients.','Project manager on several projects: requirements, task split, delivery.','Launchers, licensing, installers and anti-decompilation for commercial products.','Mentoring interns and writing technical documentation.','Selected projects: Tepsco IFC Convert, ArchiCAD reading JSON, Flash BIM Vietnam, Dirits Solution.']],
   s:['Scaffolding for Revit','Automated scaffolding design and take-off',['Builds scaffolding along wall routes: frames, braces, decks, guardrails, stairs.','Exports the quantity table (集計表) per tier to Excel.','Supports Revit 2024–2027, over 1,000 unit tests.']],
   p:['Sprinkler network','Automatic sprinkler piping in Revit',['Lays out main → branch → sprinkler heads following the client\'s rules.','Handles elevation, diameter, fittings and connections separately for each pipe role.']],
   t:['Tepsco IFC Convert','IFC to native Revit elements',['Extracts IFC geometry and creates columns, beams, walls, floors, MEP and railings with exact size and rotation.','Engineers work directly in Revit instead of remodelling by hand; used on Tepsco projects.']],
@@ -32,14 +34,14 @@ en:{back:'← Back to home',role:'Autodesk Add-in',loc:'Hanoi, Vietnam',lead:'C#
   d:['Dirits Solution','BIM tools for Revit',['Online and offline licensing, multi-version installer.','Fewer manual steps for MEP parameters; Family synchronisation.']],
   n:['sniplite','Screenshot and pin tool for Windows',['Capture and drawing core written in assembly; about 400 KB in total.','Capture, annotate, pin, text recognition (tables too), scrolling capture; 8 languages.','MIT open source: github.com/TruongGiangg/sniplite']],
   u:['University of Transport and Communications','Engineer, Automated Bridge & Road Design',['Thesis: add-in that creates Revit elements from IFC models, cutting design work by 60–70%.']]}},
-ja:{back:'← ホームへ戻る',role:'Autodesk アドイン開発',loc:'ベトナム・ハノイ',lead:'CAD/BIM ソフトのアドイン開発 3 年以上の C# / C++ エンジニアです。Revit、AutoCAD、Civil 3D、ArchiCAD 上で、IFC・JSON からのネイティブ要素生成や、足場・スプリンクラー・設備の設計を自動化するツールを開発しています。現在は Formax Technologies にて、日本のお客様向けの Revit アドインを担当しています。',
- exp:'職歴',proj:'主なプロジェクト',edu:'学歴',skills:'スキル',shint:'スキルにカーソルを合わせると、使用したプロジェクトが強調されます。数字はプロジェクト数です。',now:'現在',study:'学業',yrs:'年',oss:'オープンソース',
+ja:{back:'← ホームへ戻る',role:'アドイン・Windows アプリ・Web',loc:'ベトナム・ハノイ',lead:'Revit・AutoCAD・Civil 3D・ArchiCAD 向け CAD/BIM アドイン開発 4 年の経験を持つ C# / C++ エンジニアです。IFC・JSON からのネイティブ要素生成や、足場・スプリンクラー・設備の自動化を手がけ、現在は Formax Technologies で日本のお客様向けに開発しています。アドインのほか、Windows アプリ、AI ツール、Web サイト（sniplite やこの GiangLab など）も制作し、繰り返し作業をワンクリックにしています。',
+ exp:'職歴',ee:'職歴・学歴',proj:'主なプロジェクト',edu:'学歴',skills:'スキル',shint:'スキルにカーソルを合わせると、使用したプロジェクトが強調されます。',now:'現在',study:'学業',yrs:'年',oss:'オープンソース',
  hint:'ドラッグで回転・部材をクリック',wire:'ワイヤーフレーム',close:'閉じる',unavailable:'3D モデルを表示できません。',foot:'モックアップ・プロパティの数値は例示です。',
  tb:['職務経歴書','作成者','縮尺','改訂','図面番号'],
- sc:{frame:['構造フレーム','Revit・構造フレーム','フレーム'],scaf:['足場','建枠・ブレース・布板・階段','足場'],fire:['スプリンクラー設備','主管 → 枝管 → ヘッド','消火'],ifc:['IFC → Revit ネイティブ','IFC の点群が柱・梁・床に','IFC'],json:['JSON → ArchiCAD','座標どおりに要素を配置','JSON'],mep:['設備（MEP）','配管ルートが自動で接続','MEP'],snip:['sniplite','キャプチャ・範囲選択・画面に固定','sniplite'],school:['通学路','交通運輸大学・2017–2021','学歴']},
+ sc:{frame:['構造フレーム','Revit・構造フレーム','フレーム'],scaf:['足場','建枠・ブレース・布板・階段','足場'],fire:['スプリンクラー設備','主管 → 枝管 → ヘッド','消火'],ifc:['IFC → Revit ネイティブ','IFC の点群が柱・梁・床に','IFC'],json:['JSON → ArchiCAD','座標どおりに要素を配置','JSON'],mep:['設備（MEP）','配管ルートが自動で接続','MEP'],snip:['sniplite','キャプチャ・範囲選択・画面に固定','sniplite'],formax:['Formax Technologies','Revit アドイン開発者・2025/10 – 現在','Formax'],harmony:['Harmony Advanced Technologies','ソフトウェア開発者・2023/03 – 2025/09','Harmony'],utc:['交通運輸大学','橋梁・道路設計自動化・2017–2021','UTC']},
  sg:['言語','CAD/BIM プラットフォーム','UI','配布・品質','ツール'],
- cards:{x:['Formax Technologies','Revit アドイン開発者',['日本のお客様向け Revit アドインを開発。1 つのコードで Revit 2024–2027 に対応（C#、WPF/MVVM）。','足場の自動設計とスプリンクラー配管の 2 製品を主担当。','単体テスト、コードレビュー、GitLab での課題・マージリクエスト管理。']],
-  h:['Harmony Advanced Technologies','ソフトウェア開発者',['国内外のお客様向けに Revit・Civil 3D・AutoCAD（C#）、ArchiCAD（C++）のアドインを開発。','複数プロジェクトの PM（要件分析・タスク分担・納品）。','商用製品のランチャー、ライセンス、インストーラー、難読化。','インターンの指導と技術資料の作成。']],
+ cards:{x:['Formax Technologies','Revit アドイン開発者',['日本のお客様向け Revit アドインを開発。1 つのコードで Revit 2024–2027 に対応（C#、WPF/MVVM）。','足場の自動設計とスプリンクラー配管の 2 製品を主担当。','単体テスト、コードレビュー、GitLab での課題・マージリクエスト管理。','製品：Scaffolding（足場）と Sprinkler（スプリンクラー）。「主なプロジェクト」を参照。']],
+  h:['Harmony Advanced Technologies','ソフトウェア開発者',['国内外のお客様向けに Revit・Civil 3D・AutoCAD（C#）、ArchiCAD（C++）のアドインを開発。','複数プロジェクトの PM（要件分析・タスク分担・納品）。','商用製品のランチャー、ライセンス、インストーラー、難読化。','インターンの指導と技術資料の作成。','主なプロジェクト：Tepsco IFC Convert、ArchiCAD reading JSON、Flash BIM ベトナム、Dirits Solution。']],
   s:['Scaffolding（Revit 足場）','足場の自動設計と集計',['壁ルートに沿って建枠・ブレース・布板・手すり・階段を自動配置。','段ごとの集計表を Excel に出力。','Revit 2024–2027 対応、単体テスト 1,000 件以上。']],
   p:['スプリンクラー配管','Revit でのスプリンクラー自動配管',['お客様の基準に沿って主管 → 枝管 → ヘッドを自動配置。','配管の役割ごとに高さ・口径・継手・接続を個別に処理。']],
   t:['Tepsco IFC Convert','IFC から Revit ネイティブ要素へ変換',['IFC から形状を抽出し、柱・梁・壁・床・設備・手すりを正確な寸法と回転で自動作成。','手作業で作り直さず Revit 上で直接作業可能に。Tepsco の案件で運用。']],
@@ -48,8 +50,8 @@ ja:{back:'← ホームへ戻る',role:'Autodesk アドイン開発',loc:'ベト
   d:['Dirits Solution','Revit 用 BIM 支援ツール',['オンライン／オフラインライセンス、複数バージョン対応インストーラー。','設備パラメータ入力の削減、ファミリの同期。']],
   n:['sniplite','Windows 用スクリーンショット・ピン留めツール',['キャプチャと描画のコアをアセンブリで実装、全体で約 400 KB。','キャプチャ、注釈、ピン留め、文字認識（表にも対応）、スクロールキャプチャ。8 言語対応。','MIT ライセンスのオープンソース：github.com/TruongGiangg/sniplite']],
   u:['交通運輸大学','橋梁・道路設計自動化 エンジニア',['卒業制作：IFC モデルから Revit 要素を自動作成するアドイン。設計作業を 60〜70% 削減。']]}}};
-const CARDS=[['exp','x','scaf','10/2025',null,['C#','WPF','Revit API','Unit test','GitLab']],
- ['exp','h','frame','03/2023','09/2025',['C#','C++','WPF','WinForms','Revit API','AutoCAD .NET','Civil 3D','ArchiCAD SDK','Installer','License','Git','SVN']],
+const CARDS=[['exp','x','formax','10/2025',null,['C#','WPF','Revit API','Unit test','GitLab']],
+ ['exp','h','harmony','03/2023','09/2025',['C#','C++','WPF','WinForms','Revit API','AutoCAD .NET','Civil 3D','ArchiCAD SDK','Installer','License','Git','SVN']],
  ['proj','s','scaf','10/2025',null,['C#','WPF','Revit API','Excel','Unit test']],
  ['proj','p','fire','10/2025',null,['C#','Revit API','MEP']],
  ['proj','t','ifc','06/2023','07/2025',['C#','WPF','Revit API','IFC','Material Design']],
@@ -57,10 +59,10 @@ const CARDS=[['exp','x','scaf','10/2025',null,['C#','WPF','Revit API','Unit test
  ['proj','f','mep','02/2024','09/2025',['C#','Revit API','WPF','MEP','Installer','License']],
  ['proj','d','mep','05/2024','09/2025',['C#','Revit API','WPF','MEP','Installer','License']],
  ['proj','n','snip','oss',null,['Assembly','Win32','OCR','Git']],
- ['edu','u','school','2017','2021',['C#','WPF','Revit API','IFC']]];
+ ['edu','u','utc','2017','2021',['C#','WPF','Revit API','IFC']]];
 const SK=[['C#','C++','Assembly'],['Revit API','AutoCAD .NET','Civil 3D','ArchiCAD SDK','IFC','JSON','MEP'],['WPF','WinForms','Material Design','Win32'],['Installer','License','Unit test','Excel','OCR'],['Git','GitLab','SVN','Visual Studio']];
 
-const SCENE_KEYS = ['frame','scaf','fire','ifc','json','mep','snip','school'];
+const SCENE_KEYS = ['frame','scaf','fire','ifc','json','mep','snip','formax','harmony','utc'];
 const SNIPLITE_REPO = 'github.com/TruongGiangg/sniplite';
 
 function projectText(text) {
@@ -129,25 +131,20 @@ export function initCv({ i18n } = {}) {
  function render() {
   lang = Object.hasOwn(T, i18n?.lang) ? i18n.lang : 'vi';
   const L = T[lang];
- const card=([sec,k,sc,a,b,tags])=>{const [t,s,li]=L.cards[k];return `<article class="cv-card" data-scene="${sc}" data-tags="${esc(tags.join('|'))}"><div class="cv-card-head"><h3>${esc(t)}</h3><span class="cv-date">${a==='oss'?esc(L.oss):esc(a)+' – '+esc(b||L.now)}</span></div><p class="cv-card-sub">${esc(s)}</p><ul>${li.map(x=>`<li>${projectText(x)}</li>`).join('')}</ul><div class="cv-tags">${tags.map(x=>`<i>${esc(x)}</i>`).join('')}</div></article>`};
+ const card=([sec,k,sc,a,b,tags])=>{const [t,s,li]=L.cards[k];const ul=`<ul>${li.map(x=>`<li>${projectText(x)}</li>`).join('')}</ul><div class="cv-tags">${tags.map(x=>`<i>${esc(x)}</i>`).join('')}</div>`;
+  if(sec==='proj')return `<article class="cv-card" data-scene="${sc}" data-tags="${esc(tags.join('|'))}"><div class="cv-card-head"><h3>${esc(t)}</h3><span class="cv-date">${a==='oss'?esc(L.oss):esc(a)+' – '+esc(b||L.now)}</span></div><p class="cv-card-sub">${esc(s)}</p>${ul}</article>`;
+  return `<article class="cv-card cv-level${b?' cv-past':''}" data-scene="${sc}" data-tags="${esc(tags.join('|'))}"><div class="cv-lh"><b>${esc(a)}</b><i>${esc(b||L.now)}</i></div><div class="cv-lb"><h3>${esc(t)}</h3><p class="cv-card-sub">${esc(s)}</p>${ul}</div></article>`};
  const sec=n=>CARDS.filter(c=>c[0]===n).map(card).join('');
- // dimension: 2017 study → 2021 → 03/2023 work → now (2026), scaled to percent of width
- const p=y=>+((y-2017)/(2026.95-2017)*100).toFixed(2);
- doc.innerHTML=`<h1>Nguyễn Trường Giang</h1>
- <p class="cv-role"><b>C# / C++ Developer</b> · ${esc(L.role)}</p>
+ doc.innerHTML=`<div class="cv-head"><img class="cv-avatar" src="assets/avatar.webp" alt="" width="96" height="96"><div><h1>Nguyễn Trường Giang</h1>
+ <p class="cv-role"><b>C# / C++ Developer</b> · ${esc(L.role)}</p></div></div>
  <div class="cv-contact"><a href="mailto:ntgiangg3007@gmail.com">ntgiangg3007@gmail.com</a><span>${esc(L.loc)}</span></div>
- <div class="cv-dimension" aria-hidden="true"><i style="left:0;width:${p(2021)}%"></i><i style="left:${p(2023.17)}%;width:${(p(2025.7)-p(2023.17)).toFixed(2)}%"></i><i style="left:${p(2025.78)}%;width:${(100-p(2025.78)).toFixed(2)}%"></i>
-  <span style="left:0;transform:none">2017</span><span style="left:${p(2021)}%">2021</span><span style="left:${p(2023.17)}%">03/2023</span><span style="left:${p(2025.78)}%">10/2025</span>
-  <b style="left:${p(2019)}%">${esc(L.study)} · 4 ${esc(L.yrs)}</b><b style="left:${p(2024.45)}%">Harmony</b><b style="right:0;left:auto;transform:none">Formax</b></div>
  <p class="cv-lead">${esc(L.lead)}</p>
- <h2>${esc(L.exp)}</h2><div>${sec('exp')}</div>
+ <h2>${esc(L.ee)}</h2><div>${sec('exp')}${sec('edu')}</div>
  <h2>${esc(L.proj)}</h2><div>${sec('proj')}</div>
- <h2>${esc(L.edu)}</h2><div>${sec('edu')}</div>
- <h2>${esc(L.skills)}</h2><p class="cv-skill-hint">${esc(L.shint)}</p>
- <div class="cv-skills">${SK.map((g,i)=>`<section class="cv-skill-group"><h4>${esc(L.sg[i])}</h4><div class="cv-chips">${g.map(k=>{const n=CARDS.filter(c=>c[5].includes(k)).length;return `<button data-sk="${esc(k)}">${esc(k)}${n?`<small>${n}</small>`:''}</button>`}).join('')}</div></section>`).join('')}</div>
+ <h2>${esc(L.skills)}</h2>
+ <div class="cv-skills">${SK.map((g,i)=>`<section class="cv-skill-group"><h4>${esc(L.sg[i])}</h4><div class="cv-chips">${g.map(k=>{const n=CARDS.filter(c=>c[5].includes(k)).length;return `<button data-sk="${esc(k)}">${esc(k)}</button>`}).join('')}</div></section>`).join('')}</div>
  <div class="cv-title-block"><div class="cv-title-row"><span>Nguyễn Trường Giang · ${esc(L.tb[0])}</span><span>C# / C++ · BIM</span></div>
-  <div><small>${esc(L.tb[1])}</small>NTG</div><div><small>${esc(L.tb[2])}</small>1 : 1</div><div><small>${esc(L.tb[3])}</small>2026.12</div><div><small>${esc(L.tb[4])}</small>CV-001</div></div>
- <p class="cv-note">${esc(L.foot)}</p>`;
+  <div><small>${esc(L.tb[1])}</small>NTG</div><div><small>${esc(L.tb[2])}</small>1 : 1</div><div><small>${esc(L.tb[3])}</small>2026.12</div><div><small>${esc(L.tb[4])}</small>CV-001</div></div>`;
 
   cards = [...doc.querySelectorAll('.cv-card')];
   cards[activeCard]?.classList.add('cv-current');
@@ -331,32 +328,66 @@ export function initCv({ i18n } = {}) {
  const selG=new THREE.Group();selG.position.set(-.6,4.3,.32);groups.snip.add(selG);selG.userData={l:1.2,kind:'sel',m:null};
  [[0,1.3,4.6,.06],[0,-1.3,4.6,.06],[-2.3,0,.06,2.6],[2.3,0,.06,2.6]].forEach(([x,y,w,h])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,.04),me);b.position.set(x,y,0);selG.add(b)});
  [[-4.5,6.5,3.4,2.1,2.2],[5.2,7.2,2.8,1.8,2.7],[4.2,2,3,2,3.1]].forEach(([x,y,w,h,l],i)=>{const g=add('snip',new THREE.BoxGeometry(w,h,.08),i==0?me:win,V(x,y,2.6+i*.6),{l,kind:'fly',from:V(-.6,4.3,.4),p:{Pin:'#'+(i+1),Shortcut:i==0?'F3':'Ctrl+T',Zoom:'mouse wheel'}});g.userData.bob=i})
- // ---- school: a student walking along the road to the university
- const road=M(0x5c6068,.9),grass=M(0x9cc47a,.95),red2=M(0xb8433a,.7),skin=M(0xe6b796,.8),shirt=M(0xffffff,.8),pants=M(0x2b3442,.8),leaf=M(0x5e9b4f,.9),trunk=M(0x7a5a3c,.9);
- mats.push(road,grass,red2,skin,shirt,pants,leaf,trunk);
- add('school',new THREE.BoxGeometry(30,.05,3),road,V(0,.03,2),{l:0,kind:'pop'});
- add('school',new THREE.BoxGeometry(30,.04,9),grass,V(0,.02,-4),{l:0,kind:'pop'});
- add('school',new THREE.BoxGeometry(11,5,5),wall,V(7,2.5,-5),{l:.2,kind:'col',p:{Building:'Đại học Giao thông Vận tải',Major:'Tự động hoá thiết kế cầu đường',Years:'2017 – 2021'}});
- for(let i=0;i<4;i++)add('school',new THREE.BoxGeometry(1.3,1,.06),glass,V(3.6+i*2.3,3.3,-2.47),{l:.5,kind:'pop'}),add('school',new THREE.BoxGeometry(1.3,1,.06),glass,V(3.6+i*2.3,1.6,-2.47),{l:.5,kind:'pop'});
- add('school',new THREE.BoxGeometry(11.6,.4,5.6),red2,V(7,5.2,-5),{l:.4,kind:'pop'});
- add('school',new THREE.CylinderGeometry(.05,.05,6,8),steel,V(1,3,-1.5),{l:.5,kind:'col'});
- const flag=add('school',new THREE.BoxGeometry(1.4,.9,.03),me,V(1.7,5.5,-1.5),{l:.7,kind:'pop'});
- [-11,-7,-3].forEach((x,i)=>{add('school',new THREE.CylinderGeometry(.15,.2,1.6,8),trunk,V(x,.8,-.8),{l:.3+i*.1,kind:'col'});add('school',new THREE.SphereGeometry(1.1,14,10),leaf,V(x,2.2,-.8),{l:.45+i*.1,kind:'pop'})});
- const kid=new THREE.Group(),part=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;kid.add(m);return m};
- const body=part(new THREE.BoxGeometry(.55,.75,.32),shirt,0,1.35,0);part(new THREE.SphereGeometry(.26,16,12),skin,0,2,0);part(new THREE.SphereGeometry(.27,16,12,0,Math.PI*2,0,Math.PI/2),pants,0,2.05,0);
- part(new THREE.BoxGeometry(.45,.55,.22),me,0,1.42,-.27);
- const leg=x=>{const p=new THREE.Group();p.position.set(x,.98,0);const m=new THREE.Mesh(new THREE.BoxGeometry(.2,.9,.22),pants);m.position.y=-.45;m.castShadow=true;p.add(m);kid.add(p);return p};
- const arm=x=>{const p=new THREE.Group();p.position.set(x,1.68,0);const m=new THREE.Mesh(new THREE.BoxGeometry(.14,.65,.16),shirt);m.position.y=-.32;m.castShadow=true;p.add(m);kid.add(p);return p};
- const legs=[leg(-.14),leg(.14)],arms=[arm(-.36),arm(.36)];
- body.userData={p:{Name:'Nguyễn Trường Giang',School:'ĐH Giao thông Vận tải',Major:'Tự động hoá thiết kế cầu đường',Years:'2017 – 2021',Thesis:'IFC → Revit add-in'},base:shirt};
- kid.rotation.y=Math.PI/2;kid.userData={l:0,kind:'kid',m:body,tick:t=>{const x=-13+((t*1.6)%16),ph=t*7;kid.position.set(Math.min(x,2.2),0,2);const walk=x<2.2?1:0;
-  legs[0].rotation.x=Math.sin(ph)*.6*walk;legs[1].rotation.x=-Math.sin(ph)*.6*walk;arms[0].rotation.x=-Math.sin(ph)*.5*walk;arms[1].rotation.x=Math.sin(ph)*.5*walk;kid.position.y=Math.abs(Math.sin(ph))*.06*walk}};
- groups.school.add(kid);flag.userData.tick=t=>{flag.rotation.y=Math.sin(t*3)*.25};
+ // ---- Formax: individually extruded logo parts
+ const formaxWidth=13;
+ // A sphere around the sign keeps it framed at any orbit angle.
+ const formaxRadius=Math.hypot(formaxWidth/2,1.8,.27);
+ const buildFormaxLogo=properties=>{
+  const materials=new Map();
+  formaxLogoShapes.forEach(({color,outer,holes},index)=>{
+   if(!materials.has(color)){
+    const pigment=new THREE.Color(color).convertSRGBToLinear();
+    const material=new THREE.MeshStandardMaterial({
+     color:pigment,roughness:.68,emissive:pigment,emissiveIntensity:.28
+    });
+    materials.set(color,material);
+    mats.push(material);
+   }
+
+   const xs=outer.map(([x])=>x),ys=outer.map(([,y])=>y);
+   const left=Math.min(...xs),right=Math.max(...xs),bottom=Math.min(...ys),top=Math.max(...ys);
+   const cx=(left+right)/2,cy=(bottom+top)/2;
+   const size=Math.min(right-left,top-bottom)*formaxWidth;
+   const depth=Math.min(.5,Math.max(.09,size*.55));
+   const bevel=Math.min(.012,size*.18);
+   const drawRing=(path,ring)=>{
+    const [[x,y],...points]=ring;
+    path.moveTo((x-cx)*formaxWidth,(y-cy)*formaxWidth);
+    points.forEach(([px,py])=>path.lineTo((px-cx)*formaxWidth,(py-cy)*formaxWidth));
+    path.closePath();
+    return path;
+   };
+   const shape=drawRing(new THREE.Shape(),outer);
+   shape.holes=holes.map(hole=>drawRing(new THREE.Path(),hole));
+   const geometry=new THREE.ExtrudeGeometry(shape,{
+    depth,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:2
+   });
+   const part=add('formax',geometry,materials.get(color),
+    V(cx*formaxWidth,5+cy*formaxWidth,-depth/2),
+    {l:index*.055,kind:'pop',p:properties});
+   // The floating sign has no mounting surface to receive a shadow.
+   part.userData.m.castShadow=false;
+   part.userData.m.receiveShadow=false;
+  });
+ };
+ buildFormaxLogo({Company:'Formax Technologies',Role:'Lập trình viên add-in Revit',Period:'10/2025 – nay',Products:'Scaffolding · Sprinkler'});
+
+ // Stacked logo textures for Harmony and UTC.
+ const texLoader=new THREE.TextureLoader(),maxAni=R.capabilities.getMaxAnisotropy();
+ const tex=url=>{const t=texLoader.load(url);t.encoding=THREE.sRGBEncoding;t.anisotropy=maxAni;return t};
+ const noShadow=g=>{g.userData.m.castShadow=false;return g};
+ const layered=(k,url,w,h,p)=>{const map=tex(url),face=new THREE.MeshStandardMaterial({map,transparent:true,alphaTest:.5,roughness:.55,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.35}),edge=new THREE.MeshStandardMaterial({map,color:0x59606e,transparent:true,alphaTest:.5,roughness:.7});mats.push(face,edge);
+  for(let i=0;i<10;i++){const g=noShadow(add(k,new THREE.PlaneGeometry(w,h),i?edge:face,V(0,5,-i*.05),{l:i*.05,kind:'pop',p:i?undefined:p}));g.userData.m.material.side=THREE.DoubleSide}};
+ layered('harmony','assets/harmony-at-logo.png',14,4.17,{Company:'Harmony Advanced Technologies',Role:'Lập trình viên',Period:'03/2023 – 09/2025',Work:'Add-in Revit · Civil 3D · AutoCAD · ArchiCAD'});
+ layered('utc','assets/utc-emblem.png',7.4,7.4,{School:'Đại học Giao thông Vận tải',Major:'Tự động hoá thiết kế cầu đường',Period:'2017 – 2021',Thesis:'IFC → Revit add-in'});
+ groups.utc.position.y=-1.2;
+ ['formax','harmony','utc'].forEach(k=>{groups[k].userData.tick=t=>{groups[k].rotation.y=Math.sin(t*.7)*.3}});
  groups.fire.userData.tick=t=>{const on=t>3.6;for(const d of drops){d.visible=on;if(!on)continue;const u=d.userData,k=(t*.7+u.o)%1,h=u.h.position;d.position.set(h.x+Math.cos(u.a)*u.r*k,5.1-k*5,h.z+Math.sin(u.a)*u.r*k)}};
  groups.snip.userData.tick=t=>{const k=ease(cl((t-1.2)/.8));selG.scale.set(k||.001,k||.001,1);selG.visible=k>0};
 
- const views={frame:[V(18,13,20),V(0,5,0)],ifc:[V(-17,11,19),V(0,5,0)],json:[V(14,9,15),V(0,3,0)],mep:[V(16,13,17),V(0,3.5,0)],scaf:[V(-14,10,24),V(0,4,0)],fire:[V(14,3,16),V(0,4.2,0)],snip:[V(6,5.5,17),V(0,4,0)],school:[V(-3,6,21),V(-3,1.5,0)]};
+ const views={frame:[V(18,13,20),V(0,5,0)],ifc:[V(-17,11,19),V(0,5,0)],json:[V(14,9,15),V(0,3,0)],mep:[V(16,13,17),V(0,3.5,0)],scaf:[V(-14,10,24),V(0,4,0)],fire:[V(14,3,16),V(0,4.2,0)],snip:[V(6,5.5,17),V(0,4,0)],formax:[V(0,6.6,17),V(0,5,0)],harmony:[V(0,6,20),V(0,5,0)],utc:[V(0,6,19),V(0,3.8,0)]};
  let camPos=views.frame[0].clone(),camTgt=views.frame[1].clone(),yaw=0,pitch=0,drag=null,moved=0,pick=null;
+ let previousScene;
  const clear=()=>{if(pick){pick.material=pick.userData.base;pick=null}props.hidden=true};
  onSceneChange=k=>{t0=performance.now();yaw=pitch=0;clear();for(const g in groups)groups[g].visible=g===k};
  for(const g in groups)groups[g].visible=g===scene;
@@ -375,8 +406,28 @@ export function initCv({ i18n } = {}) {
  const ro=new ResizeObserver(size);ro.observe(vp);size();
   const loop=now=>{const t=reduce?99:(now-t0)/1000,idle=reduce?0:now/1000;
   const [vp0,vt]=views[scene];camTgt.lerp(vt,.06);
-  const off=vp0.clone().sub(vt),rad=off.length()*(C.aspect<1?1.5:1),a0=Math.atan2(off.x,off.z)+yaw+(drag||reduce?0:Math.sin(idle*.25)*.12),e0=Math.asin(off.y/rad)+pitch;
-  camPos.lerp(V(Math.sin(a0)*Math.cos(e0)*rad,Math.sin(e0)*rad,Math.cos(a0)*Math.cos(e0)*rad).add(vt),.08);C.position.copy(camPos);C.lookAt(camTgt);
+  const off=vp0.clone().sub(vt);
+  let rad=off.length()*(C.aspect<1?1.5:1);
+  let formaxFit=0;
+  if(scene==='formax'&&C.aspect>0){
+   const slope=.82*Math.tan(C.fov*Math.PI/360)*Math.min(1,C.aspect);
+   formaxFit=formaxRadius/Math.sin(Math.atan(slope));
+   rad=Math.max(rad,formaxFit);
+  }
+  const a0=Math.atan2(off.x,off.z)+yaw+(drag||reduce?0:Math.sin(idle*.25)*.12),e0=Math.asin(off.y/rad)+pitch;
+  const nextCamPos=V(Math.sin(a0)*Math.cos(e0)*rad,Math.sin(e0)*rad,Math.cos(a0)*Math.cos(e0)*rad).add(vt);
+  camPos.lerp(nextCamPos,.08);
+  if(scene==='formax'){
+   camTgt.copy(vt);
+   const distanceSquared=camPos.distanceToSquared(vt);
+   if(previousScene!==scene||distanceSquared<1e-8){
+    camPos.copy(nextCamPos);
+   }else if(distanceSquared<formaxFit*formaxFit){
+    camPos.sub(vt).setLength(formaxFit).add(vt);
+   }
+  }
+  previousScene=scene;
+  C.position.copy(camPos);C.lookAt(camTgt);
   for(const g of groups[scene].children){const u=g.userData;
    if(scene==='json'){const k=ease(cl((t-u.l*.4)/.9));if(!u.home)u.home=g.position.clone();g.position.lerpVectors(u.from,u.home,k);g.visible=k>0;g.rotation.y=(1-k)*1.5}
    else if(scene==='mep'){const k=ease(cl((t-u.l)/.6));g.visible=k>0;if(u.kind==='grow')g.scale.set(1,k||.001,1);else g.scale.setScalar(k||.001)}

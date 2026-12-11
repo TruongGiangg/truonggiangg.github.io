@@ -139,28 +139,10 @@
 .cv-app .cv-contact a { background: var(--ink); color: var(--paper); }
 .cv-app .cv-contact a:hover { background: var(--blue); border-color: var(--blue); }
 
-.cv-app .cv-dimension {
-  position: relative;
-  height: 50px;
-  margin: 28px 0 0;
-  color: var(--ink-2);
-  font: clamp(10px, 2.8vw, 12px)/1.4 var(--mono);
-}
-.cv-app .cv-dimension i { position: absolute; top: 21px; height: 1px; background: var(--blue); }
-.cv-app .cv-dimension i::before,
-.cv-app .cv-dimension i::after {
-  content: "";
-  position: absolute;
-  top: -5px;
-  width: 1px;
-  height: 11px;
-  background: var(--blue);
-  transform: rotate(45deg);
-}
-.cv-app .cv-dimension i::before { left: 0; }
-.cv-app .cv-dimension i::after { right: 0; }
-.cv-app .cv-dimension :is(span, b) { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-.cv-app .cv-dimension b { top: 28px; color: var(--ink); font-weight: 500; }
+.cv-app .cv-head { display: flex; align-items: center; gap: 18px; }
+.cv-app .cv-head > div { min-width: 0; }
+.cv-app .cv-avatar { flex: none; width: 96px; height: 96px; object-fit: cover; border: 1.5px solid var(--ink); background: var(--glass); }
+@media (max-width: 480px) { .cv-app .cv-avatar { width: 72px; height: 72px; } }
 .cv-app .cv-lead { max-width: 58ch; margin: 18px 0 0; font-size: 17px; }
 
 .cv-app h2 {
@@ -275,3 +257,33 @@
   .cv-app :is(.cv-viewport, .cv-back) { display: none; }
   .cv-app .cv-card { break-inside: avoid; }
 }
+
+/* experience / education: vertical level line, one diamond per entry */
+.cv-app .cv-card.cv-level { position: relative; display: block; padding: 0 0 26px 104px; border: 0; background: none; }
+.cv-app .cv-card.cv-level::before { content: ""; position: absolute; left: 86px; top: 6px; bottom: 0; width: 0; border-left: 1.5px dashed var(--ink); background: none; inset: 6px auto 0 86px; }
+.cv-app .cv-card.cv-level:last-child::before { bottom: 20px; }
+.cv-app .cv-card.cv-level::after { content: ""; position: absolute; left: 81px; top: 6px; width: 10px; height: 10px; background: var(--orange); transform: rotate(45deg); }
+.cv-app .cv-card.cv-level.cv-past::after { background: var(--blue); }
+.cv-app .cv-lh { position: absolute; left: 0; top: 2px; width: 72px; text-align: right; font: 600 12px/1.3 var(--mono); }
+.cv-app .cv-lh i { display: block; font-style: normal; font-weight: 400; color: var(--ink-2); font-size: 11px; }
+.cv-app .cv-lb h3 { margin: 0; }
+.cv-app .cv-card.cv-level.cv-current .cv-lb h3 { color: var(--blue); }
+.cv-app .cv-card.cv-level.cv-match .cv-lb h3 { color: var(--orange); }
+@media (max-width: 600px) {
+  .cv-app .cv-card.cv-level { padding-left: 74px; }
+  .cv-app .cv-card.cv-level::before { left: 56px; inset-inline-start: 56px; }
+  .cv-app .cv-card.cv-level::after { left: 51px; }
+  .cv-app .cv-lh { width: 44px; font-size: 10.5px; }
+}
+
+/* skills: one row per group, plain text separated by dots */
+.cv-app .cv-skills { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 4px 18px; border: 1.5px solid var(--line); border-radius: 4px; background: var(--paper); }
+.cv-app .cv-skill-group, .cv-app .cv-skill-group:first-child { grid-column: auto; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+.cv-app .cv-skill-group h4 { margin: 0; font-size: 12px; }
+.cv-app .cv-skills .cv-chips { display: block; line-height: 1.9; }
+.cv-app .cv-skills .cv-chips button { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; font: 400 15px/1.5 var(--sans); }
+.cv-app .cv-skills .cv-chips button:not(:last-child)::after { content: "·"; margin: 0 9px; color: var(--ink-2); display: inline-block; text-decoration: none; }
+.cv-app .cv-skills .cv-chips button:is(:hover, [aria-pressed="true"]) { background: none; color: var(--orange); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 600px) { .cv-app .cv-skill-group, .cv-app .cv-skill-group:first-child { grid-template-columns: minmax(0, 1fr); } }
+
+.cv-app .cv-skill-group:last-child { border-bottom: 0 !important; }

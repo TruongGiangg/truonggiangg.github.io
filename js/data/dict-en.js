@@ -39,7 +39,7 @@ export const EN = {
   "pccc.l.walls":"Walls","pccc.l.ground":"Ground slab","pccc.l.grids":"Grids","pccc.l.doors":"Doors","pccc.l.pipes":"Pipes","pccc.l.fittings":"Fittings","pccc.l.sprinklers":"Sprinklers","pccc.l.hose":"Hose cabinets","pccc.l.valves":"Alarm valves",
   "pccc.i.pipe":"Pipe DN{dn} · Ø{od} mm · {len} m long · elevation +{z} m","pccc.i.spr":"Sprinkler #{n} · concealed type · elevation +{z} m","pccc.i.hose":"Hose cabinet · type 2 · recessed","pccc.i.valve":"Wet alarm valve · DN100",
   "sd.mail":"Send email","sd.fb":"Facebook","sd.gh":"GitHub","sd.top":"Back to top","sd.nav":"Quick contact",
-  "ld":"Opening drawing...","nav.products":"Products","nav.services":"Services","nav.about":"About","nav.contact":"Contact",
+  "ld":"Opening drawing...","nav.products":"Products","nav.services":"Services","nav.about":"About","nav.contact":"Contact","nav.cv":"View CV",
   "hero.coScreen":"<b>01</b> Screen → open products","hero.coModel":"<b>02</b> Model → Autodesk lab",
   "hero.title":"Tools for people<br>who <em>build</em>.",
   "hero.lead":"I'm Giang. I build Revit/AutoCAD add-ins, Windows apps, AI tools and websites that take repetitive work off engineers and offices.",
