@@ -1,4 +1,6 @@
 ﻿import { formaxLogoShapes } from './data/formax-logo-shapes.js';
+import { harmonyLogoShapes } from './data/harmony-logo-shapes.js';
+import { utcLogoShapes } from './data/utc-logo-shapes.js';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
@@ -328,13 +330,17 @@ export function initCv({ i18n } = {}) {
  const selG=new THREE.Group();selG.position.set(-.6,4.3,.32);groups.snip.add(selG);selG.userData={l:1.2,kind:'sel',m:null};
  [[0,1.3,4.6,.06],[0,-1.3,4.6,.06],[-2.3,0,.06,2.6],[2.3,0,.06,2.6]].forEach(([x,y,w,h])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,.04),me);b.position.set(x,y,0);selG.add(b)});
  [[-4.5,6.5,3.4,2.1,2.2],[5.2,7.2,2.8,1.8,2.7],[4.2,2,3,2,3.1]].forEach(([x,y,w,h,l],i)=>{const g=add('snip',new THREE.BoxGeometry(w,h,.08),i==0?me:win,V(x,y,2.6+i*.6),{l,kind:'fly',from:V(-.6,4.3,.4),p:{Pin:'#'+(i+1),Shortcut:i==0?'F3':'Ctrl+T',Zoom:'mouse wheel'}});g.userData.bob=i})
- // ---- Formax: individually extruded logo parts
- const formaxWidth=13;
- // A sphere around the sign keeps it framed at any orbit angle.
- const formaxRadius=Math.hypot(formaxWidth/2,1.8,.27);
- const buildFormaxLogo=properties=>{
+ // ---- Logos of Formax, Harmony AT and the university: every colour patch is its own extruded solid
+ const logoRadius={};
+ const buildLogoScene=(key,shapes,width,properties)=>{
+  const ys=shapes.flatMap(({outer})=>outer.map(([,y])=>y)),xs=shapes.flatMap(({outer})=>outer.map(([x])=>x));
+  // A sphere around the sign keeps it framed at any orbit angle.
+  logoRadius[key]=Math.hypot(Math.max(...xs.map((x,i)=>Math.hypot(x,ys[i])))*width,.3);
+  buildLogo(key,shapes,width,properties);
+ };
+ const buildLogo=(key,shapes,width,properties)=>{
   const materials=new Map();
-  formaxLogoShapes.forEach(({color,outer,holes},index)=>{
+  shapes.forEach(({color,outer,holes},index)=>{
    if(!materials.has(color)){
     const pigment=new THREE.Color(color).convertSRGBToLinear();
     const material=new THREE.MeshStandardMaterial({
@@ -347,13 +353,13 @@ export function initCv({ i18n } = {}) {
    const xs=outer.map(([x])=>x),ys=outer.map(([,y])=>y);
    const left=Math.min(...xs),right=Math.max(...xs),bottom=Math.min(...ys),top=Math.max(...ys);
    const cx=(left+right)/2,cy=(bottom+top)/2;
-   const size=Math.min(right-left,top-bottom)*formaxWidth;
+   const size=Math.min(right-left,top-bottom)*width;
    const depth=Math.min(.5,Math.max(.09,size*.55));
    const bevel=Math.min(.012,size*.18);
    const drawRing=(path,ring)=>{
     const [[x,y],...points]=ring;
-    path.moveTo((x-cx)*formaxWidth,(y-cy)*formaxWidth);
-    points.forEach(([px,py])=>path.lineTo((px-cx)*formaxWidth,(py-cy)*formaxWidth));
+    path.moveTo((x-cx)*width,(y-cy)*width);
+    points.forEach(([px,py])=>path.lineTo((px-cx)*width,(py-cy)*width));
     path.closePath();
     return path;
    };
@@ -362,24 +368,18 @@ export function initCv({ i18n } = {}) {
    const geometry=new THREE.ExtrudeGeometry(shape,{
     depth,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:2
    });
-   const part=add('formax',geometry,materials.get(color),
-    V(cx*formaxWidth,5+cy*formaxWidth,-depth/2),
+   const part=add(key,geometry,materials.get(color),
+    V(cx*width,5+cy*width,-depth/2),
     {l:index*.055,kind:'pop',p:properties});
    // The floating sign has no mounting surface to receive a shadow.
    part.userData.m.castShadow=false;
    part.userData.m.receiveShadow=false;
   });
  };
- buildFormaxLogo({Company:'Formax Technologies',Role:'Lập trình viên add-in Revit',Period:'10/2025 – nay',Products:'Scaffolding · Sprinkler'});
 
- // Stacked logo textures for Harmony and UTC.
- const texLoader=new THREE.TextureLoader(),maxAni=R.capabilities.getMaxAnisotropy();
- const tex=url=>{const t=texLoader.load(url);t.encoding=THREE.sRGBEncoding;t.anisotropy=maxAni;return t};
- const noShadow=g=>{g.userData.m.castShadow=false;return g};
- const layered=(k,url,w,h,p)=>{const map=tex(url),face=new THREE.MeshStandardMaterial({map,transparent:true,alphaTest:.5,roughness:.55,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.35}),edge=new THREE.MeshStandardMaterial({map,color:0x59606e,transparent:true,alphaTest:.5,roughness:.7});mats.push(face,edge);
-  for(let i=0;i<10;i++){const g=noShadow(add(k,new THREE.PlaneGeometry(w,h),i?edge:face,V(0,5,-i*.05),{l:i*.05,kind:'pop',p:i?undefined:p}));g.userData.m.material.side=THREE.DoubleSide}};
- layered('harmony','assets/harmony-at-logo.png',14,4.17,{Company:'Harmony Advanced Technologies',Role:'Lập trình viên',Period:'03/2023 – 09/2025',Work:'Add-in Revit · Civil 3D · AutoCAD · ArchiCAD'});
- layered('utc','assets/utc-emblem.png',7.4,7.4,{School:'Đại học Giao thông Vận tải',Major:'Tự động hoá thiết kế cầu đường',Period:'2017 – 2021',Thesis:'IFC → Revit add-in'});
+ buildLogoScene('formax',formaxLogoShapes,13,{Company:'Formax Technologies',Role:'Lập trình viên add-in Revit',Period:'10/2025 – nay',Products:'Scaffolding · Sprinkler'});
+ buildLogoScene('harmony',harmonyLogoShapes,13,{Company:'Harmony Advanced Technologies',Role:'Lập trình viên',Period:'03/2023 – 09/2025',Work:'Add-in Revit · Civil 3D · AutoCAD · ArchiCAD'});
+ buildLogoScene('utc',utcLogoShapes,7.4,{School:'Đại học Giao thông Vận tải',Major:'Tự động hoá thiết kế cầu đường',Period:'2017 – 2021',Thesis:'IFC → Revit add-in'});
  groups.utc.position.y=-1.2;
  ['formax','harmony','utc'].forEach(k=>{groups[k].userData.tick=t=>{groups[k].rotation.y=Math.sin(t*.7)*.3}});
  groups.fire.userData.tick=t=>{const on=t>3.6;for(const d of drops){d.visible=on;if(!on)continue;const u=d.userData,k=(t*.7+u.o)%1,h=u.h.position;d.position.set(h.x+Math.cos(u.a)*u.r*k,5.1-k*5,h.z+Math.sin(u.a)*u.r*k)}};
@@ -408,16 +408,16 @@ export function initCv({ i18n } = {}) {
   const [vp0,vt]=views[scene];camTgt.lerp(vt,.06);
   const off=vp0.clone().sub(vt);
   let rad=off.length()*(C.aspect<1?1.5:1);
-  let formaxFit=0;
-  if(scene==='formax'&&C.aspect>0){
+  let formaxFit=0;const logoR=logoRadius[scene];
+  if(logoR&&C.aspect>0){
    const slope=.82*Math.tan(C.fov*Math.PI/360)*Math.min(1,C.aspect);
-   formaxFit=formaxRadius/Math.sin(Math.atan(slope));
+   formaxFit=logoR/Math.sin(Math.atan(slope));
    rad=Math.max(rad,formaxFit);
   }
   const a0=Math.atan2(off.x,off.z)+yaw+(drag||reduce?0:Math.sin(idle*.25)*.12),e0=Math.asin(off.y/rad)+pitch;
   const nextCamPos=V(Math.sin(a0)*Math.cos(e0)*rad,Math.sin(e0)*rad,Math.cos(a0)*Math.cos(e0)*rad).add(vt);
   camPos.lerp(nextCamPos,.08);
-  if(scene==='formax'){
+  if(logoR){
    camTgt.copy(vt);
    const distanceSquared=camPos.distanceToSquared(vt);
    if(previousScene!==scene||distanceSquared<1e-8){
