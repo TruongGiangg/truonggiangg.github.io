@@ -33,3 +33,8 @@
 @media (max-width:700px){
   .demo-stats ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* Phones: controls take the top row, the HUD and layer box sit below it so they never overlap */
+@media (max-width:700px){
+  .lab-view .lab-ctrl,.lab-view .pccc-views{left:14px;right:14px;flex-wrap:wrap}
+  .lab-view .lab-hud,.lab-view .pccc-box{top:56px}
+}
